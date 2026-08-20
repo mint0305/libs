@@ -10,3 +10,4 @@ local.properties
 .idea/
 build/
 node_modules/
+dist/
