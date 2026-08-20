@@ -1,0 +1,40 @@
+.doc-pagination {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px auto 0;
+}
+
+.doc-page-link {
+  display: flex;
+  min-height: 84px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--ant-color-border-secondary, #e5e7eb);
+  border-radius: var(--ant-border-radius-lg, 8px);
+  background: var(--ant-color-bg-container, #fff);
+  color: var(--ant-color-primary, #1677ff);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  box-shadow: var(--ant-box-shadow-secondary, 0 8px 20px rgb(15 23 42 / 5%));
+}
+
+.doc-page-link:hover {
+  border-color: var(--ant-color-primary-border, #91caff);
+  text-decoration: none;
+}
+
+.doc-page-link-next {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.doc-page-link-previous {
+  grid-column: 1;
+  align-items: flex-start;
+  text-align: left;
+}

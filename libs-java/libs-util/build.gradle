@@ -1,0 +1,39 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    annotationProcessor "org.projectlombok:lombok"
+    compileOnly "org.projectlombok:lombok"
+
+    api platform(project(':libs-dependencies'))
+    annotationProcessor platform(project(':libs-dependencies'))
+
+    api "org.reflections:reflections"
+    api 'commons-codec:commons-codec'
+    api 'commons-io:commons-io'
+    api 'org.springframework:spring-core'
+    api 'org.apache.commons:commons-lang3'
+    api 'org.apache.commons:commons-text'
+    api 'org.apache.httpcomponents.client5:httpclient5'
+//    api 'org.apache.httpcomponents.client5:httpclient5-multipart'
+    api 'org.apache.commons:commons-collections4'
+    api "com.fasterxml.jackson.core:jackson-databind"
+    api "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
+    api "com.fasterxml.jackson.core:jackson-core"
+    api "com.fasterxml.jackson.core:jackson-annotations"
+    api 'com.google.guava:guava'
+    api 'org.yaml:snakeyaml'
+    api 'com.google.code.gson:gson'
+    api "com.nimbusds:nimbus-jose-jwt"
+    api 'org.apache.commons:commons-text'
+    api 'org.thymeleaf:thymeleaf'
+
+    // 测试依赖
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}

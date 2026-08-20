@@ -1,0 +1,56 @@
+plugins {
+    id 'java-platform'
+}
+
+javaPlatform {
+    allowDependencies()
+}
+
+ext {
+    sbVer = "4.0.6"
+    scVer = "2025.1.1"
+}
+
+dependencies {
+    constraints {
+        api project(":libs-mail")
+        api "io.minio:minio:8.3.3"
+        api "org.projectlombok:lombok:1.18.46"
+        api 'org.apache.commons:commons-lang3:3.12.0'
+        api "org.apache.poi:poi-ooxml:5.4.0"
+        api "org.apache.poi:poi-scratchpad:5.4.0"
+        api 'org.postgresql:postgresql:42.2.27'
+        api 'commons-codec:commons-codec:1.15'
+        api "org.reflections:reflections:0.10.1"
+        api "co.elastic.apm:apm-agent-attach:1.29.0"
+
+        api 'org.apache.httpcomponents.client5:httpclient5:5.4.1'
+
+        api 'commons-io:commons-io:2.16.1'
+        api 'org.apache.commons:commons-text:1.11.0'
+        api 'org.apache.commons:commons-collections4:4.4'
+        api 'com.google.guava:guava:32.0.0-jre'
+        api 'com.google.code.gson:gson:2.10.1'
+        api "com.nimbusds:nimbus-jose-jwt:9.24.4"
+        api 'org.thymeleaf:thymeleaf:3.1.2.RELEASE'
+
+        // Compression
+        api "org.apache.commons:commons-compress:1.26.1"
+
+        // Document parsing
+        api "org.apache.pdfbox:pdfbox:3.0.4"
+
+        // Expression engine
+        api "com.googlecode.aviator:aviator:5.4.3"
+
+        // LangChain4j
+        api "dev.langchain4j:langchain4j:1.15.0"
+        api "dev.langchain4j:langchain4j-open-ai:1.15.0"
+        api "dev.langchain4j:langchain4j-http-client-spring-boot4-restclient:1.15.0-beta25"
+    }
+
+//    api platform(project(":common-denpendencies"))
+    api platform("org.springframework.boot:spring-boot-dependencies:${sbVer}")
+    api platform("org.springframework.cloud:spring-cloud-dependencies:${scVer}")
+    api platform("org.springframework.ai:spring-ai-bom:2.0.0-M6")
+}

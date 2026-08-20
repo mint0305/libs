@@ -1,0 +1,4 @@
+{
+  "extends": "@libs/devconfig/app.json",
+  "include": ["src"]
+}

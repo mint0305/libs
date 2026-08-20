@@ -1,0 +1,34 @@
+plugins {
+    id 'java-library'
+}
+
+description = 'Umbrella package that aggregates all common-libs modules for easy consumption by apps'
+
+dependencies {
+    annotationProcessor "org.projectlombok:lombok"
+    compileOnly "org.projectlombok:lombok"
+
+    api platform(project(':libs-dependencies'))
+    annotationProcessor platform(project(':libs-dependencies'))
+
+    // Layer 0: Pure model types (always needed)
+    api project(':libs-model')
+    api project(':libs-springcore')
+
+    // Auto-configuration for startup logger (compileOnly: apps provide these at runtime)
+    compileOnly 'org.springframework.boot:spring-boot'
+    compileOnly 'org.springframework.boot:spring-boot-web-server'
+    compileOnly 'org.apache.commons:commons-lang3'
+
+    // Layer 1: Domain-specific libraries (compileOnly to avoid forcing transitive dependencies)
+    // Apps should explicitly declare which libs-* they need based on their tech stack
+    compileOnly project(':libs-web')
+    compileOnly project(':libs-util')
+    compileOnly project(':libs-docs')
+    compileOnly project(':libs-jpa')
+    compileOnly project(':libs-auth')
+    compileOnly project(':libs-oauth2')
+    compileOnly project(':libs-rbac')
+    compileOnly project(':libs-mail')
+    compileOnly project(':libs-langchain4j')
+}

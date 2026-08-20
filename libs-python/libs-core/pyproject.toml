@@ -1,0 +1,13 @@
+[project]
+name = "libs-core"
+version = "0.1.0"
+description = "Core shared library — log, codec, str, num, file, shell utilities"
+requires-python = ">=3.13"
+dependencies = ["pyyaml>=6.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+force-include = { "src/libs/core" = "libs/core" }

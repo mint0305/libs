@@ -1,0 +1,115 @@
+.doc-content {
+  margin: 0 auto;
+  padding: 32px 40px;
+  border: 1px solid var(--ant-color-border-secondary, #e5e7eb);
+  border-radius: var(--ant-border-radius-lg, 8px);
+  background: var(--ant-color-bg-container, #fff);
+  box-shadow: var(--ant-box-shadow-secondary, 0 8px 24px rgb(15 23 42 / 6%));
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
+}
+
+.doc-content h1,
+.doc-content h2,
+.doc-content h3,
+.doc-content h4 {
+  scroll-margin-top: 24px;
+}
+
+.doc-content h1 {
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+.doc-content h2 {
+  margin-top: 2.25rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--ant-color-border-secondary, #eef2f7);
+  font-size: 1.45rem;
+}
+
+.doc-content h3 {
+  margin-top: 1.5rem;
+  font-size: 1.15rem;
+}
+
+.doc-content p,
+.doc-content li {
+  line-height: 1.8;
+}
+
+.doc-content blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--ant-color-border, #94a3b8);
+  background: var(--ant-color-fill-quaternary, #f8fafc);
+  color: var(--ant-color-text-secondary, #475569);
+}
+
+.doc-content table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.doc-content th,
+.doc-content td {
+  padding: 8px 10px;
+  border: 1px solid var(--ant-color-border-secondary, #e5e7eb);
+  vertical-align: top;
+}
+
+.doc-content th {
+  background: var(--ant-color-fill-quaternary, #f8fafc);
+  font-weight: 600;
+}
+
+.doc-content code {
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--ant-border-radius-sm, 4px);
+  background: var(--ant-color-fill-secondary, #f1f5f9);
+}
+
+.doc-content pre {
+  overflow: auto;
+  padding: 1rem;
+  border-radius: var(--ant-border-radius-lg, 8px);
+  background: var(--ant-color-bg-spotlight, #0f172a);
+  color: var(--ant-color-text-light-solid, #e2e8f0);
+}
+
+.doc-content pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.doc-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
+  aspect-ratio: attr(width) / attr(height);
+}
+
+.doc-loading,
+.doc-empty {
+  padding: 24px;
+}
+
+.markdown table tr td,
+.markdown table tr th {
+  padding: 12px 16px;
+  vertical-align: top;
+}
+
+.markdown table {
+  display: block;
+  overflow-x: auto;
+  white-space: normal;
+}
+
+.markdown table tr td span.huan-jie {
+  white-space: nowrap !important;
+  display: inline !important;
+}

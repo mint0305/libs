@@ -1,0 +1,74 @@
+.file-upload-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0;
+  align-items: center;
+}
+
+.upload-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--ant-color-fill-quaternary);
+  border-radius: 6px;
+  border: 1px solid var(--ant-color-border);
+  position: relative;
+}
+
+.upload-file.error {
+  border-color: var(--ant-color-error);
+  background: var(--ant-color-error-bg);
+}
+
+.upload-preview {
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.upload-name {
+  font-size: 12px;
+  color: var(--ant-color-text);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ant-color-border);
+  border-top-color: var(--ant-color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.upload-error {
+  font-size: 11px;
+  color: var(--ant-color-error);
+}
+
+.upload-remove {
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: var(--ant-color-error);
+  color: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+}

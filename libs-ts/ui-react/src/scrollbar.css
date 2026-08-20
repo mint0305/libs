@@ -1,0 +1,28 @@
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ant-color-border-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ant-color-border);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ant-color-text-quaternary);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--ant-color-border-secondary);
+}
+
+* {
+  scrollbar-width: auto;
+  scrollbar-color: var(--ant-color-text-tertiary) var(--ant-color-fill-secondary);
+}

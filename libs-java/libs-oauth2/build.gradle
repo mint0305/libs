@@ -1,0 +1,25 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    annotationProcessor "org.projectlombok:lombok"
+    compileOnly "org.projectlombok:lombok"
+
+    api platform(project(':libs-dependencies'))
+    annotationProcessor platform(project(':libs-dependencies'))
+
+    api project(":libs-util")
+    api project(":libs-auth")
+    api "org.springframework.boot:spring-boot-starter-web"
+    api "com.nimbusds:nimbus-jose-jwt"
+    api "org.apache.httpcomponents.client5:httpclient5"
+    api "org.apache.commons:commons-lang3"
+
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+    useJUnitPlatform()
+}

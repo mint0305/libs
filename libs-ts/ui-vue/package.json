@@ -1,0 +1,46 @@
+{
+  "name": "@libs/ui-vue3",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./element-plus": "./src/ElementPlus.ts"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "lint": "vue-tsc -b --noEmit && biome check",
+    "lint:fix": "pnpm biome:write",
+    "biome:check": "biome check",
+    "biome:write": "biome check --write",
+    "biome:format": "biome format --write",
+    "biome:lint": "biome lint",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "element-plus": "^2.9.1"
+  },
+  "peerDependencies": {
+    "dayjs": ">=1.11.10 <2",
+    "vue": ">=3.5.0 <4"
+  },
+  "devDependencies": {
+    "@libs/devconfig": "workspace:*",
+    "@testing-library/vue": "^8.1.0",
+    "@types/node": "^25.8.0",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^16.0.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.0.13",
+    "vitest": "^4.1.6",
+    "vue-tsc": "^2.2.0"
+  }
+}

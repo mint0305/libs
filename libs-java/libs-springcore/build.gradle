@@ -1,0 +1,17 @@
+plugins {
+    id 'java-library'
+}
+
+description = 'Spring Boot core utilities - no starter dependencies'
+
+dependencies {
+    annotationProcessor "org.projectlombok:lombok"
+    compileOnly "org.projectlombok:lombok"
+
+    api platform(project(':libs-dependencies'))
+    annotationProcessor platform(project(':libs-dependencies'))
+
+    api 'org.springframework.boot:spring-boot'
+    api 'org.apache.commons:commons-lang3'
+    api 'jakarta.validation:jakarta.validation-api'
+}

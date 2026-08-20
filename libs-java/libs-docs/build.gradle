@@ -1,0 +1,25 @@
+plugins {
+    id 'java-library'
+}
+
+description = 'Document processing module: Excel import/export utilities'
+
+dependencies {
+    annotationProcessor "org.projectlombok:lombok"
+    compileOnly "org.projectlombok:lombok"
+
+    api platform(project(':libs-dependencies'))
+    annotationProcessor platform(project(':libs-dependencies'))
+
+    api project(':libs-util')
+
+    api "org.apache.poi:poi-ooxml"
+    api "org.apache.poi:poi-scratchpad"
+
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}

@@ -1,0 +1,66 @@
+.app-outline {
+  height: 100%;
+  overflow: auto;
+  padding: 24px 20px;
+  border-left: 1px solid var(--ant-color-border-secondary, #eef2f7);
+  background: var(--ant-color-bg-container, #fff);
+}
+
+.doc-outline-list .ant-list-item {
+  border-block-end: 0;
+  padding: 4px 0;
+}
+
+.outline-item a {
+  display: block;
+  overflow: hidden;
+  color: var(--ant-color-text-secondary, #475569);
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outline-item a.outline-link-active {
+  color: var(--ant-color-primary, #1677ff);
+  font-weight: 600;
+}
+
+.outline-item a.outline-link-active::before {
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--ant-color-primary, #1677ff);
+  vertical-align: -2px;
+  content: "";
+}
+
+.outline-depth-1 a {
+  padding-left: 0;
+  font-weight: 600;
+}
+
+.outline-depth-2 a {
+  padding-left: 12px;
+}
+
+.outline-depth-3 a {
+  padding-left: 24px;
+  font-size: 0.84rem;
+}
+
+.outline-depth-4 a {
+  padding-left: 36px;
+  font-size: 0.82rem;
+}
+
+.outline-depth-5 a {
+  padding-left: 48px;
+  font-size: 0.8rem;
+}
+
+.outline-depth-6 a {
+  padding-left: 60px;
+  font-size: 0.78rem;
+}

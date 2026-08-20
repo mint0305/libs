@@ -1,0 +1,8 @@
+{
+  "extends": "@libs/devconfig/app.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "erasableSyntaxOnly": false
+  },
+  "include": ["src"]
+}

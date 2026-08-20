@@ -1,0 +1,32 @@
+pluginManagement {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'libs-java'
+
+include 'libs-dependencies'
+include 'libs-model'
+include 'libs-util'
+include 'libs-springcore'
+include 'libs-web'
+include 'libs-jpa'
+include 'libs-jdbc'
+include 'libs-auth'
+include 'libs-oauth2'
+include 'libs-rbac'
+include 'libs-docs'
+include 'libs-mail'
+include 'libs-langchain4j'
+include 'libs-starter'

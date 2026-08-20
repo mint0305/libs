@@ -1,0 +1,63 @@
+{
+  "name": "@libs/ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./icons": "./src/Icons.ts"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b",
+    "lint": "tsc -b --noEmit && biome check",
+    "lint:fix": "pnpm biome:write",
+    "biome:check": "biome check",
+    "biome:write": "biome check --write",
+    "biome:format": "biome format --write",
+    "biome:lint": "biome lint",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "dependencies": {
+    "@ant-design/cssinjs": "^2.1.2",
+    "@ant-design/icons": "^6.3.2",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/modifiers": "^9.0.0",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@libs/i18n": "workspace:*",
+    "@libs/utilities": "workspace:*",
+    "antd": "^6.5.1",
+    "antd-style": "^4.1.0"
+  },
+  "peerDependencies": {
+    "dayjs": "^1.11.21",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@libs/devconfig": "workspace:*",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/jest-axe": "^3.5.9",
+    "@types/node": "^25.9.5",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "@vitest/coverage-v8": "^4.1.10",
+    "babel-plugin-react-compiler": "19.1.0-rc.3",
+    "jest-axe": "^10.0.0",
+    "jsdom": "^29.1.1",
+    "typescript": "~7.0.2",
+    "vite": "^8.1.4",
+    "vitest": "^4.1.10",
+    "zustand": "^5.0.14"
+  }
+}

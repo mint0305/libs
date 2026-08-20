@@ -1,0 +1,5 @@
+[project]
+name = "libs-python"
+version = "0.0.0"
+description = "Python shared libraries — workspace member container"
+requires-python = ">=3.13"

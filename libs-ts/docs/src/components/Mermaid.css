@@ -1,0 +1,33 @@
+.mermaid-card {
+  margin: 24px 0;
+}
+
+.mermaid-toolbar {
+  margin-bottom: 8px;
+}
+
+.mermaid-viewport {
+  min-height: 420px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ant-color-border-secondary, #e5e7eb);
+  border-radius: var(--ant-border-radius-lg, 8px);
+  background: var(--ant-color-bg-container, #fff);
+  cursor: grab;
+}
+
+.mermaid-viewport-dragging {
+  cursor: grabbing;
+}
+
+.mermaid-viewport:fullscreen {
+  padding: 24px;
+  background: var(--ant-color-bg-container, #fff);
+}
+
+.mermaid-svg {
+  min-width: 960px;
+  min-height: 420px;
+  transform-origin: top left;
+  transition: transform 0.15s ease;
+}

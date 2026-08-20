@@ -1,0 +1,70 @@
+{
+  "name": "@libs/starter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./providers": "./src/providers.tsx",
+    "./query": "./src/query.ts",
+    "./router": "./src/router.ts",
+    "./static-providers": "./src/staticProviders.tsx"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b",
+    "lint": "tsc -b --noEmit && biome check",
+    "lint:fix": "pnpm biome:write",
+    "biome:check": "biome check",
+    "biome:write": "biome check --write",
+    "biome:format": "biome format --write",
+    "biome:lint": "biome lint",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "dependencies": {
+    "@ant-design/happy-work-theme": "^2.0.0",
+    "@bprogress/react": "^1.2.7",
+    "@libs/i18n": "workspace:*",
+    "dayjs": "^1.11.20"
+  },
+  "peerDependencies": {
+    "@libs/ui": "workspace:*",
+    "@libs/utilities": "workspace:*",
+    "@tanstack/react-query": "^5",
+    "@tanstack/react-router": "^1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "styled-components": "^6.4.1",
+    "zod": ">=3.0.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@libs/devconfig": "workspace:*",
+    "@libs/ui": "workspace:*",
+    "@libs/utilities": "workspace:*",
+    "@tanstack/react-query": "^5.101.0",
+    "@tanstack/react-router": "^1.170.16",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^25.9.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "@vitest/coverage-v8": "^4.1.9",
+    "jsdom": "^25.0.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "styled-components": "^6.4.2",
+    "typescript": "~7.0.2",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.9",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.14"
+  }
+}

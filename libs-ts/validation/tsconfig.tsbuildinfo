@@ -1,0 +1,1 @@
+{"root":["./src/index.ts","./src/types.ts","./src/validator.ts","./src/__tests__/string.test.ts","./src/__tests__/validator.test.ts","./src/rules/common.ts","./src/rules/date.ts","./src/rules/number.ts","./src/rules/string.ts"],"version":"6.0.3"}
