@@ -8,15 +8,11 @@ export interface DocsAppOutlineProps {
   onSelectDoc: (docId: string, hash?: string) => void;
 }
 
-export function DocsAppOutline({activeDoc, activeHeadingId, onSelectDoc}: DocsAppOutlineProps) {
+export function DocsAppOutline({ activeDoc, activeHeadingId, onSelectDoc }: DocsAppOutlineProps) {
   return (
     <Layout.Sider className="app-outline" theme="light" width={320}>
       <Typography.Title level={5}>页面大纲</Typography.Title>
-      <DocOutline
-        activeHeadingId={activeHeadingId}
-        onSelectHash={(hash) => activeDoc && onSelectDoc(activeDoc.id, hash)}
-        outline={activeDoc?.outline ?? []}
-      />
+      <DocOutline activeHeadingId={activeHeadingId} onSelectHash={(hash) => activeDoc && onSelectDoc(activeDoc.id, hash)} outline={activeDoc?.outline ?? []} />
     </Layout.Sider>
   );
 }

@@ -1,7 +1,0 @@
-{
-  "extends": "@libs/devconfig/app.json",
-  "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
-  },
-  "include": ["src"]
-}

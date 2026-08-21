@@ -1,9 +1,9 @@
 import {
   theme as antdTheme,
-  ConfigProvider,
-  type ConfigProviderProps,
   blossomThemeConfig,
   bootstrapThemeConfig,
+  ConfigProvider,
+  type ConfigProviderProps,
   cartoonThemeConfig,
   darkThemeConfig,
   defaultThemeConfig,
@@ -14,7 +14,6 @@ import {
   muiThemeConfig,
   sereneThemeConfig,
   shadcnThemeConfig,
-  v4ThemeConfig,
   useBootstrapStyles,
   useCartoonStyles,
   useGeekStyles,
@@ -22,6 +21,7 @@ import {
   useIllustrationStyles,
   useMuiStyles,
   useShadcnStyles,
+  v4ThemeConfig,
 } from "@libs/ui";
 import { buildThemeAlgorithms } from "./algorithms";
 import { useAppTheme } from "./context";

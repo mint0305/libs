@@ -1,0 +1,40 @@
+---
+title: Design Tokens
+sidebar_position: 1
+---
+
+# Design Tokens
+
+Odyssey v2 使用 OKLCH 和 --od-* 命名空间。内部 palette 只负责提供默认值；业务主题和组件必须使用公开 semantic token。
+
+颜色表面与其内容总是成对出现，例如 --od-primary / --od-primary-foreground。primary 表示品牌和主要操作，accent 只表示悬停或选中等低强调交互状态。
+
+## 语义颜色
+
+<TokenTable group="color" />
+
+## 排版
+
+<TokenTable group="typography" />
+
+## 间距
+
+<TokenTable group="space" />
+
+## 圆角
+
+--od-radius 是唯一需要定制的基准圆角，其余尺寸按比例派生。
+
+<TokenTable group="radius" />
+
+## 阴影与动画
+
+<TokenTable group="shadow" />
+<TokenTable group="motion" />
+
+## 密度与层级
+
+密度 token 由 OdysseyProvider density 控制，不建议逐个覆盖 control token。
+
+<TokenTable group="density" />
+<TokenTable group="layer" />

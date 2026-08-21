@@ -1,0 +1,37 @@
+{
+  "name": "@libs/odyssey-ui-docs",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm api:generate && vite",
+    "api:generate": "node scripts/generate-api.mjs",
+    "build": "pnpm api:generate && pnpm docs:check && tsc -b && vite build",
+    "docs:check": "node scripts/validate-docs.mjs && node scripts/validate-tokens.mjs",
+    "test": "vitest run",
+    "lint": "biome lint src scripts",
+    "typecheck": "tsc -b --noEmit",
+    "lint:fix": "tsc -b --noEmit && biome lint --write src scripts",
+    "format": "biome format --write src scripts",
+    "format:check": "biome format src scripts",
+    "check": "tsc -b --noEmit && biome check src scripts"
+  },
+  "dependencies": {
+    "@libs/odyssey-ui": "workspace:*",
+    "@mdx-js/react": "^3.1.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.9",
+    "@libs/devconfig": "workspace:*",
+    "@libs/docs": "workspace:*",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "typescript": "~7.0.2",
+    "vite": "^8.2.0",
+    "vitest": "^4.1.10"
+  }
+}

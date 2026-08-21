@@ -6,15 +6,30 @@ import { ShellThemeProvider } from "./ShellThemeContext";
 vi.mock("@libs/ui", () => ({
   DropdownMenu: ({ label }: any) => <span>{label}</span>,
   Flex: ({ children }: any) => <div data-testid="mock-flex">{children}</div>,
-  Layout: Object.assign(({ children, style }: any) => <div data-testid="mock-layout" style={style}>{children}</div>, {
-    Sider: ({ children, width, style }: any) => (
-      <div data-testid="mock-sider" style={style} data-width={width}>
+  Layout: Object.assign(
+    ({ children, style }: any) => (
+      <div data-testid="mock-layout" style={style}>
         {children}
       </div>
     ),
-    Header: ({ children, style }: any) => <div data-testid="mock-header" style={style}>{children}</div>,
-    Content: ({ children, style }: any) => <div data-testid="mock-content" style={style}>{children}</div>,
-  }),
+    {
+      Sider: ({ children, width, style }: any) => (
+        <div data-testid="mock-sider" style={style} data-width={width}>
+          {children}
+        </div>
+      ),
+      Header: ({ children, style }: any) => (
+        <div data-testid="mock-header" style={style}>
+          {children}
+        </div>
+      ),
+      Content: ({ children, style }: any) => (
+        <div data-testid="mock-content" style={style}>
+          {children}
+        </div>
+      ),
+    },
+  ),
   Menu: ({ items, onClick }: any) => (
     <ul data-testid="mock-menu">
       {items?.map((item: any) => (

@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, type ReactNode, useContext, useState } from "react";
 
 export type ContextMenuItem = {
   key: string;
@@ -18,9 +18,7 @@ export function MenusProvider({ children }: { children: ReactNode }) {
   const [menus, setMenus] = useState<ContextMenuData | null>(null);
   return (
     <SetMenusContext.Provider value={setMenus}>
-      <MenusContext.Provider value={menus}>
-        {children}
-      </MenusContext.Provider>
+      <MenusContext.Provider value={menus}>{children}</MenusContext.Provider>
     </SetMenusContext.Provider>
   );
 }

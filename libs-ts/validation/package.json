@@ -12,10 +12,15 @@
   "scripts": {
     "build": "tsc -b",
     "test": "vitest run",
-    "lint": "tsc -b --noEmit && biome check",
-    "lint:fix": "tsc -b --noEmit && biome check --write"
+    "lint": "biome lint .",
+    "typecheck": "tsc -b --noEmit",
+    "lint:fix": "tsc -b --noEmit && biome lint --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "check": "tsc -b --noEmit && biome check ."
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.5.9",
     "@libs/devconfig": "workspace:*",
     "@types/node": "^25.8.0",
     "typescript": "~7.0.2",

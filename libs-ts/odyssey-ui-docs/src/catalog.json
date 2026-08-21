@@ -1,0 +1,156 @@
+[
+  {
+    "name": "button",
+    "title": "Button",
+    "category": "general",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/button",
+    "demoIds": ["button", "iconButton"],
+    "api": ["ButtonProps", "IconButtonProps"],
+    "accessibility": ["keyboard", "focus-visible"]
+  },
+  {
+    "name": "card",
+    "title": "Card",
+    "category": "layout",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/layout",
+    "demoIds": ["card"],
+    "api": ["CardProps"],
+    "accessibility": []
+  },
+  {
+    "name": "stack",
+    "title": "Stack",
+    "category": "layout",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/layout",
+    "demoIds": ["stack"],
+    "api": ["StackProps"],
+    "accessibility": []
+  },
+  {
+    "name": "input",
+    "title": "Input",
+    "category": "forms",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/input",
+    "demoIds": ["input", "textarea"],
+    "api": ["InputProps", "TextareaProps"],
+    "accessibility": ["label", "keyboard"]
+  },
+  {
+    "name": "field",
+    "title": "Field",
+    "category": "forms",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/field",
+    "demoIds": [],
+    "api": ["FieldProps", "FieldLegendProps", "FieldErrorProps"],
+    "accessibility": ["label", "description", "error"]
+  },
+  {
+    "name": "checkbox",
+    "title": "Checkbox",
+    "category": "forms",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/checkbox",
+    "demoIds": ["checkbox"],
+    "api": ["CheckboxProps"],
+    "accessibility": ["keyboard", "screen-reader"]
+  },
+  {
+    "name": "radio-group",
+    "title": "Radio Group",
+    "category": "forms",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/radio-group",
+    "demoIds": ["radioGroup"],
+    "api": ["RadioGroupProps"],
+    "accessibility": ["keyboard", "screen-reader"]
+  },
+  {
+    "name": "switch",
+    "title": "Switch",
+    "category": "forms",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/switch",
+    "demoIds": ["switch"],
+    "api": ["SwitchProps"],
+    "accessibility": ["keyboard", "screen-reader"]
+  },
+  {
+    "name": "select",
+    "title": "Select",
+    "category": "forms",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/select",
+    "demoIds": ["select"],
+    "api": ["SelectProps"],
+    "accessibility": ["keyboard", "screen-reader"]
+  },
+  {
+    "name": "dialog",
+    "title": "Dialog",
+    "category": "overlay",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/dialog",
+    "demoIds": ["dialog"],
+    "api": ["DialogProps"],
+    "accessibility": ["focus-trap", "restore-focus", "escape-key"]
+  },
+  {
+    "name": "popover",
+    "title": "Popover",
+    "category": "overlay",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/popover",
+    "demoIds": ["popover"],
+    "api": ["PopoverProps"],
+    "accessibility": ["keyboard", "restore-focus"]
+  },
+  {
+    "name": "tooltip",
+    "title": "Tooltip",
+    "category": "overlay",
+    "status": "stable",
+    "platforms": ["desktop"],
+    "docId": "3-components/tooltip",
+    "demoIds": ["tooltip"],
+    "api": ["TooltipProps"],
+    "accessibility": ["keyboard", "screen-reader"]
+  },
+  {
+    "name": "tabs",
+    "title": "Tabs",
+    "category": "navigation",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/tabs",
+    "demoIds": ["tabs"],
+    "api": ["TabsProps"],
+    "accessibility": ["keyboard", "screen-reader"]
+  },
+  {
+    "name": "toast",
+    "title": "Toast",
+    "category": "feedback",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/toast",
+    "demoIds": ["toast"],
+    "api": ["ToastProviderProps", "ToastInput"],
+    "accessibility": ["live-region"]
+  }
+]

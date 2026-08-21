@@ -1,0 +1,27 @@
+{
+  "projects": [
+    { "id": "copilot-core", "path": "libs-ts/copilot-core" },
+    { "id": "copilot-react", "path": "libs-ts/copilot-react" },
+    { "id": "devconfig", "path": "libs-ts/devconfig" },
+    { "id": "docs", "path": "libs-ts/docs" },
+    { "id": "i18n", "path": "libs-ts/i18n" },
+    { "id": "odyssey-ui", "path": "libs-ts/odyssey-ui" },
+    { "id": "odyssey-ui-docs", "path": "libs-ts/odyssey-ui-docs" },
+    { "id": "starter", "path": "libs-ts/starter" },
+    { "id": "ui-react", "path": "libs-ts/ui-react" },
+    { "id": "utilities", "path": "libs-ts/utilities" },
+    { "id": "validation", "path": "libs-ts/validation" },
+    { "id": "go-core", "path": "libs-go/core" },
+    { "id": "go-infra", "path": "libs-go/infra" },
+    { "id": "java", "path": "libs-java" },
+    { "id": "java-util", "path": "libs-java/libs-util" },
+    { "id": "python-auth", "path": "libs-python/libs-auth" },
+    { "id": "python-cache", "path": "libs-python/libs-cache" },
+    { "id": "python-core", "path": "libs-python/libs-core" },
+    { "id": "python-mail", "path": "libs-python/libs-mail" },
+    { "id": "python-notify", "path": "libs-python/libs-notify" },
+    { "id": "python-rbac", "path": "libs-python/libs-rbac" },
+    { "id": "python-util", "path": "libs-python/libs-util" },
+    { "id": "python-web", "path": "libs-python/libs-web" }
+  ]
+}

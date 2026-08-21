@@ -13,8 +13,12 @@
     "build": "tsc -b",
     "test": "vitest",
     "test:run": "vitest run",
-    "lint": "tsc -b --noEmit && biome check",
-    "lint:fix": "tsc -b --noEmit && biome check --write"
+    "lint": "biome lint .",
+    "typecheck": "tsc -b --noEmit",
+    "lint:fix": "tsc -b --noEmit && biome lint --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "check": "tsc -b --noEmit && biome check ."
   },
   "dependencies": {
     "@ai-copilot/core": "workspace:*",
@@ -26,6 +30,7 @@
     "react-dom": "^19.2.7"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.5.9",
     "@libs/devconfig": "workspace:*",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.2",

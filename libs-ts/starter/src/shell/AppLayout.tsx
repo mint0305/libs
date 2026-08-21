@@ -6,8 +6,8 @@ import type { AppMenuNode } from "../Navigation/types";
 import { AppHeader } from "./AppHeader";
 import { AppMain } from "./AppMain";
 import { AppSider } from "./AppSider";
-import { useShellTheme } from "./ShellThemeContext";
 import { HEADER_HEIGHT, HEADER_HEIGHT_COMPACT } from "./headerLayout";
+import { useShellTheme } from "./ShellThemeContext";
 
 export interface LayoutMenu {
   headerMenu: AppMenuNode[];

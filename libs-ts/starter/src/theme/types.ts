@@ -46,10 +46,7 @@ export type AppTheme = {
   applyDefaults: (defaults: Partial<Pick<AppTheme, "compact" | "happyWork" | "preset" | "availablePresets">>) => void;
 };
 
-export type AppThemeContextValue = Pick<
-  AppTheme,
-  "compact" | "happyWork" | "setCompact" | "toggleCompact" | "setHappyWork" | "toggleHappyWork"
-> & {
+export type AppThemeContextValue = Pick<AppTheme, "compact" | "happyWork" | "setCompact" | "toggleCompact" | "setHappyWork" | "toggleHappyWork"> & {
   dark: boolean;
   preset: ThemePresetName;
   setPreset: (preset: ThemePresetName) => void;

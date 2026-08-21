@@ -1,0 +1,23 @@
+---
+title: 样式架构
+sidebar_position: 4
+---
+
+# 样式架构
+
+Odyssey 使用 Base UI 提供交互与无障碍语义，使用 CSS Modules 提供静态组件样式，使用 CSS Variables 作为唯一主题协议。
+
+设计上借鉴 shadcn 的组合式 anatomy 和状态属性，借鉴 Ant Design 的 Seed、Map、Alias、Component Token 分层；不采用 Tailwind、CVA、运行时 CSS-in-JS、源码复制分发或 registry。
+
+组件的 CSS Module 类名属于私有实现。`data-od-slot`、`data-variant`、`data-size`、`data-tone`、`data-orientation` 和文档中列出的 `--od-*` 是稳定定制契约。
+
+## Token 生命周期
+
+Seed 与 Map Token 只在库的设计和构建阶段使用。组件只能读取公开 Alias Token 和必要的 Component Token。light/dark、density 和 preset 都由静态 CSS 声明，浏览器中不会运行 Token 派生算法。
+
+## 定制顺序
+
+1. 优先覆盖 Alias Token。
+2. 只有单组件无法由语义 Token 表达时才覆盖 Component Token。
+3. 需要改变结构时，通过组合部件的 className 或 style 定制。
+4. 不依赖生成后的 CSS Module 类名。

@@ -1,0 +1,50 @@
+.trigger {
+  background: var(--od-background);
+  color: var(--od-foreground);
+  justify-content: space-between;
+  min-width: 12rem;
+}
+.icon {
+  color: var(--od-muted-foreground);
+}
+.popup {
+  background: var(--od-popover);
+  border: 1px solid var(--od-border);
+  border-radius: var(--od-radius-md);
+  box-shadow: var(--od-shadow-lg);
+  color: var(--od-popover-foreground);
+  max-height: var(--available-height);
+  min-width: var(--anchor-width);
+  overflow: auto;
+  padding: var(--od-space-1);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--od-duration-fast),
+    transform var(--od-duration-fast);
+}
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.98);
+}
+.item {
+  align-items: center;
+  border-radius: var(--od-radius-sm);
+  cursor: default;
+  display: flex;
+  gap: var(--od-space-2);
+  min-height: 2.25rem;
+  outline: 0;
+  padding: var(--od-space-2) var(--od-space-3);
+}
+.item[data-highlighted] {
+  background: var(--od-accent);
+  color: var(--od-accent-foreground);
+}
+.item[data-disabled] {
+  opacity: 0.5;
+}
+.check {
+  color: var(--od-primary);
+  width: 1em;
+}

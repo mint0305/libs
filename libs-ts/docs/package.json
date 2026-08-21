@@ -8,6 +8,7 @@
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./headless": "./src/headless.ts",
     "./mdx-runtime": "./src/mdx-runtime.ts",
     "./plugin": "./src/plugin.ts",
     "./styles.css": "./src/styles.css"
@@ -15,8 +16,12 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "tsc -b --noEmit && biome check",
-    "lint:fix": "tsc -b --noEmit && biome check --write",
+    "lint": "biome lint .",
+    "typecheck": "tsc -b --noEmit",
+    "lint:fix": "tsc -b --noEmit && biome lint --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "check": "tsc -b --noEmit && biome check .",
     "test": "vitest",
     "test:run": "vitest run",
     "preview": "vite preview"
@@ -51,6 +56,7 @@
     "vite": ">=8.0.0 <9"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.5.9",
     "@libs/devconfig": "workspace:*",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",

@@ -2,8 +2,8 @@ import { Flex, Menu, type MenuProps, Typography, theme } from "@libs/ui";
 import type React from "react";
 import { memo, useMemo } from "react";
 import type { AppMenuNode } from "../Navigation/types";
-import { useShellTheme } from "./ShellThemeContext";
 import { HEADER_ACTION_HEIGHT, HEADER_HEIGHT, HEADER_HEIGHT_COMPACT } from "./headerLayout";
+import { useShellTheme } from "./ShellThemeContext";
 import { UserDropdownMenu } from "./UserDropdownMenu";
 
 export interface AppHeaderProps {

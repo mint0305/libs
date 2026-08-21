@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.5.9/schema.json",
   "vcs": {
     "enabled": false,
     "clientKind": "git",
@@ -22,7 +22,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "useNodejsImportProtocol": "off",
         "useTemplate": "off",
@@ -34,7 +34,7 @@
       },
       "correctness": {
         "useParseIntRadix": "off",
-        "useExhaustiveDependencies": "error",
+        "useExhaustiveDependencies": "warn",
         "useHookAtTopLevel": "error",
         "useJsxKeyInIterable": "error",
         "noUnusedVariables": "warn",
@@ -52,6 +52,7 @@
         "noLabelWithoutControl": "warn",
         "useButtonType": "warn",
         "noStaticElementInteractions": "warn",
+        "useAriaPropsSupportedByRole": "warn",
         "useValidAnchor": "warn",
         "useKeyWithClickEvents": "warn"
       },

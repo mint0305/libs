@@ -1,0 +1,16 @@
+{
+  "name": "libs-workspace",
+  "private": true,
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "governance:check": "node scripts/check-governance.mjs",
+    "lint:web": "pnpm -r --if-present lint",
+    "format:web": "pnpm -r --if-present format",
+    "format:check:web": "pnpm -r --if-present format:check",
+    "check:web": "pnpm -r --if-present check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.9",
+    "@libs/devconfig": "workspace:*"
+  }
+}

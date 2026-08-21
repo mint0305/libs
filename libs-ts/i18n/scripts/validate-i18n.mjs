@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,12 +12,7 @@ const warn = (msg) => console.warn("\x1b[33m%s\x1b[0m", msg);
 const error = (msg) => console.error("\x1b[31m%s\x1b[0m", msg);
 const info = (msg) => console.log("\x1b[36m%s\x1b[0m", msg);
 
-const SOURCE_DIRS = [
-  "internals/libs-ts/starter/src",
-  "internals/libs-ts/ui-react/src",
-  "apps/k8s-dashboard-web/src",
-  "apps/segar-web/src",
-];
+const SOURCE_DIRS = ["internals/libs-ts/starter/src", "internals/libs-ts/ui-react/src", "apps/k8s-dashboard-web/src", "apps/segar-web/src"];
 
 const RESOURCE_DIRS = [
   { dir: "internals/libs-ts/starter/src/i18n", format: "ts" },
@@ -148,7 +143,7 @@ function parseTsResource(content) {
   } catch {
     warn(`  Failed to parse .ts resource, trying json-compatible parse...`);
     try {
-      let jsonStr = objStr
+      const jsonStr = objStr
         .replace(/,\s*([}\]])/g, "$1")
         .replace(/'/g, '"')
         .replace(/([{,]\s*)(\w+)(\s*:)/g, '$1"$2"$3');
@@ -295,9 +290,15 @@ function main() {
             let found = false;
             for (const [nsKey, keySet] of Object.entries(resources[lang] || {})) {
               if (ns) {
-                if (nsKey === ns && keySet.has(keyPath)) { found = true; break; }
+                if (nsKey === ns && keySet.has(keyPath)) {
+                  found = true;
+                  break;
+                }
               } else {
-                if (keySet.has(keyPath)) { found = true; break; }
+                if (keySet.has(keyPath)) {
+                  found = true;
+                  break;
+                }
               }
             }
             if (!found) log(`    → Missing in: ${lang}`);

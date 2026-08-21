@@ -1,0 +1,55 @@
+{
+  "name": "@libs/odyssey-ui",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/odyssey.css"
+  },
+  "sideEffects": ["**/*.css"],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.app.json",
+    "dev": "vite build --watch",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "lint": "biome lint src",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "architecture:check": "node scripts/validate-architecture.mjs",
+    "lint:fix": "tsc -p tsconfig.app.json --noEmit && biome lint --write src",
+    "format": "biome format --write src",
+    "format:check": "biome format src",
+    "check": "tsc -p tsconfig.app.json --noEmit && biome check src scripts && pnpm architecture:check"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0 <20",
+    "react-dom": ">=18.0.0 <20"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.9",
+    "@libs/devconfig": "workspace:*",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.13.3",
+    "@types/jest-axe": "^3.5.9",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "@vitest/coverage-v8": "^4.1.10",
+    "jsdom": "^29.1.1",
+    "jest-axe": "^10.0.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.2.0",
+    "vitest": "^4.1.10"
+  }
+}

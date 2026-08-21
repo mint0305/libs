@@ -1,0 +1,14 @@
+---
+title: SSR 与水合
+sidebar_position: 2
+---
+
+# SSR 与水合
+
+Odyssey UI 的模块初始化不会访问 `window` 或 `document`。服务端和客户端都应引入同一份 `styles.css`，并保持 Provider 的初始主题一致。
+
+浮层内容通过 Portal 渲染。应用根节点建议形成独立 stacking context，避免业务页面的 `z-index` 干扰浮层。
+
+```css
+#root { isolation: isolate; }
+```

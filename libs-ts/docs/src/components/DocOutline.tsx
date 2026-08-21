@@ -1,6 +1,6 @@
 import { List, Tooltip, Typography } from "@libs/ui";
-import type { OutlineItem } from "../docs/types";
 import { useLayoutEffect, useRef, useState } from "react";
+import type { OutlineItem } from "../docs/types";
 import "./DocOutline.css";
 
 interface DocOutlineProps {
@@ -29,13 +29,7 @@ function OutlineLink({ children, href, isActive, onClick }: OutlineLinkProps) {
 
   return (
     <Tooltip title={overflows ? children : undefined}>
-      <a
-        ref={linkRef}
-        aria-current={isActive ? "true" : undefined}
-        className={isActive ? "outline-link-active" : undefined}
-        href={href}
-        onClick={onClick}
-      >
+      <a ref={linkRef} aria-current={isActive ? "true" : undefined} className={isActive ? "outline-link-active" : undefined} href={href} onClick={onClick}>
         {children}
       </a>
     </Tooltip>

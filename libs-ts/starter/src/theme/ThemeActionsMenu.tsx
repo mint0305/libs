@@ -1,5 +1,5 @@
 import { useTranslation } from "@libs/i18n";
-import { Badge, Dropdown, theme, type DropdownMenuItem } from "@libs/ui";
+import { Badge, Dropdown, type DropdownMenuItem, theme } from "@libs/ui";
 import type { ReactElement } from "react";
 import { useAppTheme } from "./context";
 import { PRESET_META, type ThemePresetName } from "./types";

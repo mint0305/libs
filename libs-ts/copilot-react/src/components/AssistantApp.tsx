@@ -1,8 +1,8 @@
 import type { AssistantStore } from "@ai-copilot/core";
-import { ArrowLeftOutlined } from "@libs/ui/icons";
 import { Actions, Bubble, Prompts, Sender, Welcome, XProvider } from "@ant-design/x";
 import type { MappingAlgorithm } from "@libs/ui";
 import { App, Drawer, theme } from "@libs/ui";
+import { ArrowLeftOutlined } from "@libs/ui/icons";
 import { useCallback, useMemo, useState } from "react";
 import { useAssistant } from "../hooks/useAssistant";
 import { AgentListView } from "./AgentListView";
@@ -88,12 +88,10 @@ export function AssistantApp({ store, dark, compact }: AssistantAppProps) {
           open={state.open}
           onCancel={() => store.close()}
           maskClosable={false}
-          styles={{
-            body: {
-              padding: 0,
-              display: "flex",
-              flexDirection: "column",
-            },
+          bodyStyle={{
+            padding: 0,
+            display: "flex",
+            flexDirection: "column",
           }}
           extra={
             <Actions

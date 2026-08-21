@@ -2,10 +2,13 @@ import { ProgressProvider } from "@bprogress/react";
 import { DEFAULT_THEME_PRESET, ThemedConfigProvider, ThemeProvider } from "@libs/starter";
 import { FloatButton, Layout, Watermark } from "@libs/ui";
 import type { ReactNode } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState, useDeferredValue } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { createDocHref, readDocLocation } from "../docs/links";
 import { findNavbarItemForDoc, getDocBreadcrumbs, getDocPagination, getSidebarTreeForNavbarItem } from "../docs/navigation";
-import type { DocRecord, NavbarItem, NavNode } from "../docs/types";
+import type { DocsCatalog } from "../docs/types";
+
+export type { DocsCatalog } from "../docs/types";
+
 import { useActiveHeading } from "../hooks/useActiveHeading";
 import { DocContent } from "./DocContent";
 import { DocHeader } from "./DocHeader";
@@ -17,23 +20,6 @@ import { DocsAppSidebar } from "./DocsAppSidebar";
 import "./DocsApp.css";
 
 const { Content } = Layout;
-
-export interface DocsCatalog {
-  defaultDocId: string | undefined;
-  docAssets: Record<string, string>;
-  docPaths: Record<string, string>;
-  docRoutes: Record<string, string>;
-  docs: DocRecord[];
-  homeDocId?: string;
-  navbar: NavbarItem[];
-  navTree: NavNode[];
-  siteConfig: {
-    basePath: string;
-    docsDir: string;
-    subtitle?: string;
-    title: string;
-  };
-}
 
 export interface DocsAppProps {
   brand?: string;

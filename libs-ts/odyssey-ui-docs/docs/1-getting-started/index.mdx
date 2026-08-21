@@ -1,0 +1,31 @@
+---
+title: 开始使用
+sidebar_position: 1
+---
+
+# Odyssey UI
+
+Odyssey UI 是面向个人产品、内容站和轻量工具站的 React 组件库。它以清晰的设计令牌、较小的运行时和可靠的无障碍行为为核心。
+
+## 安装
+
+```bash
+pnpm add @libs/odyssey-ui
+```
+
+在应用入口引入一次全局样式：
+
+```tsx
+import "@libs/odyssey-ui/styles.css";
+import { OdysseyProvider } from "@libs/odyssey-ui";
+
+<OdysseyProvider theme="system">
+  <App />
+</OdysseyProvider>;
+```
+
+## 原则
+
+- 默认适配桌面与移动浏览器。
+- Base UI 只负责内部交互原语，公共 API 保持独立。
+- 新组件必须同时提交测试、文档、交互示例与 API 注释。

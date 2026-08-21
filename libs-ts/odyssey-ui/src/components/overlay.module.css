@@ -1,0 +1,108 @@
+.backdrop {
+  background: rgb(9 12 20 / 0.56);
+  inset: 0;
+  position: fixed;
+  transition: opacity var(--od-duration-normal);
+  z-index: var(--od-z-dialog);
+}
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+.popup {
+  background: var(--od-popover);
+  border: 1px solid var(--od-border);
+  border-radius: var(--od-radius-lg);
+  box-shadow: var(--od-shadow-emphasis, var(--od-shadow-lg));
+  color: var(--od-popover-foreground);
+  max-width: min(32rem, calc(100vw - 2rem));
+  padding: var(--od-space-6);
+  transition:
+    opacity var(--od-duration-normal),
+    transform var(--od-duration-normal);
+}
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+.dialogPositioner {
+  align-items: center;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: var(--od-space-4);
+  position: fixed;
+  z-index: var(--od-z-dialog);
+}
+.dialog {
+  left: 50%;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  position: fixed;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: var(--od-dialog-radius);
+  width: min(var(--od-dialog-max-width), 100%);
+  z-index: var(--od-z-dialog);
+}
+.dialog[data-starting-style],
+.dialog[data-ending-style] {
+  transform: translate(-50%, calc(-50% + 8px)) scale(0.98);
+}
+.title {
+  font-size: var(--od-font-size-lg);
+  font-weight: var(--od-font-weight-semibold);
+  margin: 0 0 var(--od-space-2);
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-space-2);
+}
+.description {
+  color: var(--od-muted-foreground);
+  margin: 0 0 var(--od-space-6);
+}
+.actions {
+  display: flex;
+  gap: var(--od-space-2);
+  justify-content: flex-end;
+}
+.positioner {
+  z-index: var(--od-z-popover);
+}
+.popover {
+  max-width: min(22rem, calc(100vw - 1rem));
+  padding: var(--od-space-4);
+}
+.tooltip {
+  background: var(--od-foreground);
+  border: 0;
+  border-radius: var(--od-radius-sm);
+  color: var(--od-background);
+  font-size: var(--od-font-size-xs);
+  max-width: 18rem;
+  padding: var(--od-space-1) var(--od-space-2);
+}
+@media (max-width: 640px) {
+  .dialogPositioner {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .dialog {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    bottom: 0;
+    left: 0;
+    max-height: min(88dvh, 48rem);
+    max-width: none;
+    top: auto;
+    transform: none;
+    width: 100%;
+  }
+  .dialog[data-starting-style],
+  .dialog[data-ending-style] {
+    transform: translateY(8px);
+  }
+}

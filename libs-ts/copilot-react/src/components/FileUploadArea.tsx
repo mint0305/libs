@@ -1,6 +1,6 @@
 import type { UploadedFile } from "@ai-copilot/core";
-import { UploadOutlined } from "@libs/ui/icons";
 import { Button, Image, Upload } from "@libs/ui";
+import { UploadOutlined } from "@libs/ui/icons";
 import "./FileUploadArea.css";
 
 interface FileUploadAreaProps {

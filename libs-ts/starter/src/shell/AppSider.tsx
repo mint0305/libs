@@ -1,7 +1,7 @@
 import { Layout, Menu, type MenuProps } from "@libs/ui";
 import { memo } from "react";
-import type { AppMenuNode } from "../Navigation/types";
 import { useMenus } from "../Navigation/MenusContext";
+import type { AppMenuNode } from "../Navigation/types";
 
 export interface AppSiderProps {
   menuItems: AppMenuNode[];
@@ -19,7 +19,7 @@ const ContextualSider = memo(({ contextualMenus }: { contextualMenus: NonNullabl
       mode="inline"
       selectedKeys={contextualMenus.activeKey ? [contextualMenus.activeKey] : []}
       onClick={contextualMenus.onItemClick}
-      items={contextualMenus.items.map(v => ({ key: v.key, label: v.label }) as MenuItem)}
+      items={contextualMenus.items.map((v) => ({ key: v.key, label: v.label }) as MenuItem)}
     />
   </Layout.Sider>
 ));
@@ -37,8 +37,8 @@ export const AppSider = memo(({ menuItems, selectedKey, openKeys, onMenuItemClic
     (v) =>
       ({
         key: v.code,
-        label: v.title
-      }) as MenuItem
+        label: v.title,
+      }) as MenuItem,
   );
 
   return (

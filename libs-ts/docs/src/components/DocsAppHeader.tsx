@@ -1,7 +1,7 @@
-import {ThemeActionsMenu, ThemeModeToggle} from "@libs/starter";
-import {Button, Layout, Menu, Space, Typography} from "@libs/ui";
-import type {ReactNode} from "react";
-import type {NavbarItem} from "../docs/types";
+import { ThemeActionsMenu, ThemeModeToggle } from "@libs/starter";
+import { Button, Layout, Menu, Space, Typography } from "@libs/ui";
+import type { ReactNode } from "react";
+import type { NavbarItem } from "../docs/types";
 
 export interface DocsAppHeaderProps {
   brandText: string;
@@ -16,7 +16,18 @@ export interface DocsAppHeaderProps {
   onSelectNavbar: (key: string) => void;
 }
 
-export function DocsAppHeader({brandText, subtitle, homeDocId, navbar, activeNavbarItem, headerActions, username, onLogout, onSelectHome, onSelectNavbar}: DocsAppHeaderProps) {
+export function DocsAppHeader({
+  brandText,
+  subtitle,
+  homeDocId,
+  navbar,
+  activeNavbarItem,
+  headerActions,
+  username,
+  onLogout,
+  onSelectHome,
+  onSelectNavbar,
+}: DocsAppHeaderProps) {
   return (
     <Layout.Header className="app-header">
       {homeDocId ? (
@@ -37,12 +48,12 @@ export function DocsAppHeader({brandText, subtitle, homeDocId, navbar, activeNav
             flexGrow: 1,
             borderBottom: 0,
             margin: 0,
-            lineHeight: '47px',
+            lineHeight: "47px",
           }}
-          items={navbar.map((item) => ({key: item.docId, label: item.label}))}
+          items={navbar.map((item) => ({ key: item.docId, label: item.label }))}
           mode="horizontal"
           selectedKeys={activeNavbarItem ? [activeNavbarItem.docId] : []}
-          onClick={({key}) => onSelectNavbar(String(key))}
+          onClick={({ key }) => onSelectNavbar(String(key))}
         />
       </div>
       <Space className="header-actions">
@@ -66,7 +77,7 @@ export function DocsAppHeader({brandText, subtitle, homeDocId, navbar, activeNav
             </div>
           </ThemeActionsMenu>
         ) : (
-          <ThemeModeToggle/>
+          <ThemeModeToggle />
         )}
       </Space>
     </Layout.Header>

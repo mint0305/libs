@@ -9,8 +9,12 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "lint": "tsc -b --noEmit && biome check",
-    "lint:fix": "pnpm biome:write",
+    "lint": "biome lint .",
+    "typecheck": "tsc -b --noEmit",
+    "lint:fix": "tsc -b --noEmit && biome lint --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "check": "tsc -b --noEmit && biome check .",
     "biome:check": "biome check",
     "biome:write": "biome check --write",
     "biome:format": "biome format --write",
@@ -21,6 +25,7 @@
     "axios": "^1.16.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.5.9",
     "@libs/devconfig": "workspace:*",
     "typescript": "~7.0.2",
     "vite": "^8.0.13",

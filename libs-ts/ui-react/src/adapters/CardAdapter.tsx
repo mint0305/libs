@@ -1,5 +1,5 @@
 import { Card as AntCard } from "antd";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, MouseEventHandler, ReactNode } from "react";
 import type { BaseComponentProps } from "../types";
 
 export interface CardAdapterProps extends BaseComponentProps {
@@ -10,6 +10,7 @@ export interface CardAdapterProps extends BaseComponentProps {
   bordered?: boolean;
   hoverable?: boolean;
   loading?: boolean;
+  onClick?: MouseEventHandler<HTMLDivElement>;
 }
 
 export interface CardMetaAdapterProps {

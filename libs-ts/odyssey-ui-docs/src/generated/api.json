@@ -1,0 +1,1280 @@
+{
+	"name": "@libs/odyssey-ui",
+	"children": [
+		{
+			"name": "ButtonProps",
+			"children": [
+				{
+					"name": "variant",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "\"solid\" | \"outline\" | \"ghost\""
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Visual treatment."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "\"outline\""
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"name": "size",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseySize"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Control size."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "\"md\""
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"name": "tone",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyTone"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Semantic color."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "\"neutral\""
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"name": "loading",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "boolean"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Shows progress and prevents interaction."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "false"
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"name": "fullWidth",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "boolean"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Expands to the available width."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "false"
+									}
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "CardProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "HTMLAttributes<HTMLDivElement>"
+			}
+		},
+		{
+			"name": "CheckboxIndicatorProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseCheckbox.Indicator>"
+			}
+		},
+		{
+			"name": "CheckboxProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseCheckbox.Root>"
+			}
+		},
+		{
+			"name": "DialogCloseProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDialog.Close>"
+			}
+		},
+		{
+			"name": "DialogContentProps",
+			"children": [
+				{
+					"name": "showOverlay",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"name": "DialogDescriptionProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDialog.Description>"
+			}
+		},
+		{
+			"name": "DialogOverlayProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDialog.Backdrop>"
+			}
+		},
+		{
+			"name": "DialogPortalProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDialog.Portal>"
+			}
+		},
+		{
+			"name": "DialogProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDialog.Root>"
+			}
+		},
+		{
+			"name": "DialogTitleProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDialog.Title>"
+			}
+		},
+		{
+			"name": "DialogTriggerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDialog.Trigger>"
+			}
+		},
+		{
+			"name": "FieldErrorProps",
+			"children": [
+				{
+					"name": "errors",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "Array<{ message?: string } | undefined>"
+					}
+				}
+			]
+		},
+		{
+			"name": "FieldLegendProps",
+			"children": [
+				{
+					"name": "variant",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "\"legend\" | \"label\""
+					}
+				}
+			]
+		},
+		{
+			"name": "FieldProps",
+			"children": [
+				{
+					"name": "orientation",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "\"vertical\" | \"horizontal\" | \"responsive\""
+					}
+				},
+				{
+					"name": "invalid",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"name": "IconButtonProps",
+			"children": [
+				{
+					"name": "aria-label",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Accessible label describing the icon action."
+							}
+						],
+						"blockTags": []
+					}
+				},
+				{
+					"name": "children",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "React.ReactNode"
+					}
+				}
+			]
+		},
+		{
+			"name": "InputProps",
+			"children": [
+				{
+					"name": "size",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseySize"
+					}
+				}
+			]
+		},
+		{
+			"name": "OdysseyButtonTokens",
+			"children": [
+				{
+					"name": "radius",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "fontWeight",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string | number"
+					}
+				}
+			]
+		},
+		{
+			"name": "OdysseyDensity",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "\"comfortable\" | \"compact\""
+			}
+		},
+		{
+			"name": "OdysseyDialogTokens",
+			"children": [
+				{
+					"name": "radius",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "maxWidth",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				}
+			]
+		},
+		{
+			"name": "OdysseyGlobalTokens",
+			"children": [
+				{
+					"name": "background",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "foreground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "card",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "cardForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "popover",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "popoverForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "primary",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "primaryForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "secondary",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "secondaryForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "muted",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "mutedForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "accent",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "accentForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "destructive",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "destructiveForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "border",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "input",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "ring",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "fontSans",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "radius",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				}
+			]
+		},
+		{
+			"name": "OdysseyInputTokens",
+			"children": [
+				{
+					"name": "radius",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				}
+			]
+		},
+		{
+			"name": "OdysseyPreset",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "\"balanced\" | \"soft\" | \"sharp\""
+			}
+		},
+		{
+			"name": "OdysseyProviderProps",
+			"children": [
+				{
+					"name": "children",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "ReactNode"
+					}
+				},
+				{
+					"name": "theme",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyTheme"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Theme applied to this subtree."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "\"system\""
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"name": "density",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyDensity"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Control sizing and spacing applied to this subtree."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "\"comfortable\""
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"name": "preset",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyPreset"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Visual language applied independently from theme and density."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "\"balanced\""
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"name": "tokens",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyTokenOverrides"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Typed convenience API that maps directly to public --od-* variables."
+							}
+						],
+						"blockTags": []
+					}
+				}
+			]
+		},
+		{
+			"name": "OdysseySize",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "\"sm\" | \"md\" | \"lg\""
+			}
+		},
+		{
+			"name": "OdysseyTheme",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "\"light\" | \"dark\" | \"system\""
+			}
+		},
+		{
+			"name": "OdysseyTokenOverrides",
+			"children": [
+				{
+					"name": "global",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "Partial<OdysseyGlobalTokens>"
+					}
+				},
+				{
+					"name": "button",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "Partial<OdysseyButtonTokens>"
+					}
+				},
+				{
+					"name": "input",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "Partial<OdysseyInputTokens>"
+					}
+				},
+				{
+					"name": "dialog",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "Partial<OdysseyDialogTokens>"
+					}
+				}
+			]
+		},
+		{
+			"name": "OdysseyTone",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "\"neutral\" | \"accent\" | \"danger\""
+			}
+		},
+		{
+			"name": "PopoverArrowProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BasePopover.Arrow>"
+			}
+		},
+		{
+			"name": "PopoverCloseProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BasePopover.Close>"
+			}
+		},
+		{
+			"name": "PopoverContentProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BasePopover.Popup>"
+			}
+		},
+		{
+			"name": "PopoverPortalProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BasePopover.Portal>"
+			}
+		},
+		{
+			"name": "PopoverPositionerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BasePopover.Positioner>"
+			}
+		},
+		{
+			"name": "PopoverProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BasePopover.Root>"
+			}
+		},
+		{
+			"name": "PopoverTriggerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BasePopover.Trigger>"
+			}
+		},
+		{
+			"name": "RadioGroupIndicatorProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof Radio.Indicator>"
+			}
+		},
+		{
+			"name": "RadioGroupItemProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof Radio.Root>"
+			}
+		},
+		{
+			"name": "RadioGroupProps",
+			"children": [
+				{
+					"name": "orientation",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "\"horizontal\" | \"vertical\""
+					}
+				}
+			]
+		},
+		{
+			"name": "SelectContentProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.Popup>"
+			}
+		},
+		{
+			"name": "SelectGroupLabelProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.GroupLabel>"
+			}
+		},
+		{
+			"name": "SelectGroupProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.Group>"
+			}
+		},
+		{
+			"name": "SelectIconProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.Icon>"
+			}
+		},
+		{
+			"name": "SelectItemIndicatorProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.ItemIndicator>"
+			}
+		},
+		{
+			"name": "SelectItemProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.Item>"
+			}
+		},
+		{
+			"name": "SelectItemTextProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.ItemText>"
+			}
+		},
+		{
+			"name": "SelectListProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.List>"
+			}
+		},
+		{
+			"name": "SelectPortalProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.Portal>"
+			}
+		},
+		{
+			"name": "SelectPositionerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.Positioner>"
+			}
+		},
+		{
+			"name": "SelectProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.Root>"
+			}
+		},
+		{
+			"name": "SelectTriggerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.Trigger>"
+			}
+		},
+		{
+			"name": "SelectValueProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSelect.Value>"
+			}
+		},
+		{
+			"name": "StackProps",
+			"children": [
+				{
+					"name": "direction",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "\"row\" | \"column\""
+					}
+				},
+				{
+					"name": "gap",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "1 | 2 | 3 | 4 | 6 | 8"
+					}
+				},
+				{
+					"name": "align",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "\"start\" | \"center\" | \"end\" | \"stretch\""
+					}
+				},
+				{
+					"name": "justify",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "\"start\" | \"center\" | \"end\" | \"between\""
+					}
+				}
+			]
+		},
+		{
+			"name": "StyleProps",
+			"children": [
+				{
+					"name": "className",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "style",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "CSSProperties"
+					}
+				}
+			]
+		},
+		{
+			"name": "SwitchProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSwitch.Root>"
+			}
+		},
+		{
+			"name": "SwitchThumbProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSwitch.Thumb>"
+			}
+		},
+		{
+			"name": "TabsIndicatorProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTabs.Indicator>"
+			}
+		},
+		{
+			"name": "TabsListProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTabs.List>"
+			}
+		},
+		{
+			"name": "TabsPanelProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTabs.Panel>"
+			}
+		},
+		{
+			"name": "TabsProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTabs.Root>"
+			}
+		},
+		{
+			"name": "TabsTabProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTabs.Tab>"
+			}
+		},
+		{
+			"name": "TextareaProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "TextareaHTMLAttributes<HTMLTextAreaElement>"
+			}
+		},
+		{
+			"name": "ToastApi",
+			"children": [
+				{
+					"name": "show",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "(toast: ToastInput) => number"
+					}
+				},
+				{
+					"name": "dismiss",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "(id: number) => void"
+					}
+				}
+			]
+		},
+		{
+			"name": "ToastInput",
+			"children": [
+				{
+					"name": "title",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "ReactNode"
+					}
+				},
+				{
+					"name": "description",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "ReactNode"
+					}
+				},
+				{
+					"name": "tone",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "\"neutral\" | \"accent\" | \"danger\""
+					}
+				},
+				{
+					"name": "duration",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "number"
+					}
+				}
+			]
+		},
+		{
+			"name": "ToastProviderProps",
+			"children": [
+				{
+					"name": "children",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "ReactNode"
+					}
+				}
+			]
+		},
+		{
+			"name": "TooltipContentProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTooltip.Popup>"
+			}
+		},
+		{
+			"name": "TooltipPortalProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTooltip.Portal>"
+			}
+		},
+		{
+			"name": "TooltipPositionerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTooltip.Positioner>"
+			}
+		},
+		{
+			"name": "TooltipProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTooltip.Root>"
+			}
+		},
+		{
+			"name": "TooltipProviderProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTooltip.Provider>"
+			}
+		},
+		{
+			"name": "TooltipTriggerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseTooltip.Trigger>"
+			}
+		}
+	]
+}

@@ -1,6 +1,6 @@
+import { useTranslation } from "@libs/i18n";
 import { Space } from "antd";
 import type { AnyObject } from "antd/es/_util/type";
-import { useTranslation } from "@libs/i18n";
 import { SingleSearch } from "./SingleSearch";
 import { Table } from "./Table";
 import type { SingleSearchTableProps, TableQuery } from "./types";
@@ -24,8 +24,7 @@ export const SearchTable = <T extends AnyObject = AnyObject>(props: SingleSearch
   }
 
   const columnTitle = columns.find((c) => c.dataIndex === resolvedSearchField)?.title ?? resolvedSearchField;
-  const searchPlaceholder =
-    searchSchema?.[0]?.placeholder ?? t("ui:form.placeholderInput", { label: String(columnTitle) });
+  const searchPlaceholder = searchSchema?.[0]?.placeholder ?? t("ui:form.placeholderInput", { label: String(columnTitle) });
 
   const toolbar = (
     <Space>

@@ -3,12 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("../adapters/DropdownAdapter", () => {
   const MockDropdown = ({ menu, trigger, style, className, children }: any) => (
-    <div
-      data-testid="mock-dropdown"
-      data-trigger={trigger?.join(",")}
-      style={style}
-      className={className}
-    >
+    <div data-testid="mock-dropdown" data-trigger={trigger?.join(",")} style={style} className={className}>
       <span data-testid="trigger-element">{children}</span>
       <ul data-testid="dropdown-menu">
         {menu?.items?.map((item: any) =>
@@ -26,7 +21,7 @@ vi.mock("../adapters/DropdownAdapter", () => {
               {item?.icon && <span data-testid="item-icon">{item?.icon}</span>}
               {item?.extra && <span data-testid="item-extra">{item?.extra}</span>}
             </li>
-          )
+          ),
         )}
       </ul>
     </div>

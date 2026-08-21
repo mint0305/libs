@@ -1,0 +1,15 @@
+---
+title: 从 @libs/ui 迁移
+sidebar_position: 3
+---
+
+# 从 @libs/ui 迁移
+
+迁移采用逐页、逐组件策略，不提供 Ant Design props 兼容层。
+
+1. 在页面根部接入 `OdysseyProvider`。
+2. 从 Button、Input、Card 等基础组件开始替换。
+3. 单独验证 Dialog、Select 和 Toast 的焦点与浮层行为。
+4. 删除页面不再使用的 Ant Design 样式和类型。
+
+复杂 Table、DatePicker 与 schema Form 暂时继续使用现有 `@libs/ui`。

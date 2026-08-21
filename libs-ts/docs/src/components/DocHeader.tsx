@@ -16,7 +16,19 @@ export function DocHeader({ breadcrumbs, onSelect }: DocHeaderProps) {
           const isLast = index === breadcrumbs.length - 1;
           return {
             key: `${breadcrumb.docId}-${breadcrumb.label}`,
-            title: isLast ? <span aria-current="page">{breadcrumb.label}</span> : <a href="" onClick={(e) => { e.preventDefault(); onSelect(breadcrumb.docId); }}>{breadcrumb.label}</a>,
+            title: isLast ? (
+              <span aria-current="page">{breadcrumb.label}</span>
+            ) : (
+              <a
+                href=""
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelect(breadcrumb.docId);
+                }}
+              >
+                {breadcrumb.label}
+              </a>
+            ),
           };
         })}
       />

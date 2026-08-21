@@ -1,0 +1,32 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:where([data-od-root]) {
+  color: var(--od-foreground);
+  font-family: var(--od-font-sans);
+  line-height: var(--od-line-height-normal);
+}
+
+:where([data-od-portal-host]) {
+  display: contents;
+}
+
+:where([data-od-portal]) {
+  font-family: var(--od-font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-od-root], [data-od-portal]) *,
+  :where([data-od-root], [data-od-portal]) *::before,
+  :where([data-od-root], [data-od-portal]) *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}

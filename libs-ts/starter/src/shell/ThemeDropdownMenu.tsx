@@ -37,11 +37,7 @@ export const ThemeDropdownMenu = () => {
     <DropdownMenu
       icon={<BgColorsOutlined style={{ fontSize: 16 }} />}
       items={items}
-      selectedKeys={[
-        `preset-${preset}`,
-        compact ? "compact" : "",
-        happyWork ? "happy-work" : "",
-      ]}
+      selectedKeys={[`preset-${preset}`, compact ? "compact" : "", happyWork ? "happy-work" : ""]}
       onClick={({ key }) => {
         if (key.startsWith("preset-")) {
           setPreset(key.replace("preset-", "") as ThemePresetName);

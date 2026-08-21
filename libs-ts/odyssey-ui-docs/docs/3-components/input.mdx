@@ -1,0 +1,22 @@
+---
+title: Input 与 Textarea
+sidebar_position: 3
+---
+
+# Input 与 Textarea
+
+## 何时使用
+
+始终使用可见的 `<label>` 描述输入目的；placeholder 不能替代标签。
+
+<ComponentDemo id="input" />
+<ComponentDemo id="textarea" />
+
+## 无障碍
+
+使用原生 label 或 FieldLabel 关联控件；错误和帮助信息通过 `aria-describedby` 关联，错误状态同时设置 `aria-invalid`。
+
+## API
+
+<ApiTable name="InputProps" />
+<ApiTable name="TextareaProps" />

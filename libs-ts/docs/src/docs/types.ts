@@ -35,6 +35,18 @@ export interface DocRecord {
   title: string;
 }
 
+export interface DocsCatalog {
+  defaultDocId: string | undefined;
+  docAssets: Record<string, string>;
+  docPaths: Record<string, string>;
+  docRoutes: Record<string, string>;
+  docs: DocRecord[];
+  homeDocId?: string;
+  navbar: NavbarItem[];
+  navTree: NavNode[];
+  siteConfig: { basePath: string; docsDir: string; subtitle?: string; title: string };
+}
+
 export interface DocLinkTarget {
   docId: string;
   hash?: string;

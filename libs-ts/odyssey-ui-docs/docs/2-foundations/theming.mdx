@@ -1,0 +1,46 @@
+---
+title: 主题与定制
+sidebar_position: 2
+---
+
+# 主题与定制
+
+OdysseyProvider 的颜色主题、密度和视觉预设相互独立。主题支持 light、dark、system，密度支持 comfortable、compact，预设支持 balanced、soft、sharp。它们都可以嵌套，浮层会渲染到对应 Provider 的 Portal 容器。
+
+~~~tsx
+<OdysseyProvider theme="dark" density="compact" preset="sharp">
+  <App />
+</OdysseyProvider>
+~~~
+
+使用语义配对定制品牌主题：
+
+~~~css
+[data-od-theme="light"] {
+  --od-primary: oklch(0.52 0.14 185);
+  --od-primary-foreground: oklch(0.99 0.01 185);
+  --od-ring: oklch(0.62 0.12 185);
+  --od-radius: 0.75rem;
+}
+~~~
+
+不要覆盖 --od-palette-*、Base UI 状态属性或单个组件内部选择器。新增主题必须验证 foreground/background 配对的对比度。
+
+## 类型化 Token
+
+CSS Variables 是 Odyssey 唯一的主题协议。React 项目也可以使用 tokens 属性，它只会把类型安全的配置映射为当前 Provider 上的 CSS Variables，不会插入 style 标签或运行主题算法。
+
+~~~tsx
+<OdysseyProvider
+  tokens={{
+    global: { primary: "oklch(0.52 0.14 185)" },
+    components: { dialog: { maxWidth: "42rem" } },
+  }}
+>
+  <App />
+</OdysseyProvider>
+~~~
+
+严格 CSP 环境应使用 className 和外部 CSS 覆盖，避免行内 style。
+
+<ApiTable name="OdysseyProviderProps" />

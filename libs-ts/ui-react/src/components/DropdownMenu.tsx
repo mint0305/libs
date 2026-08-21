@@ -1,5 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
 import { Badge, Button, theme } from "antd";
+import type { CSSProperties, ReactNode } from "react";
 import { Dropdown, type DropdownMenuItem } from "./Dropdown";
 
 export type DropdownMenuItemType = "button" | "select";
@@ -67,12 +67,7 @@ export const DropdownMenu = ({ label, icon, items, selectedKeys, onClick, style,
   });
 
   return (
-    <Dropdown
-      menu={{ items: menuItems }}
-      trigger={[triggerSubMenuAction]}
-      style={style}
-      className={className}
-    >
+    <Dropdown menu={{ items: menuItems }} trigger={[triggerSubMenuAction]} style={style} className={className}>
       <Button
         type="text"
         style={{
