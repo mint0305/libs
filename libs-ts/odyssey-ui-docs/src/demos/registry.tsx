@@ -2,6 +2,12 @@
 import {
   Button,
   Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
   Checkbox,
   CheckboxIndicator,
   Dialog,
@@ -13,6 +19,7 @@ import {
   DialogTrigger,
   IconButton,
   Input,
+  OdysseyProvider,
   Popover,
   PopoverContent,
   PopoverPortal,
@@ -219,12 +226,60 @@ export const demos: Record<string, DemoDefinition> = {
       disabled: { type: "boolean" },
       loading: { type: "boolean" },
       size: { type: "select", options: ["sm", "md", "lg"] },
-      variant: { type: "select", options: ["solid", "outline", "ghost"] },
+      variant: { type: "select", options: ["solid", "outline", "soft", "ghost", "link"] },
     },
     "Button",
   ),
   iconButton: simple(IconButton, { "aria-label": "收藏", children: "★" }, {}, "IconButton"),
-  card: simple(Card, { children: "一张轻量、克制的内容卡片。" }, {}, "Card"),
+  card: {
+    Component: () => (
+      <Card style={{ maxWidth: "28rem" }}>
+        <CardHeader>
+          <CardTitle>设计工作区</CardTitle>
+          <CardDescription>管理团队主题、组件与发布状态。</CardDescription>
+          <CardAction>
+            <Button size="sm" variant="ghost">
+              设置
+            </Button>
+          </CardAction>
+        </CardHeader>
+        <CardContent>三个视觉预设共享同一套可访问组件 API。</CardContent>
+        <CardFooter>
+          <Button variant="solid">打开工作区</Button>
+          <Button>查看变更</Button>
+        </CardFooter>
+      </Card>
+    ),
+    controls: {},
+    initialProps: {},
+    source: () => `<Card>\n  <CardHeader>…</CardHeader>\n  <CardContent>…</CardContent>\n  <CardFooter>…</CardFooter>\n</Card>`,
+  },
+  presetGallery: {
+    Component: () => (
+      <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(15rem, 1fr))" }}>
+        {(["default", "shadcn", "ant-design"] as const).map((preset) => (
+          <OdysseyProvider key={preset} preset={preset} colorScheme="light">
+            <Card>
+              <CardHeader>
+                <CardTitle>{preset}</CardTitle>
+                <CardDescription>同一组件结构，不同视觉 recipe。</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Input aria-label={`${preset} 邮箱`} placeholder="name@example.com" />
+              </CardContent>
+              <CardFooter>
+                <Button variant="solid">继续</Button>
+                <Button>取消</Button>
+              </CardFooter>
+            </Card>
+          </OdysseyProvider>
+        ))}
+      </div>
+    ),
+    controls: {},
+    initialProps: {},
+    source: () => `<OdysseyProvider preset="shadcn">…</OdysseyProvider>`,
+  },
   stack: simple(Stack, { children: "纵向排列的内容", gap: 4 }, { gap: { type: "select", options: ["1", "2", "3", "4", "6", "8"] } }, "Stack"),
   input: simple(Input, { placeholder: "输入昵称" }, { disabled: { type: "boolean" }, placeholder: { type: "text" } }, "Input"),
   textarea: simple(Textarea, { placeholder: "写下你的想法" }, { disabled: { type: "boolean" }, placeholder: { type: "text" } }, "Textarea"),

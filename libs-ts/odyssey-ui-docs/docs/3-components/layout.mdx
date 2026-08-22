@@ -7,10 +7,23 @@ sidebar_position: 2
 
 ## 何时使用
 
-Card 提供内容分组，Stack 负责一维布局与统一间距。
+Card 提供内容分组，并通过 Header、Title、Description、Action、Content、Footer 形成稳定的内部排版；Stack 负责一维布局与统一间距。
 
 <ComponentDemo id="card" />
+<ComponentDemo id="presetGallery" />
 <ComponentDemo id="stack" />
+
+~~~tsx
+<Card>
+  <CardHeader>
+    <CardTitle>标题</CardTitle>
+    <CardDescription>说明</CardDescription>
+    <CardAction>操作</CardAction>
+  </CardHeader>
+  <CardContent>内容</CardContent>
+  <CardFooter>底部操作</CardFooter>
+</Card>
+~~~
 
 ## API
 

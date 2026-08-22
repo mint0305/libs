@@ -1,0 +1,30 @@
+.spinner {
+  display: inline-block;
+  flex: none;
+  border: 2px solid color-mix(in oklch, currentColor 24%, transparent);
+  border-block-start-color: currentColor;
+  border-radius: 50%;
+  animation: spin var(--od-duration-slow) linear infinite;
+}
+.sm {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.md {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.lg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 1.2s;
+  }
+}

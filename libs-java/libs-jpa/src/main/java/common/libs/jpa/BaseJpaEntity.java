@@ -5,6 +5,7 @@ import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import jakarta.persistence.Version;
+import java.time.Instant;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
@@ -14,33 +15,28 @@ import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import java.time.Instant;
-
 @Getter
 @Setter
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
 public abstract class BaseJpaEntity {
-    @Id
-    @UuidGenerator
-    private String id;
+  @Id @UuidGenerator private String id;
 
-    @CreatedBy
-    @Column(nullable = false)
-    private String createdBy;
+  @CreatedBy
+  @Column(nullable = false)
+  private String createdBy;
 
-    @CreatedDate
-    @Column(nullable = false)
-    private Instant createdDate;
+  @CreatedDate
+  @Column(nullable = false)
+  private Instant createdDate;
 
-    @LastModifiedBy
-    @Column(nullable = false)
-    private String lastModifiedBy;
+  @LastModifiedBy
+  @Column(nullable = false)
+  private String lastModifiedBy;
 
-    @LastModifiedDate
-    @Column(nullable = false)
-    private Instant lastModifiedDate;
+  @LastModifiedDate
+  @Column(nullable = false)
+  private Instant lastModifiedDate;
 
-    @Version
-    private Long version = 0L;
+  @Version private Long version = 0L;
 }

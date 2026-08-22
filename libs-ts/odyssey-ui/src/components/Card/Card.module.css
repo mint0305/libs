@@ -1,0 +1,49 @@
+.card {
+  background: var(--od-card);
+  border: 1px solid var(--od-border);
+  border-radius: var(--od-card-radius);
+  box-shadow: var(--od-card-shadow);
+  color: var(--od-card-foreground);
+  display: flex;
+  flex-direction: column;
+  gap: var(--od-card-gap);
+  padding-block: var(--od-space-6);
+}
+.card:not(:has(> [data-od-slot^="card-"])) {
+  padding-inline: var(--od-space-6);
+}
+.cardHeader {
+  border-bottom: var(--od-card-header-divider-width) solid var(--od-border);
+  display: grid;
+  gap: var(--od-space-2);
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-inline: var(--od-space-6);
+}
+.cardTitle {
+  font-size: var(--od-font-size-lg);
+  font-weight: var(--od-font-weight-semibold);
+  grid-column: 1;
+  letter-spacing: -0.015em;
+  line-height: var(--od-line-height-tight);
+}
+.cardDescription {
+  color: var(--od-muted-foreground);
+  font-size: var(--od-font-size-sm);
+  grid-column: 1;
+  line-height: var(--od-line-height-normal);
+}
+.cardAction {
+  align-self: start;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.cardContent {
+  padding-inline: var(--od-space-6);
+}
+.cardFooter {
+  align-items: center;
+  border-top: var(--od-card-footer-divider-width) solid var(--od-border);
+  display: flex;
+  gap: var(--od-space-2);
+  padding-inline: var(--od-space-6);
+}

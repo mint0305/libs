@@ -10,27 +10,28 @@ describe("OdysseyProvider", () => {
       </OdysseyProvider>,
     );
     const root = container.querySelector("[data-od-root]");
+    expect(root).toHaveAttribute("data-od-color-scheme", "system");
     expect(root).toHaveAttribute("data-od-theme", "system");
     expect(root).toHaveAttribute("data-od-density", "comfortable");
-    expect(root).toHaveAttribute("data-od-preset", "balanced");
+    expect(root).toHaveAttribute("data-od-preset", "default");
+    expect(root?.getAttribute("style")).toBeNull();
   });
 
-  it("maps typed token overrides to CSS variables", () => {
-    const { container } = render(
-      <OdysseyProvider preset="soft" tokens={{ global: { primary: "hotpink" }, components: { dialog: { maxWidth: "42rem" } } }}>
-        content
-      </OdysseyProvider>,
-    );
+  it("switches arbitrary compiled preset names without inline token state", () => {
+    const { container, rerender } = render(<OdysseyProvider preset="brand-a">content</OdysseyProvider>);
     const root = container.querySelector<HTMLElement>("[data-od-root]");
-    expect(root).toHaveAttribute("data-od-preset", "soft");
-    expect(root?.style.getPropertyValue("--od-primary")).toBe("hotpink");
-    expect(root?.style.getPropertyValue("--od-dialog-max-width")).toBe("42rem");
+    expect(root).toHaveAttribute("data-od-preset", "brand-a");
+    expect(root?.getAttribute("style")).toBeNull();
+
+    rerender(<OdysseyProvider preset="brand-b">content</OdysseyProvider>);
+    expect(root).toHaveAttribute("data-od-preset", "brand-b");
+    expect(root?.getAttribute("style")).toBeNull();
   });
 
   it("keeps portals inside the matching nested provider", () => {
     const { container } = render(
-      <OdysseyProvider theme="light">
-        <OdysseyProvider theme="dark" density="compact">
+      <OdysseyProvider colorScheme="light">
+        <OdysseyProvider colorScheme="dark" density="compact">
           <Dialog defaultOpen>
             <DialogContent>
               <DialogTitle>Nested dialog</DialogTitle>content

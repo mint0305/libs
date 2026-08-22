@@ -12,16 +12,16 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @ConditionalOnBean(PermissionChecker.class)
 public class RbacAutoConfiguration implements WebMvcConfigurer {
 
-    private final PermissionChecker checker;
-    private final SessionContext sessionContext;
+  private final PermissionChecker checker;
+  private final SessionContext sessionContext;
 
-    public RbacAutoConfiguration(PermissionChecker checker, SessionContext sessionContext) {
-        this.checker = checker;
-        this.sessionContext = sessionContext;
-    }
+  public RbacAutoConfiguration(PermissionChecker checker, SessionContext sessionContext) {
+    this.checker = checker;
+    this.sessionContext = sessionContext;
+  }
 
-    @Override
-    public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(new RbacInterceptor(checker, sessionContext));
-    }
+  @Override
+  public void addInterceptors(InterceptorRegistry registry) {
+    registry.addInterceptor(new RbacInterceptor(checker, sessionContext));
+  }
 }

@@ -6,10 +6,10 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class Langchain4jEmbeddingClient implements EmbeddingClient {
 
-    private final EmbeddingModel embeddingModel;
+  private final EmbeddingModel embeddingModel;
 
-    @Override
-    public float[] embed(String text) {
-        return embeddingModel.embed(text).content().vector();
-    }
+  @Override
+  public float[] embed(String text) {
+    return embeddingModel.embed(text).content().vector();
+  }
 }

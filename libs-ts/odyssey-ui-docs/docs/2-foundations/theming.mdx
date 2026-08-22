@@ -5,42 +5,67 @@ sidebar_position: 2
 
 # 主题与定制
 
-OdysseyProvider 的颜色主题、密度和视觉预设相互独立。主题支持 light、dark、system，密度支持 comfortable、compact，预设支持 balanced、soft、sharp。它们都可以嵌套，浮层会渲染到对应 Provider 的 Portal 容器。
+Odyssey 0.5 使用 Seed → Semantic → Component Token。颜色模式、密度和视觉预设彼此独立，浮层始终继承对应 Provider。
 
 ~~~tsx
-<OdysseyProvider theme="dark" density="compact" preset="sharp">
+<OdysseyProvider colorScheme="dark" density="compact" preset="shadcn"><App /></OdysseyProvider>
+~~~
+
+## 视觉预设
+
+- `default` 是 Odyssey 自有的平衡视觉。
+- `shadcn` 借鉴中性色、低阴影和清晰 focus ring。
+- `ant-design` 借鉴蓝色状态色阶、32px 控件和明确边框反馈。
+
+<ComponentDemo id="presetGallery" />
+
+内置预设不是封闭枚举。应用在 TypeScript 中通过 Seed 定义品牌输入，构建期解析器生成交互状态、暗色状态和静态 CSS：
+
+~~~tsx
+import { defineOdysseyPresets } from "@libs/odyssey-ui/theme-tools";
+
+const presets = defineOdysseyPresets({
+  consumer: {
+    seed: {
+      colors: { primary: "oklch(0.48 0.14 160)" },
+      geometry: { radius: 10, controlHeight: 36 },
+    },
+    components: { card: { shadow: "none" } },
+  },
+});
+~~~
+
+所有 preset 都以 TypeScript 配置为唯一来源，并使用同一个编译器生成 CSS：
+
+~~~ts
+import { compileOdysseyPresetCss } from "@libs/odyssey-ui/theme-tools";
+
+const css = compileOdysseyPresetCss(presets);
+// 构建脚本将结果写入并加载 odyssey-presets.css
+~~~
+
+加载生成文件后，Provider 只需切换名称，不需要接收 preset 配置：
+
+~~~tsx
+<OdysseyProvider preset={currentPreset}>
   <App />
 </OdysseyProvider>
 ~~~
 
-使用语义配对定制品牌主题：
+静态 preset CSS 应在应用启动前加载，避免首次切换时闪烁。Odyssey 不从数据库或 Provider 参数生成运行时主题；无法在构建时确定的主题不属于当前支持范围。
+
+文档站的 Theme、Compact 与 Dark 直接驱动 Provider；Radius 与 Primary color 是文档构建期生成的有限静态候选，不属于 Provider 的运行时主题 API。
+
+## 局部覆盖
+
+业务仍可通过普通 CSS 覆盖公开变量，但这不受 preset 类型系统保护：
 
 ~~~css
-[data-od-theme="light"] {
-  --od-primary: oklch(0.52 0.14 185);
-  --od-primary-foreground: oklch(0.99 0.01 185);
-  --od-ring: oklch(0.62 0.12 185);
-  --od-radius: 0.75rem;
+.billing-panel {
+  --od-dialog-max-width: 42rem;
 }
 ~~~
 
-不要覆盖 --od-palette-*、Base UI 状态属性或单个组件内部选择器。新增主题必须验证 foreground/background 配对的对比度。
-
-## 类型化 Token
-
-CSS Variables 是 Odyssey 唯一的主题协议。React 项目也可以使用 tokens 属性，它只会把类型安全的配置映射为当前 Provider 上的 CSS Variables，不会插入 style 标签或运行主题算法。
-
-~~~tsx
-<OdysseyProvider
-  tokens={{
-    global: { primary: "oklch(0.52 0.14 185)" },
-    components: { dialog: { maxWidth: "42rem" } },
-  }}
->
-  <App />
-</OdysseyProvider>
-~~~
-
-严格 CSP 环境应使用 className 和外部 CSS 覆盖，避免行内 style。
+Preset Seed 支持 `#rrggbb` 和 `oklch()` 色值。不要覆盖内部 palette、Base UI 状态属性或 CSS Module 类名。
 
 <ApiTable name="OdysseyProviderProps" />

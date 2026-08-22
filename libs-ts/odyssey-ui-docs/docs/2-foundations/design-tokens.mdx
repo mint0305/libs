@@ -9,6 +9,8 @@ Odyssey v2 使用 OKLCH 和 --od-* 命名空间。内部 palette 只负责提供
 
 颜色表面与其内容总是成对出现，例如 --od-primary / --od-primary-foreground。primary 表示品牌和主要操作，accent 只表示悬停或选中等低强调交互状态。
 
+反馈状态同样使用成对语义 Token：--od-success / --od-success-foreground 与 --od-warning / --od-warning-foreground；错误状态继续使用 destructive 系列。
+
 ## 语义颜色
 
 <TokenTable group="color" />
@@ -31,6 +33,8 @@ Odyssey v2 使用 OKLCH 和 --od-* 命名空间。内部 palette 只负责提供
 
 <TokenTable group="shadow" />
 <TokenTable group="motion" />
+
+预设通过公开 Alias 与 Component Token 组合实现。所有 preset 只在 TypeScript 中定义，静态选择器由生成器写入 `tokens.css`；组件不得针对品牌名称写死颜色，也不得手工编辑生成的 Token CSS。
 
 ## 密度与层级
 

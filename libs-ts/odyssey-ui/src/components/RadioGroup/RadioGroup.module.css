@@ -1,0 +1,65 @@
+.group {
+  display: flex;
+  gap: var(--od-space-3);
+}
+.group[data-orientation="horizontal"] {
+  flex-direction: row;
+}
+.group[data-orientation="vertical"] {
+  flex-direction: column;
+}
+.control {
+  appearance: none;
+  aspect-ratio: 1;
+  background: var(--od-background);
+  border: 1px solid var(--od-input);
+  border-radius: 50%;
+  block-size: 1.25rem;
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  inline-size: 1.25rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  position: relative;
+  transition:
+    background var(--od-duration-fast) var(--od-ease-standard),
+    border-color var(--od-duration-fast) var(--od-ease-standard),
+    box-shadow var(--od-duration-fast) var(--od-ease-standard);
+  vertical-align: -0.1875em;
+}
+.control:hover:not([data-disabled]) {
+  border-color: var(--od-primary-hover);
+}
+.control:focus-visible {
+  box-shadow: var(--od-input-active-shadow);
+  outline: none;
+  outline-offset: 2px;
+}
+.control[aria-invalid="true"] {
+  border-color: var(--od-destructive);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--od-destructive) 18%, transparent);
+}
+.control[data-disabled] {
+  background: var(--od-disabled);
+  color: var(--od-disabled-foreground);
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+.control[data-checked]::after {
+  background: var(--od-primary);
+  block-size: 0.625rem;
+  border-radius: 50%;
+  content: "";
+  inline-size: 0.625rem;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.indicator {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}

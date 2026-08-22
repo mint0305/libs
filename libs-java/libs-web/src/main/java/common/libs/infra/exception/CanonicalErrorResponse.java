@@ -10,10 +10,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CanonicalErrorResponse {
-    private String error;
-    private String message;
-    private Object details;
-    private String path;
-    private String timestamp;
-    private String requestId;
+  private String error;
+  private String message;
+  private Object details;
+  private String path;
+  private String timestamp;
+  private String requestId;
 }

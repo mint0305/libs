@@ -1,0 +1,142 @@
+.control {
+  align-items: center;
+  border: 1px solid var(--od-border);
+  border-radius: var(--od-radius-md);
+  display: inline-flex;
+  font-family: inherit;
+  font-size: var(--od-font-size-md);
+  gap: var(--od-control-gap);
+  justify-content: center;
+  line-height: var(--od-line-height-tight);
+  min-height: var(--od-control-height-md);
+  padding: 0 var(--od-control-padding-md);
+  transition:
+    background var(--od-duration-fast),
+    border-color var(--od-duration-fast),
+    color var(--od-duration-fast),
+    box-shadow var(--od-duration-fast),
+    transform var(--od-duration-fast);
+  transition-timing-function: var(--od-ease-standard);
+}
+.control:focus-visible {
+  outline: var(--od-focus-ring-width) solid color-mix(in oklch, var(--od-ring) 40%, transparent);
+  outline-offset: 2px;
+}
+.control:disabled {
+  background: var(--od-disabled);
+  color: var(--od-disabled-foreground);
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+.sm {
+  font-size: var(--od-font-size-sm);
+  min-height: var(--od-control-height-sm);
+  padding-inline: var(--od-control-padding-sm);
+}
+.md {
+  min-height: var(--od-control-height-md);
+}
+.lg {
+  font-size: var(--od-font-size-lg);
+  min-height: var(--od-control-height-lg);
+  padding-inline: var(--od-control-padding-lg);
+}
+.button {
+  background: var(--od-background);
+  border-radius: var(--od-button-radius);
+  box-shadow: var(--od-button-shadow);
+  color: var(--od-foreground);
+  cursor: pointer;
+  font-weight: var(--od-button-font-weight);
+}
+.button:hover:not(:disabled) {
+  background: var(--od-accent);
+  color: var(--od-accent-foreground);
+}
+.solid {
+  background: var(--od-primary);
+  border-color: var(--od-primary);
+  color: var(--od-primary-foreground);
+}
+.solid:hover:not(:disabled) {
+  background: var(--od-primary-hover);
+  border-color: var(--od-primary-hover);
+  color: var(--od-primary-foreground);
+}
+.solid:active:not(:disabled) {
+  background: var(--od-primary-active);
+  border-color: var(--od-primary-active);
+  color: var(--od-primary-foreground);
+}
+.outline:active:not(:disabled),
+.soft:active:not(:disabled),
+.ghost:active:not(:disabled) {
+  background: color-mix(in oklch, var(--od-accent) 82%, var(--od-foreground));
+  transform: translateY(1px);
+}
+.soft {
+  background: var(--od-accent);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--od-accent-foreground);
+}
+.soft:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--od-accent) 88%, var(--od-foreground));
+}
+.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.link {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--od-primary);
+  padding-inline: var(--od-space-1);
+  text-underline-offset: 0.25em;
+}
+.link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.danger:not(.solid) {
+  color: var(--od-destructive);
+}
+.danger.solid {
+  background: var(--od-destructive);
+  border-color: var(--od-destructive);
+  color: var(--od-destructive-foreground);
+}
+.danger.solid:hover:not(:disabled) {
+  background: var(--od-destructive-hover);
+  border-color: var(--od-destructive-hover);
+  color: var(--od-destructive-foreground);
+}
+.danger.solid:active:not(:disabled) {
+  background: var(--od-destructive-active);
+  border-color: var(--od-destructive-active);
+  color: var(--od-destructive-foreground);
+}
+.danger:focus-visible {
+  outline-color: color-mix(in oklch, var(--od-destructive) 36%, transparent);
+}
+.fullWidth {
+  width: 100%;
+}
+.spinner {
+  animation: od-spin 0.7s linear infinite;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  border-right-color: transparent;
+  height: 1em;
+  width: 1em;
+}
+@keyframes od-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (pointer: coarse) {
+  .control {
+    min-height: max(var(--od-control-height-md), 44px);
+  }
+}

@@ -11,6 +11,5 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ByIdParam {
-    @NotBlank
-    private String id;
+  @NotBlank private String id;
 }

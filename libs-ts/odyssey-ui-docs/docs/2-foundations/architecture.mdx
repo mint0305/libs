@@ -11,9 +11,26 @@ Odyssey 使用 Base UI 提供交互与无障碍语义，使用 CSS Modules 提�
 
 组件的 CSS Module 类名属于私有实现。`data-od-slot`、`data-variant`、`data-size`、`data-tone`、`data-orientation` 和文档中列出的 `--od-*` 是稳定定制契约。
 
+## 组件样式边界
+
+每个公共组件族使用同名目录，共置 React 实现、CSS Module、测试和目录导出：
+
+```text
+components/
+  Button/
+    Button.tsx
+    Button.module.css
+    Button.test.tsx
+    index.ts
+```
+
+Card、Dialog、Tabs 等复合组件的命名部件共享一个组件目录和一个样式入口。组件不能导入其他组件的 CSS Module；颜色、尺寸、圆角、阴影和动效通过 Token 共享，少量结构声明保留在各自模块中。这样可以让视觉调整、状态修复和删除组件都限制在明确边界内。
+
+不建立 `core`、`choice`、`overlay` 等按视觉类别聚合的样式文件，也不使用跨文件 `composes`。跨组件代码依赖直接引用对应实现，公共入口仅负责导出。
+
 ## Token 生命周期
 
-Seed 与 Map Token 只在库的设计和构建阶段使用。组件只能读取公开 Alias Token 和必要的 Component Token。light/dark、density 和 preset 都由静态 CSS 声明，浏览器中不会运行 Token 派生算法。
+Seed、Map Token 和主题解析器只在设计与构建阶段使用。组件只能读取公开 Alias Token 和必要的 Component Token。light/dark、density 和 preset 都由生成的静态 CSS 声明；浏览器主包不包含 Token 派生算法。
 
 ## 定制顺序
 

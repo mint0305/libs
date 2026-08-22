@@ -1,0 +1,24 @@
+---
+title: 迁移到 0.4
+sidebar_position: 5
+---
+
+# 迁移到 0.4
+
+0.4 提供 `default`、`shadcn`、`ant-design` 三套内置视觉预设，同时将 preset 名称开放为字符串，并允许应用注册自己的 preset registry。
+
+## Preset
+
+`balanced` 直接替换为 `default`：
+
+~~~tsx
+<OdysseyProvider preset="default"><App /></OdysseyProvider>
+~~~
+
+原 `soft` 可使用 `default` 并覆盖 `global.radius`、`button.fontWeight` 与 `card.shadow`；原 `sharp` 可使用 `default` 并降低 `global.radius` 与阴影。0.4 不保留旧字符串兼容别名，TypeScript 会在升级时指出所有调用点。
+
+## Card
+
+旧的 `<Card>{children}</Card>` 继续有效。需要完整内容层级时使用 `CardHeader`、`CardTitle`、`CardDescription`、`CardAction`、`CardContent` 和 `CardFooter`。
+
+升级后应在 light/dark、comfortable/compact 组合下检查品牌 Token 覆盖、键盘焦点和移动端 44px 点击区域。

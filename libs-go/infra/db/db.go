@@ -98,4 +98,3 @@ func (dm *DBManager) HealthCheck(ctx context.Context) bool {
 	err := dm.Ping(ctx)
 	return err == nil
 }
-

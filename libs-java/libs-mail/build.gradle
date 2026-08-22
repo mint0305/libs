@@ -12,6 +12,6 @@ dependencies {
     api 'org.springframework.boot:spring-boot-starter-mail'
     api project(":libs-springcore")
     api project(":libs-util")
-    
+
     api 'org.apache.commons:commons-compress'
 }

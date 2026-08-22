@@ -98,4 +98,3 @@ func (s DingMessageSender) Send(to []string, msg string) error {
 
 	return nil
 }
-

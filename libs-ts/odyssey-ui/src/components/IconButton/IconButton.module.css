@@ -1,0 +1,10 @@
+.iconButton {
+  padding: 0;
+  width: var(--od-control-height-md);
+}
+.iconButton[data-size="sm"] {
+  width: var(--od-control-height-sm);
+}
+.iconButton[data-size="lg"] {
+  width: var(--od-control-height-lg);
+}

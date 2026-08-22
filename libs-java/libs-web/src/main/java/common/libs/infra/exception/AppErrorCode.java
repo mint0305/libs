@@ -3,7 +3,7 @@ package common.libs.infra.exception;
 import org.springframework.http.HttpStatus;
 
 public interface AppErrorCode {
-    String getCode();
+  String getCode();
 
-    HttpStatus getStatus();
+  HttpStatus getStatus();
 }

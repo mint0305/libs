@@ -3,8 +3,8 @@ package ratelimit
 import (
 	"net/http"
 
-	"github.com/gin-gonic/gin"
 	"common.libs/web"
+	"github.com/gin-gonic/gin"
 )
 
 // KeyFunc extracts the rate limit key from a request.

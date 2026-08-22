@@ -11,8 +11,8 @@ import org.springframework.context.annotation.Configuration;
 @ComponentScan
 public class JpaConfiguration {
 
-    @Bean
-    public EntityCommander appEntityManager(EntityManager entityManager) {
-        return new EntityCommanderImpl(entityManager);
-    }
+  @Bean
+  public EntityCommander appEntityManager(EntityManager entityManager) {
+    return new EntityCommanderImpl(entityManager);
+  }
 }

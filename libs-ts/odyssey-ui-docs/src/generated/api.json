@@ -2,6 +2,100 @@
 	"name": "@libs/odyssey-ui",
 	"children": [
 		{
+			"name": "AlertDialogBackdropProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseAlertDialog.Backdrop>"
+			}
+		},
+		{
+			"name": "AlertDialogCloseProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseAlertDialog.Close>"
+			}
+		},
+		{
+			"name": "AlertDialogDescriptionProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseAlertDialog.Description>"
+			}
+		},
+		{
+			"name": "AlertDialogPopupProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseAlertDialog.Popup>"
+			}
+		},
+		{
+			"name": "AlertDialogPortalProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseAlertDialog.Portal>"
+			}
+		},
+		{
+			"name": "AlertDialogProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseAlertDialog.Root>"
+			}
+		},
+		{
+			"name": "AlertDialogTitleProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseAlertDialog.Title>"
+			}
+		},
+		{
+			"name": "AlertDialogTriggerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseAlertDialog.Trigger>"
+			}
+		},
+		{
+			"name": "AlertProps",
+			"children": [
+				{
+					"name": "tone",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyFeedbackTone"
+					}
+				}
+			]
+		},
+		{
+			"name": "BadgeProps",
+			"children": [
+				{
+					"name": "tone",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyFeedbackTone"
+					}
+				}
+			]
+		},
+		{
 			"name": "ButtonProps",
 			"children": [
 				{
@@ -11,7 +105,7 @@
 					},
 					"type": {
 						"type": "display",
-						"name": "\"solid\" | \"outline\" | \"ghost\""
+						"name": "\"solid\" | \"outline\" | \"soft\" | \"ghost\" | \"link\""
 					},
 					"comment": {
 						"summary": [
@@ -166,6 +260,47 @@
 			}
 		},
 		{
+			"name": "CompileOdysseyPresetCssOptions",
+			"children": [
+				{
+					"name": "includeRoot",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "boolean"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Emits the complete default/light/comfortable fallback on data-od-root."
+							}
+						],
+						"blockTags": []
+					}
+				},
+				{
+					"name": "banner",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Header placed before generated declarations."
+							}
+						],
+						"blockTags": []
+					}
+				}
+			]
+		},
+		{
 			"name": "DialogCloseProps",
 			"children": [],
 			"type": {
@@ -234,6 +369,86 @@
 			"type": {
 				"type": "display",
 				"name": "ComponentPropsWithoutRef<typeof BaseDialog.Trigger>"
+			}
+		},
+		{
+			"name": "DrawerBackdropProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDrawer.Backdrop>"
+			}
+		},
+		{
+			"name": "DrawerCloseProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDrawer.Close>"
+			}
+		},
+		{
+			"name": "DrawerDescriptionProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDrawer.Description>"
+			}
+		},
+		{
+			"name": "DrawerPopupProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDrawer.Popup>"
+			}
+		},
+		{
+			"name": "DrawerPortalProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDrawer.Portal>"
+			}
+		},
+		{
+			"name": "DrawerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDrawer.Root>"
+			}
+		},
+		{
+			"name": "DrawerTitleProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDrawer.Title>"
+			}
+		},
+		{
+			"name": "DrawerTriggerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDrawer.Trigger>"
+			}
+		},
+		{
+			"name": "DrawerViewportProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseDrawer.Viewport>"
+			}
+		},
+		{
+			"name": "EmptyStateProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "HTMLAttributes<HTMLDivElement>"
 			}
 		},
 		{
@@ -340,16 +555,24 @@
 			]
 		},
 		{
-			"name": "OdysseyButtonTokens",
+			"name": "OdysseyColorScheme",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "\"light\" | \"dark\" | \"system\""
+			}
+		},
+		{
+			"name": "OdysseyComponentTokens",
 			"children": [
 				{
-					"name": "radius",
+					"name": "button",
 					"flags": {
 						"isOptional": false
 					},
 					"type": {
 						"type": "display",
-						"name": "string"
+						"name": "{ radius: string"
 					}
 				},
 				{
@@ -361,8 +584,136 @@
 						"type": "display",
 						"name": "string | number"
 					}
+				},
+				{
+					"name": "shadow",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string }"
+					}
+				},
+				{
+					"name": "input",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "{ radius: string"
+					}
+				},
+				{
+					"name": "activeShadow",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string }"
+					}
+				},
+				{
+					"name": "card",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "{ radius: string"
+					}
+				},
+				{
+					"name": "shadow",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "gap",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "headerDividerWidth",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "footerDividerWidth",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string }"
+					}
+				},
+				{
+					"name": "dialog",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "{ radius: string"
+					}
+				},
+				{
+					"name": "maxWidth",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string }"
+					}
+				},
+				{
+					"name": "overlay",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "{ shadow: string"
+					}
+				},
+				{
+					"name": "enterScale",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string | number }"
+					}
 				}
 			]
+		},
+		{
+			"name": "OdysseyCssVariable",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ValueOf<typeof foundationVariables> | ValueOf<typeof semanticVariables> | ValueOf<ComponentTokenContract>"
+			}
 		},
 		{
 			"name": "OdysseyDensity",
@@ -373,10 +724,18 @@
 			}
 		},
 		{
-			"name": "OdysseyDialogTokens",
+			"name": "OdysseyFeedbackTone",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\""
+			}
+		},
+		{
+			"name": "OdysseyFoundationTokens",
 			"children": [
 				{
-					"name": "radius",
+					"name": "fontSizeXs",
 					"flags": {
 						"isOptional": false
 					},
@@ -386,7 +745,247 @@
 					}
 				},
 				{
-					"name": "maxWidth",
+					"name": "fontSizeSm",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "fontSizeMd",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "fontSizeLg",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "fontSizeXl",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "lineHeightTight",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string | number"
+					}
+				},
+				{
+					"name": "lineHeightNormal",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string | number"
+					}
+				},
+				{
+					"name": "fontWeightRegular",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string | number"
+					}
+				},
+				{
+					"name": "fontWeightMedium",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string | number"
+					}
+				},
+				{
+					"name": "fontWeightSemibold",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string | number"
+					}
+				},
+				{
+					"name": "radiusSm",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "radiusMd",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "radiusLg",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "radiusXl",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "shadowXs",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "shadowSm",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "shadowMd",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "shadowLg",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "durationNormal",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "durationSlow",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "easeEmphasized",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "zPopover",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string | number"
+					}
+				},
+				{
+					"name": "zDialog",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string | number"
+					}
+				},
+				{
+					"name": "zToast",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string | number"
+					}
+				},
+				{
+					"name": "focusRingWidth",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "shadowEmphasis",
 					"flags": {
 						"isOptional": false
 					},
@@ -398,7 +997,327 @@
 			]
 		},
 		{
-			"name": "OdysseyGlobalTokens",
+			"name": "OdysseyPresetDefinition",
+			"children": [
+				{
+					"name": "seed",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "DeepPartial<OdysseySeedTokens>"
+					}
+				},
+				{
+					"name": "foundation",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "Partial<OdysseyFoundationTokens>"
+					}
+				},
+				{
+					"name": "components",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyTokenOverrides[\"components\"]"
+					}
+				},
+				{
+					"name": "schemes",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "{ light?: OdysseyTokenOverrides"
+					}
+				},
+				{
+					"name": "dark",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyTokenOverrides }"
+					}
+				}
+			]
+		},
+		{
+			"name": "OdysseyPresetName",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "string"
+			}
+		},
+		{
+			"name": "OdysseyPresetRegistry",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "Record<string, OdysseyPresetDefinition>"
+			}
+		},
+		{
+			"name": "OdysseyProviderProps",
+			"children": [
+				{
+					"name": "children",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "ReactNode"
+					}
+				},
+				{
+					"name": "colorScheme",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyColorScheme"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Color scheme preference."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "\"system\""
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"name": "density",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyDensity"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Control sizing and spacing."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "\"comfortable\""
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"name": "preset",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyPresetName"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Selected visual preset."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "\"default\""
+									}
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "OdysseyResolvedTheme",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ReturnType<typeof resolveOdysseyTheme>"
+			}
+		},
+		{
+			"name": "OdysseySeedTokens",
+			"children": [
+				{
+					"name": "colors",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "{ primary: string"
+					}
+				},
+				{
+					"name": "neutral",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "danger",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "success",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "warning",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string }"
+					}
+				},
+				{
+					"name": "typography",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "{ fontFamily: string"
+					}
+				},
+				{
+					"name": "fontSize",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "number }"
+					}
+				},
+				{
+					"name": "geometry",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "{ radius: number"
+					}
+				},
+				{
+					"name": "spacingUnit",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "number"
+					}
+				},
+				{
+					"name": "controlHeight",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "number"
+					}
+				},
+				{
+					"name": "lineWidth",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "number }"
+					}
+				},
+				{
+					"name": "motion",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "{ enabled: boolean"
+					}
+				},
+				{
+					"name": "duration",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "number"
+					}
+				},
+				{
+					"name": "easing",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string }"
+					}
+				}
+			]
+		},
+		{
+			"name": "OdysseySemanticTokens",
 			"children": [
 				{
 					"name": "background",
@@ -472,6 +1391,26 @@
 				},
 				{
 					"name": "primaryForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "primaryHover",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "primaryActive",
 					"flags": {
 						"isOptional": false
 					},
@@ -561,6 +1500,66 @@
 					}
 				},
 				{
+					"name": "destructiveHover",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "destructiveActive",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "success",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "successForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "warning",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "warningForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
 					"name": "border",
 					"flags": {
 						"isOptional": false
@@ -582,6 +1581,26 @@
 				},
 				{
 					"name": "ring",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "disabled",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "disabledForeground",
 					"flags": {
 						"isOptional": false
 					},
@@ -613,143 +1632,6 @@
 			]
 		},
 		{
-			"name": "OdysseyInputTokens",
-			"children": [
-				{
-					"name": "radius",
-					"flags": {
-						"isOptional": false
-					},
-					"type": {
-						"type": "display",
-						"name": "string"
-					}
-				}
-			]
-		},
-		{
-			"name": "OdysseyPreset",
-			"children": [],
-			"type": {
-				"type": "display",
-				"name": "\"balanced\" | \"soft\" | \"sharp\""
-			}
-		},
-		{
-			"name": "OdysseyProviderProps",
-			"children": [
-				{
-					"name": "children",
-					"flags": {
-						"isOptional": false
-					},
-					"type": {
-						"type": "display",
-						"name": "ReactNode"
-					}
-				},
-				{
-					"name": "theme",
-					"flags": {
-						"isOptional": true
-					},
-					"type": {
-						"type": "display",
-						"name": "OdysseyTheme"
-					},
-					"comment": {
-						"summary": [
-							{
-								"text": "Theme applied to this subtree."
-							}
-						],
-						"blockTags": [
-							{
-								"tag": "@defaultValue",
-								"content": [
-									{
-										"text": "\"system\""
-									}
-								]
-							}
-						]
-					}
-				},
-				{
-					"name": "density",
-					"flags": {
-						"isOptional": true
-					},
-					"type": {
-						"type": "display",
-						"name": "OdysseyDensity"
-					},
-					"comment": {
-						"summary": [
-							{
-								"text": "Control sizing and spacing applied to this subtree."
-							}
-						],
-						"blockTags": [
-							{
-								"tag": "@defaultValue",
-								"content": [
-									{
-										"text": "\"comfortable\""
-									}
-								]
-							}
-						]
-					}
-				},
-				{
-					"name": "preset",
-					"flags": {
-						"isOptional": true
-					},
-					"type": {
-						"type": "display",
-						"name": "OdysseyPreset"
-					},
-					"comment": {
-						"summary": [
-							{
-								"text": "Visual language applied independently from theme and density."
-							}
-						],
-						"blockTags": [
-							{
-								"tag": "@defaultValue",
-								"content": [
-									{
-										"text": "\"balanced\""
-									}
-								]
-							}
-						]
-					}
-				},
-				{
-					"name": "tokens",
-					"flags": {
-						"isOptional": true
-					},
-					"type": {
-						"type": "display",
-						"name": "OdysseyTokenOverrides"
-					},
-					"comment": {
-						"summary": [
-							{
-								"text": "Typed convenience API that maps directly to public --od-* variables."
-							}
-						],
-						"blockTags": []
-					}
-				}
-			]
-		},
-		{
 			"name": "OdysseySize",
 			"children": [],
 			"type": {
@@ -758,54 +1640,44 @@
 			}
 		},
 		{
-			"name": "OdysseyTheme",
+			"name": "OdysseyTokenKey",
 			"children": [],
 			"type": {
 				"type": "display",
-				"name": "\"light\" | \"dark\" | \"system\""
+				"name": "| `foundation.${keyof OdysseyFoundationTokens & string}`\n  | `semantic.${keyof OdysseySemanticTokens & string}`\n  | {\n      [Component in keyof OdysseyComponentTokens]: `components.${Component & string}.${keyof OdysseyComponentTokens[Component] & string}`"
 			}
 		},
 		{
 			"name": "OdysseyTokenOverrides",
 			"children": [
 				{
-					"name": "global",
+					"name": "foundation",
 					"flags": {
 						"isOptional": true
 					},
 					"type": {
 						"type": "display",
-						"name": "Partial<OdysseyGlobalTokens>"
+						"name": "Partial<OdysseyFoundationTokens>"
 					}
 				},
 				{
-					"name": "button",
+					"name": "semantic",
 					"flags": {
 						"isOptional": true
 					},
 					"type": {
 						"type": "display",
-						"name": "Partial<OdysseyButtonTokens>"
+						"name": "Partial<OdysseySemanticTokens>"
 					}
 				},
 				{
-					"name": "input",
+					"name": "components",
 					"flags": {
 						"isOptional": true
 					},
 					"type": {
 						"type": "display",
-						"name": "Partial<OdysseyInputTokens>"
-					}
-				},
-				{
-					"name": "dialog",
-					"flags": {
-						"isOptional": true
-					},
-					"type": {
-						"type": "display",
-						"name": "Partial<OdysseyDialogTokens>"
+						"name": "{ [K in keyof OdysseyComponentTokens]?: Partial<OdysseyComponentTokens[K]> }"
 					}
 				}
 			]
@@ -1008,6 +1880,87 @@
 				"type": "display",
 				"name": "ComponentPropsWithoutRef<typeof BaseSelect.Value>"
 			}
+		},
+		{
+			"name": "SliderControlProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSlider.Control>"
+			}
+		},
+		{
+			"name": "SliderIndicatorProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSlider.Indicator>"
+			}
+		},
+		{
+			"name": "SliderLabelProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSlider.Label>"
+			}
+		},
+		{
+			"name": "SliderProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSlider.Root>"
+			}
+		},
+		{
+			"name": "SliderThumbProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSlider.Thumb>"
+			}
+		},
+		{
+			"name": "SliderTrackProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSlider.Track>"
+			}
+		},
+		{
+			"name": "SliderValueProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseSlider.Value>"
+			}
+		},
+		{
+			"name": "SpinnerProps",
+			"children": [
+				{
+					"name": "size",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseySize"
+					}
+				},
+				{
+					"name": "label",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				}
+			]
 		},
 		{
 			"name": "StackProps",

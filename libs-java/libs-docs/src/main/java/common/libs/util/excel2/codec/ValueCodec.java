@@ -1,7 +1,7 @@
 package common.libs.util.excel2.codec;
 
 public interface ValueCodec {
-    String encode(Object value);
+  String encode(Object value);
 
-    Object decode(Object value, Class<?> targetType);
+  Object decode(Object value, Class<?> targetType);
 }

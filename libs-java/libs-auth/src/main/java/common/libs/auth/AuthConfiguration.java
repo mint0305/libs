@@ -11,38 +11,51 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 @EnableConfigurationProperties(AuthProperties.class)
 public class AuthConfiguration implements ImportAware {
-    private String[] paths = {"/api/v1/**"};
-    private String[] excludes = {"/api/v1/auth/login"};
+  private String[] paths = {"/api/v1/**"};
+  private String[] excludes = {"/api/v1/auth/login"};
 
-    @Override
-    public void setImportMetadata(AnnotationMetadata metadata) {
-        AnnotationAttributes attrs = AnnotationAttributes.fromMap(metadata.getAnnotationAttributes(EnableAppAuth.class.getName()));
-        if (attrs != null) {
-            paths = attrs.getStringArray("pathPatterns");
-            excludes = attrs.getStringArray("excludePathPatterns");
-        }
+  @Override
+  public void setImportMetadata(AnnotationMetadata metadata) {
+    AnnotationAttributes attrs =
+        AnnotationAttributes.fromMap(
+            metadata.getAnnotationAttributes(EnableAppAuth.class.getName()));
+    if (attrs != null) {
+      paths = attrs.getStringArray("pathPatterns");
+      excludes = attrs.getStringArray("excludePathPatterns");
     }
+  }
 
-    @Bean
-    @Scope(value = WebApplicationContext.SCOPE_REQUEST, proxyMode = ScopedProxyMode.TARGET_CLASS)
-    public SessionContext sessionContext() { return new SessionContext(); }
+  @Bean
+  @Scope(value = WebApplicationContext.SCOPE_REQUEST, proxyMode = ScopedProxyMode.TARGET_CLASS)
+  public SessionContext sessionContext() {
+    return new SessionContext();
+  }
 
-    @Bean
-    public AuthTokenService authTokenService(AuthProperties properties) { return new AuthTokenService(properties); }
+  @Bean
+  public AuthTokenService authTokenService(AuthProperties properties) {
+    return new AuthTokenService(properties);
+  }
 
-    @Bean
-    public AuthController appAuthController(CredentialAuthenticator authenticator, AuthTokenService tokenService,
-                                            SessionContext context, AuthProperties properties) {
-        return new AuthController(authenticator, tokenService, context, properties);
-    }
+  @Bean
+  public AuthController appAuthController(
+      CredentialAuthenticator authenticator,
+      AuthTokenService tokenService,
+      SessionContext context,
+      AuthProperties properties) {
+    return new AuthController(authenticator, tokenService, context, properties);
+  }
 
-    @Bean
-    public WebMvcConfigurer appAuthWebMvcConfigurer(AuthTokenService tokenService, SessionContext context) {
-        return new WebMvcConfigurer() {
-            @Override public void addInterceptors(InterceptorRegistry registry) {
-                registry.addInterceptor(new AuthInterceptor(tokenService, context))
-                        .addPathPatterns(paths).excludePathPatterns(excludes);
-            }
-        };
-    }
+  @Bean
+  public WebMvcConfigurer appAuthWebMvcConfigurer(
+      AuthTokenService tokenService, SessionContext context) {
+    return new WebMvcConfigurer() {
+      @Override
+      public void addInterceptors(InterceptorRegistry registry) {
+        registry
+            .addInterceptor(new AuthInterceptor(tokenService, context))
+            .addPathPatterns(paths)
+            .excludePathPatterns(excludes);
+      }
+    };
+  }
 }

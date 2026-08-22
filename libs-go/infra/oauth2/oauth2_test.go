@@ -8,13 +8,13 @@ import (
 func TestLoadConfig(t *testing.T) {
 	env := newTestEnv(map[string]interface{}{
 		"oauth2": map[string]interface{}{
-			"token-endpoint":   "https://sts.example.com/token",
-			"jwks-uri":         "https://sts.example.com/keys",
-			"client-id":        "my-app",
-			"client-secret":    "secret",
-			"scopes":           []interface{}{"openid", "email"},
-			"tls-skip-verify":  true,
-			"issuer":           "my-service",
+			"token-endpoint":  "https://sts.example.com/token",
+			"jwks-uri":        "https://sts.example.com/keys",
+			"client-id":       "my-app",
+			"client-secret":   "secret",
+			"scopes":          []interface{}{"openid", "email"},
+			"tls-skip-verify": true,
+			"issuer":          "my-service",
 		},
 	})
 

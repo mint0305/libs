@@ -1,0 +1,36 @@
+.alert {
+  --alert-color: var(--od-muted-foreground);
+  position: relative;
+  display: grid;
+  gap: var(--od-space-1);
+  padding: var(--od-space-3) var(--od-space-4);
+  border: 1px solid color-mix(in oklch, var(--alert-color) 42%, var(--od-border));
+  border-radius: var(--od-radius-md);
+  background: color-mix(in oklch, var(--alert-color) 8%, var(--od-background));
+  color: var(--od-foreground);
+  font-size: var(--od-font-size-sm);
+  line-height: var(--od-line-height-normal);
+}
+.alert[data-tone="info"] {
+  --alert-color: var(--od-primary);
+}
+.alert[data-tone="success"] {
+  --alert-color: var(--od-success);
+}
+.alert[data-tone="warning"] {
+  --alert-color: var(--od-warning);
+}
+.alert[data-tone="danger"] {
+  --alert-color: var(--od-destructive);
+}
+.title {
+  font-weight: var(--od-font-weight-semibold);
+}
+.description {
+  color: var(--od-muted-foreground);
+}
+.action {
+  position: absolute;
+  inset-block-start: var(--od-space-2);
+  inset-inline-end: var(--od-space-2);
+}

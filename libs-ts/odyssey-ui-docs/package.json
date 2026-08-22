@@ -1,20 +1,24 @@
 {
   "name": "@libs/odyssey-ui-docs",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.6.0",
   "type": "module",
   "scripts": {
     "dev": "pnpm api:generate && vite",
     "api:generate": "node scripts/generate-api.mjs",
     "build": "pnpm api:generate && pnpm docs:check && tsc -b && vite build",
-    "docs:check": "node scripts/validate-docs.mjs && node scripts/validate-tokens.mjs",
-    "test": "vitest run",
+    "docs:check": "node scripts/validate-docs.mjs && node scripts/validate-tokens.mjs && pnpm theme-options:check",
+    "theme-options:generate": "node scripts/generate-theme-options.mjs",
+    "theme-options:check": "node scripts/generate-theme-options.mjs --check",
+    "test": "vitest run src",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
     "lint": "biome lint src scripts",
     "typecheck": "tsc -b --noEmit",
     "lint:fix": "tsc -b --noEmit && biome lint --write src scripts",
     "format": "biome format --write src scripts",
     "format:check": "biome format src scripts",
-    "check": "tsc -b --noEmit && biome check src scripts"
+    "check": "tsc -b --noEmit && biome check src scripts && pnpm theme-options:check"
   },
   "dependencies": {
     "@libs/odyssey-ui": "workspace:*",
@@ -26,6 +30,7 @@
     "@biomejs/biome": "^2.5.9",
     "@libs/devconfig": "workspace:*",
     "@libs/docs": "workspace:*",
+    "@playwright/test": "^1.62.1",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

@@ -1,0 +1,30 @@
+.root {
+  display: grid;
+  place-items: center;
+  gap: var(--od-space-2);
+  padding: var(--od-space-8) var(--od-space-4);
+  color: var(--od-foreground);
+  text-align: center;
+}
+.icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--od-muted);
+  color: var(--od-muted-foreground);
+}
+.title {
+  font-weight: var(--od-font-weight-semibold);
+}
+.description {
+  max-width: 32rem;
+  color: var(--od-muted-foreground);
+  font-size: var(--od-font-size-sm);
+}
+.actions {
+  display: flex;
+  gap: var(--od-space-2);
+  margin-top: var(--od-space-2);
+}

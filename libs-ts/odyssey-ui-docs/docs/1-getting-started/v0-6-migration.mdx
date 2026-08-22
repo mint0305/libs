@@ -1,0 +1,16 @@
+---
+title: v0.6 Migration
+sidebar_position: 9
+---
+
+# v0.6 Migration
+
+v0.6 新增反馈与任务流组件，并在 Semantic Token 中加入 success 与 warning 表面颜色。现有 API 保持兼容。
+
+## 新增组件
+
+Alert、Badge、Spinner、EmptyState、Slider、Drawer 和 AlertDialog 均从 `@libs/odyssey-ui` 主入口导入。Drawer、Slider 与 AlertDialog 使用明确的复合部件，不提供 Ant Design 风格的 `items`、`title` 或 `footer` 便捷属性。
+
+## Token 变化
+
+自定义主题可以覆盖 `success`、`successForeground`、`warning` 和 `warningForeground`。重新运行应用的静态 preset 生成器，以便生成对应的 `--od-success*` 与 `--od-warning*` CSS 变量。

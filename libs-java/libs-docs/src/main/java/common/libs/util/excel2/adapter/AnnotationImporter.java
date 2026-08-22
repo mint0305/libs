@@ -6,8 +6,9 @@ import java.util.List;
 
 public class AnnotationImporter {
 
-    public static <T> List<T> importFromConfig(Class<T> clazz, ImportConfig config) {
-        ImportPipeline.Config pipelineConfig = ImportPipeline.Config.builder()
+  public static <T> List<T> importFromConfig(Class<T> clazz, ImportConfig config) {
+    ImportPipeline.Config pipelineConfig =
+        ImportPipeline.Config.builder()
             .inputStream(config.getInputStream())
             .workbook(config.getWorkbook())
             .sheetName(config.getSheetName())
@@ -16,6 +17,6 @@ public class AnnotationImporter {
             .dataRowStart(config.getDataRowStart())
             .valueCodec(config.getValueCodec())
             .build();
-        return ImportPipeline.importExcel(clazz, pipelineConfig);
-    }
+    return ImportPipeline.importExcel(clazz, pipelineConfig);
+  }
 }

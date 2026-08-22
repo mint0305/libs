@@ -7,14 +7,14 @@ import org.springframework.context.annotation.ComponentScan;
 @ComponentScan
 public class MailConfiguration {
 
-    @Bean
-    @ConfigurationProperties("app.mail")
-    public AppMailProperties appMailProperties() {
-        return new AppMailProperties();
-    }
+  @Bean
+  @ConfigurationProperties("app.mail")
+  public AppMailProperties appMailProperties() {
+    return new AppMailProperties();
+  }
 
-    @Bean
-    public AppMailSender appMailSender(AppMailProperties appMailProperties) {
-        return AppMailSender.of(appMailProperties);
-    }
+  @Bean
+  public AppMailSender appMailSender(AppMailProperties appMailProperties) {
+    return AppMailSender.of(appMailProperties);
+  }
 }

@@ -1,0 +1,44 @@
+---
+title: v0.5 迁移
+sidebar_position: 6
+---
+
+# v0.5 迁移
+
+v0.5 将最终变量集合升级为可派生主题，并移除 v0.4 兼容属性。
+
+## Provider
+
+~~~tsx
+// v0.4
+<OdysseyProvider theme="dark" tokens={{ global: { primary: "#1677ff" } }} />
+
+// v0.5
+<OdysseyProvider colorScheme="dark" seed={{ colors: { primary: "#1677ff" } }} />
+~~~
+
+- `theme` 改为 `colorScheme`。
+- `tokens` 改为 `overrides`。
+- `global` 改为 `semantic`。
+- primary 与 radius 等设计输入应放入 `seed`。
+
+`seed` 和 `overrides` 不再传给 Provider，而是写入构建期 preset。主题工具从独立入口导入：
+
+~~~ts
+import { compileOdysseyPresetCss, defineOdysseyPresets } from "@libs/odyssey-ui/theme-tools";
+~~~
+
+## 自定义 preset
+
+~~~tsx
+const presets = defineOdysseyPresets({
+  brand: {
+    seed: { colors: { primary: "#1677ff" }, geometry: { radius: 8 } },
+    schemes: { dark: { semantic: { background: "oklch(0.16 0.01 255)" } } },
+  },
+});
+~~~
+
+构建并加载 `compileOdysseyPresetCss(presets)` 的结果后，通过 `<OdysseyProvider preset="brand" />` 切换。运行时 `presets`、`seed`、`overrides` 和开发阶段出现过的 `staticPresets` 均已移除。
+
+Button 新增 `soft` 和 `link`，原有 `solid`、`outline`、`ghost` 保持语义不变。

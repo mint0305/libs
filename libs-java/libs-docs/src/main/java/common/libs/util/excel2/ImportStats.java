@@ -6,8 +6,8 @@ import lombok.Getter;
 @Builder
 @Getter
 public class ImportStats {
-    private int totalRows;
-    private int processedRows;
-    private int skippedRows;
-    private int errorRows;
+  private int totalRows;
+  private int processedRows;
+  private int skippedRows;
+  private int errorRows;
 }

@@ -7,5 +7,5 @@ import jakarta.persistence.criteria.Root;
 
 @FunctionalInterface
 public interface PredicateBuilder<E> {
-    Predicate apply(Root<E> root, CriteriaQuery<?> query, CriteriaBuilder cb);
+  Predicate apply(Root<E> root, CriteriaQuery<?> query, CriteriaBuilder cb);
 }

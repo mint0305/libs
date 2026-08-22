@@ -15,7 +15,7 @@ import (
 )
 
 var (
-	ErrNotConfigured    = errors.New("oauth2 login is not configured")
+	ErrNotConfigured      = errors.New("oauth2 login is not configured")
 	ErrInvalidCredentials = errors.New("invalid credentials")
 )
 

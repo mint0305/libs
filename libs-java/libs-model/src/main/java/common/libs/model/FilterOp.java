@@ -1,13 +1,13 @@
 package common.libs.model;
 
 public enum FilterOp {
-    eq,
-    ne,
-    contains,
-    between,
-    in,
-    ge,
-    le,
-    isNull,
-    isNotNull
+  eq,
+  ne,
+  contains,
+  between,
+  in,
+  ge,
+  le,
+  isNull,
+  isNotNull
 }

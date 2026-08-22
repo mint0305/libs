@@ -1,9 +1,24 @@
 plugins {
     id 'java'
+    id 'com.diffplug.spotless' version '8.10.0'
 }
 
 group = 'libs-java'
 version = '1.0.0'
+
+spotless {
+    java {
+        target 'libs-*/src/**/*.java'
+        targetExclude '**/build/**', '**/generated/**'
+        removeUnusedImports()
+        googleJavaFormat()
+    }
+    groovyGradle {
+        target '*.gradle', 'libs-*/*.gradle'
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
 
 subprojects {
     group = rootProject.group

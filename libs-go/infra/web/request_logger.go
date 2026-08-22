@@ -3,8 +3,8 @@ package web
 import (
 	"time"
 
-	"github.com/gin-gonic/gin"
 	corelog "common.libs/core/log"
+	"github.com/gin-gonic/gin"
 )
 
 var defaultSkipLogPaths = map[string]bool{

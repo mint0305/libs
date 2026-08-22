@@ -17,7 +17,7 @@
     "status": "stable",
     "platforms": ["mobile", "desktop"],
     "docId": "3-components/layout",
-    "demoIds": ["card"],
+    "demoIds": ["card", "presetGallery"],
     "api": ["CardProps"],
     "accessibility": []
   },
@@ -152,5 +152,49 @@
     "demoIds": ["toast"],
     "api": ["ToastProviderProps", "ToastInput"],
     "accessibility": ["live-region"]
+  },
+  {
+    "name": "alert",
+    "title": "Alert",
+    "category": "feedback",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/feedback",
+    "demoIds": [],
+    "api": ["AlertProps", "BadgeProps", "SpinnerProps", "EmptyStateProps"],
+    "accessibility": ["live-region", "screen-reader"]
+  },
+  {
+    "name": "slider",
+    "title": "Slider",
+    "category": "forms",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/slider",
+    "demoIds": [],
+    "api": ["SliderProps", "SliderThumbProps"],
+    "accessibility": ["keyboard", "screen-reader"]
+  },
+  {
+    "name": "drawer",
+    "title": "Drawer",
+    "category": "overlay",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/drawer",
+    "demoIds": [],
+    "api": ["DrawerProps", "DrawerPopupProps"],
+    "accessibility": ["focus-trap", "restore-focus", "escape-key"]
+  },
+  {
+    "name": "alert-dialog",
+    "title": "Alert Dialog",
+    "category": "overlay",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/alert-dialog",
+    "demoIds": [],
+    "api": ["AlertDialogProps", "AlertDialogPopupProps"],
+    "accessibility": ["focus-trap", "restore-focus", "escape-key"]
   }
 ]

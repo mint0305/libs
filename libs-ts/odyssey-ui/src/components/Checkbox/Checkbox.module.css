@@ -1,0 +1,53 @@
+.control {
+  appearance: none;
+  aspect-ratio: 1;
+  background: var(--od-background);
+  border: 1px solid var(--od-input);
+  border-radius: var(--od-radius-sm);
+  block-size: 1.25rem;
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  inline-size: 1.25rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  position: relative;
+  transition:
+    background var(--od-duration-fast) var(--od-ease-standard),
+    border-color var(--od-duration-fast) var(--od-ease-standard),
+    box-shadow var(--od-duration-fast) var(--od-ease-standard);
+  vertical-align: -0.1875em;
+}
+.control:hover:not([data-disabled]) {
+  border-color: var(--od-primary-hover);
+}
+.control:focus-visible {
+  box-shadow: var(--od-input-active-shadow);
+  outline: none;
+  outline-offset: 2px;
+}
+.control[aria-invalid="true"] {
+  border-color: var(--od-destructive);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--od-destructive) 18%, transparent);
+}
+.control[data-disabled] {
+  background: var(--od-disabled);
+  color: var(--od-disabled-foreground);
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+.control[data-checked] {
+  background: var(--od-primary);
+  border-color: var(--od-primary);
+  color: var(--od-primary-foreground);
+}
+.indicator {
+  display: grid;
+  font-size: 0.8rem;
+  inset: 0;
+  line-height: 0;
+  place-items: center;
+  pointer-events: none;
+  position: absolute;
+}

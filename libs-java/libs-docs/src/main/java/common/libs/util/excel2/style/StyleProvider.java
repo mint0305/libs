@@ -4,7 +4,7 @@ import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.Workbook;
 
 public interface StyleProvider {
-    CellStyle headerStyle(Workbook workbook);
+  CellStyle headerStyle(Workbook workbook);
 
-    CellStyle dataStyle(Workbook workbook);
+  CellStyle dataStyle(Workbook workbook);
 }

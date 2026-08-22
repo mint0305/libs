@@ -12,10 +12,11 @@ sidebar_position: 5
 ## 实现顺序
 
 1. 定义 anatomy、交互状态、键盘行为和公共 Token。
-2. 使用 Base UI 适配交互语义，使用 CSS Module 实现静态样式。
+2. 在 `components/Component/` 中共置 `Component.tsx`、`Component.module.css`、`index.ts` 和测试；使用 Base UI 适配交互语义，使用 CSS Module 实现静态样式。
 3. 为每个部件添加 `data-od-slot`，为变体和布局添加对应 `data-od-*`。
-4. 添加交互、无障碍、Provider/portal 和 Token 测试。
-5. 在 Catalog 登记组件，并完成 Demo、API 与迁移文档。
+4. 只导入当前组件的 CSS Module；跨组件复用 Token 与状态契约，不复用生成类名或跨文件 `composes`。
+5. 添加交互、无障碍、Provider/portal 和 Token 测试。
+6. 在 Catalog 登记组件，并完成 Demo、API 与迁移文档。
 
 ## 文档模板
 

@@ -1,5 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { odysseyBuiltinPresets, resolveOdysseyTheme } from "../../odyssey-ui/src/theme.ts";
 
 const uiRoot = path.resolve(import.meta.dirname, "../../odyssey-ui/src");
 const tokensSource = await readFile(path.join(uiRoot, "styles/tokens.css"), "utf8");
@@ -33,19 +34,6 @@ if (missingDeclarations.length) throw new Error(`Undeclared tokens: ${missingDec
 if (missingDocs.length) throw new Error(`Undocumented tokens: ${missingDocs.join(", ")}`);
 if (staleDocs.length) throw new Error(`Stale documented tokens: ${staleDocs.join(", ")}`);
 
-function declarationsFor(selector) {
-  const start = tokensSource.indexOf(selector);
-  const body = tokensSource.slice(tokensSource.indexOf("{", start) + 1, tokensSource.indexOf("}", start));
-  return new Map([...body.matchAll(/(--od-[a-z0-9-]+)\s*:\s*([^;]+);/g)].map((match) => [match[1], match[2].trim()]));
-}
-function resolveValue(name, theme, seen = new Set()) {
-  if (seen.has(name)) throw new Error(`Circular token reference: ${name}`);
-  seen.add(name);
-  const value = theme.get(name) ?? light.get(name);
-  if (!value) throw new Error(`Missing theme value: ${name}`);
-  const reference = value.match(/^var\((--od-[a-z0-9-]+)\)$/)?.[1];
-  return reference ? resolveValue(reference, theme, seen) : value;
-}
 function luminance(value) {
   const match = value.match(/^oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
   if (!match) throw new Error(`Contrast token must resolve to OKLCH: ${value}`);
@@ -62,18 +50,32 @@ function luminance(value) {
   const blue = Math.min(1, Math.max(0, -0.0041960863 * l1 - 0.7034186147 * m1 + 1.707614701 * s1));
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
-function contrast(first, second, theme) {
-  const a = luminance(resolveValue(first, theme));
-  const b = luminance(resolveValue(second, theme));
+function contrast(first, second) {
+  const a = luminance(first);
+  const b = luminance(second);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
-const light = declarationsFor(":where([data-od-root])");
-const dark = declarationsFor(":where([data-od-theme=\"dark\"])");
-const pairs = ["background", "card", "popover", "primary", "secondary", "muted", "accent", "destructive"];
-for (const [themeName, theme] of [["light", light], ["dark", dark]]) {
-  for (const pair of pairs) {
-    const ratio = contrast(`--od-${pair}`, `--od-${pair === "background" ? "foreground" : `${pair}-foreground`}`, theme);
-    if (ratio < 4.5) throw new Error(`${themeName} ${pair} contrast ${ratio.toFixed(2)} is below 4.5`);
+const presets = Object.keys(odysseyBuiltinPresets);
+if (/data-od-preset=\"(?:balanced|soft|sharp)\"/.test(tokensSource)) throw new Error("Legacy Odyssey preset selector found");
+const pairs = [
+  ["background", "foreground"],
+  ["card", "cardForeground"],
+  ["popover", "popoverForeground"],
+  ["primary", "primaryForeground"],
+  ["secondary", "secondaryForeground"],
+  ["muted", "mutedForeground"],
+  ["accent", "accentForeground"],
+  ["destructive", "destructiveForeground"],
+  ["success", "successForeground"],
+  ["warning", "warningForeground"],
+];
+for (const preset of presets) {
+  for (const themeName of ["light", "dark"]) {
+    const semantic = resolveOdysseyTheme(odysseyBuiltinPresets[preset], themeName, "comfortable").semantic;
+    for (const [surface, foreground] of pairs) {
+      const ratio = contrast(semantic[surface], semantic[foreground]);
+      if (ratio < 4.5) throw new Error(`${preset} ${themeName} ${surface} contrast ${ratio.toFixed(2)} is below 4.5`);
+    }
   }
 }
-console.log(`Validated ${publicDeclared.size} public tokens, ${used.size} references and ${pairs.length * 2} AA color pairs.`);
+console.log(`Validated ${publicDeclared.size} public tokens, ${used.size} references and ${pairs.length * presets.length * 2} AA color pairs.`);

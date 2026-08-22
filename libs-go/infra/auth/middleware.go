@@ -3,8 +3,8 @@ package auth
 import (
 	"strings"
 
-	"github.com/gin-gonic/gin"
 	"common.libs/web"
+	"github.com/gin-gonic/gin"
 )
 
 func parseClaims(token string) (map[string]interface{}, error) {
@@ -70,4 +70,3 @@ func AuthMiddlewareWithOptions(opts AuthOptions) gin.HandlerFunc {
 		c.Next()
 	}
 }
-

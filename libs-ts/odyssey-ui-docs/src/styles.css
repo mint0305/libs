@@ -33,6 +33,18 @@ textarea {
   display: flex;
   gap: var(--od-space-1);
 }
+.docs-customizer {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.docs-toggle {
+  align-items: center;
+  color: var(--od-muted-foreground);
+  display: inline-flex;
+  font-size: var(--od-font-size-sm);
+  gap: var(--od-space-2);
+  white-space: nowrap;
+}
 
 .component-meta {
   display: flex;
@@ -173,6 +185,14 @@ textarea {
   padding: 0;
 }
 @media (max-width: 1000px) {
+  .docs-header {
+    height: auto;
+    min-height: 4rem;
+    padding-block: var(--od-space-2);
+  }
+  .docs-navbar {
+    display: none;
+  }
   .docs-layout {
     grid-template-columns: 13rem minmax(0, 1fr);
   }

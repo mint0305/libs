@@ -83,4 +83,3 @@ func ExportPublicKey(publicKey *rsa.PublicKey) ([]byte, error) {
 
 	return publicKeyPEM, nil
 }
-

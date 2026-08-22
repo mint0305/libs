@@ -6,8 +6,9 @@ import common.libs.util.excel2.pipeline.TableImportPipeline;
 
 public class TableImporter {
 
-    public static ExcelTable importFromConfig(ImportConfig config) {
-        TableImportPipeline.Config pipelineConfig = TableImportPipeline.Config.builder()
+  public static ExcelTable importFromConfig(ImportConfig config) {
+    TableImportPipeline.Config pipelineConfig =
+        TableImportPipeline.Config.builder()
             .inputStream(config.getInputStream())
             .workbook(config.getWorkbook())
             .sheetName(config.getSheetName())
@@ -17,6 +18,6 @@ public class TableImporter {
             .valueCodec(config.getValueCodec())
             .columns(config.getColumns())
             .build();
-        return TableImportPipeline.importTable(pipelineConfig);
-    }
+    return TableImportPipeline.importTable(pipelineConfig);
+  }
 }

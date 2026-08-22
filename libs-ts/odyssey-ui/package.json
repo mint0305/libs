@@ -1,7 +1,7 @@
 {
   "name": "@libs/odyssey-ui",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.6.0",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -10,6 +10,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./theme-tools": {
+      "types": "./dist/theme-tools.d.ts",
+      "import": "./dist/theme-tools.js"
     },
     "./styles.css": "./dist/odyssey.css"
   },
@@ -22,10 +26,12 @@
     "lint": "biome lint src",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "architecture:check": "node scripts/validate-architecture.mjs",
+    "tokens:generate": "node scripts/generate-tokens.mjs",
+    "tokens:check": "node scripts/generate-tokens.mjs --check",
     "lint:fix": "tsc -p tsconfig.app.json --noEmit && biome lint --write src",
     "format": "biome format --write src",
     "format:check": "biome format src",
-    "check": "tsc -p tsconfig.app.json --noEmit && biome check src scripts && pnpm architecture:check"
+    "check": "tsc -p tsconfig.app.json --noEmit && biome check src scripts && pnpm architecture:check && pnpm tokens:check"
   },
   "dependencies": {
     "@base-ui/react": "^1.1.0"
