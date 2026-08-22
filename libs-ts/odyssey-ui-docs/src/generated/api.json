@@ -232,6 +232,33 @@
 							}
 						]
 					}
+				},
+				{
+					"name": "disablePressFeedback",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "boolean"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Disables the interaction feedback selected by the active preset."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@defaultValue",
+								"content": [
+									{
+										"text": "false"
+									}
+								]
+							}
+						]
+					}
 				}
 			]
 		},
@@ -708,11 +735,19 @@
 			]
 		},
 		{
+			"name": "OdysseyComputedTokens",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "Readonly<Record<OdysseyTokenName, string>>"
+			}
+		},
+		{
 			"name": "OdysseyCssVariable",
 			"children": [],
 			"type": {
 				"type": "display",
-				"name": "ValueOf<typeof foundationVariables> | ValueOf<typeof semanticVariables> | ValueOf<ComponentTokenContract>"
+				"name": "(typeof odysseyCssVariables)[OdysseyTokenName]"
 			}
 		},
 		{
@@ -993,12 +1028,62 @@
 						"type": "display",
 						"name": "string"
 					}
+				},
+				{
+					"name": "lineWidth",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "interactiveTargetMin",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
 				}
 			]
 		},
 		{
+			"name": "OdysseyInteractionRecipe",
+			"comment": {
+				"summary": [
+					{
+						"text": "An opaque, build-time interaction policy. Recipes are selected by presets; components and applications do not select individual visual effects."
+					}
+				],
+				"blockTags": []
+			},
+			"children": []
+		},
+		{
 			"name": "OdysseyPresetDefinition",
 			"children": [
+				{
+					"name": "interactions",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "OdysseyInteractionRecipe"
+					},
+					"comment": {
+						"summary": [
+							{
+								"text": "Complete interaction policy reused by this preset. Individual effects are intentionally not configurable."
+							}
+						],
+						"blockTags": []
+					}
+				},
 				{
 					"name": "seed",
 					"flags": {
@@ -1205,6 +1290,16 @@
 					}
 				},
 				{
+					"name": "info",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
 					"name": "success",
 					"flags": {
 						"isOptional": false
@@ -1232,6 +1327,16 @@
 					"type": {
 						"type": "display",
 						"name": "{ fontFamily: string"
+					}
+				},
+				{
+					"name": "fontFamilyCode",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
 					}
 				},
 				{
@@ -1520,6 +1625,26 @@
 					}
 				},
 				{
+					"name": "info",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "infoForeground",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
 					"name": "success",
 					"flags": {
 						"isOptional": false
@@ -1610,7 +1735,27 @@
 					}
 				},
 				{
+					"name": "overlayBackdrop",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
 					"name": "fontSans",
+					"flags": {
+						"isOptional": false
+					},
+					"type": {
+						"type": "display",
+						"name": "string"
+					}
+				},
+				{
+					"name": "fontMono",
 					"flags": {
 						"isOptional": false
 					},
@@ -1644,7 +1789,15 @@
 			"children": [],
 			"type": {
 				"type": "display",
-				"name": "| `foundation.${keyof OdysseyFoundationTokens & string}`\n  | `semantic.${keyof OdysseySemanticTokens & string}`\n  | {\n      [Component in keyof OdysseyComponentTokens]: `components.${Component & string}.${keyof OdysseyComponentTokens[Component] & string}`"
+				"name": "| `foundation.${keyof typeof foundationVariables & string}`\n  | `semantic.${keyof typeof semanticVariables & string}`\n  | `derived.${keyof typeof derivedVariables & string}`\n  | {\n      [Component in keyof typeof componentVariables]: `components.${Component & string}.${keyof (typeof componentVariables)[Component] & string}`"
+			}
+		},
+		{
+			"name": "OdysseyTokenName",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "keyof typeof odysseyCssVariables"
 			}
 		},
 		{
@@ -1681,6 +1834,14 @@
 					}
 				}
 			]
+		},
+		{
+			"name": "OdysseyTokenVars",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "Readonly<{\n  [Name in OdysseyTokenName]: `var(${(typeof odysseyCssVariables)[Name]})`"
+			}
 		},
 		{
 			"name": "OdysseyTone",

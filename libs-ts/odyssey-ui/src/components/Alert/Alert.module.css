@@ -4,7 +4,7 @@
   display: grid;
   gap: var(--od-space-1);
   padding: var(--od-space-3) var(--od-space-4);
-  border: 1px solid color-mix(in oklch, var(--alert-color) 42%, var(--od-border));
+  border: var(--od-line-width) solid color-mix(in oklch, var(--alert-color) 42%, var(--od-border));
   border-radius: var(--od-radius-md);
   background: color-mix(in oklch, var(--alert-color) 8%, var(--od-background));
   color: var(--od-foreground);
@@ -12,7 +12,7 @@
   line-height: var(--od-line-height-normal);
 }
 .alert[data-tone="info"] {
-  --alert-color: var(--od-primary);
+  --alert-color: var(--od-info);
 }
 .alert[data-tone="success"] {
   --alert-color: var(--od-success);

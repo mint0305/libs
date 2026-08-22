@@ -1,6 +1,6 @@
 .field {
   background: var(--od-background);
-  border: 1px solid var(--od-input);
+  border: var(--od-line-width) solid var(--od-input);
   border-radius: var(--od-input-radius);
   color: var(--od-foreground);
   font-family: inherit;
@@ -17,7 +17,7 @@
 .field:hover:not(:disabled) {
   border-color: var(--od-primary-hover);
 }
-.field:focus-visible {
+.field:focus {
   border-color: var(--od-primary);
   box-shadow: var(--od-input-active-shadow);
   outline: none;
@@ -33,6 +33,8 @@
 }
 .field[aria-invalid="true"] {
   border-color: var(--od-destructive);
+}
+.field[aria-invalid="true"]:focus {
   box-shadow: 0 0 0 3px color-mix(in oklch, var(--od-destructive) 18%, transparent);
 }
 .sm {
@@ -50,6 +52,6 @@
 }
 @media (pointer: coarse) {
   .field {
-    min-height: max(var(--od-control-height-md), 44px);
+    min-height: max(var(--od-control-height-md), var(--od-interactive-target-min));
   }
 }

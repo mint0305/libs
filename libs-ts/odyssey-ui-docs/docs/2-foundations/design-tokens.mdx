@@ -17,6 +17,8 @@ Odyssey v2 使用 OKLCH 和 --od-* 命名空间。内部 palette 只负责提供
 
 ## 排版
 
+Odyssey 默认使用系统无衬线字体栈，并针对中文回退到苹方、微软雅黑或 Noto Sans。组件库不下载字体；品牌字体由应用自行加载后，通过 preset 的 `typography.fontFamily` 覆盖。代码、坐标和表格数据使用 `typography.fontFamilyCode` 对应的 `--od-font-mono`。
+
 <TokenTable group="typography" />
 
 ## 间距
@@ -42,3 +44,32 @@ Odyssey v2 使用 OKLCH 和 --od-* 命名空间。内部 palette 只负责提供
 
 <TokenTable group="density" />
 <TokenTable group="layer" />
+
+## 在 JavaScript 中使用
+
+普通 DOM 样式优先使用 `odysseyTokenVars`。它包含全部公开 Token 的类型安全 CSS Variable 引用，可在 SSR 和主题切换时直接使用：
+
+~~~tsx
+import { odysseyTokenVars } from "@libs/odyssey-ui";
+
+<header style={{
+  background: odysseyTokenVars.background,
+  color: odysseyTokenVars.foreground,
+}} />
+~~~
+
+Canvas、图表或第三方 JS API 如果必须接收当前主题的实际值，使用 `useOdysseyTokens`：
+
+~~~tsx
+import { useOdysseyTokens } from "@libs/odyssey-ui";
+
+const tokens = useOdysseyTokens();
+
+useEffect(() => {
+  if (!tokens || !canvas.current) return;
+  const context = canvas.current.getContext("2d");
+  if (context) context.fillStyle = tokens.primary;
+}, [tokens]);
+~~~
+
+Hook 读取最近 `OdysseyProvider` 的最终 CSS 计算值，会跟随 preset、density 和 system light/dark 变化。SSR 与 Provider 根元素挂载前返回 `null`。它不提供 Token 写入或运行时主题派生。

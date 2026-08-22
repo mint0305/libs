@@ -11,6 +11,17 @@ sidebar_position: 7
 
 <ComponentDemo id="select" />
 
+## 宽度与长文本
+
+Select 默认按内容确定宽度，不设置通用的最小宽度。在表单、Grid 或 Flex 布局中，由使用方通过 `className` 或 `style` 设置 `width: 100%`、固定宽度或最小宽度。容器较窄时，选中值会单行省略，后缀图标保持完整；浮层至少与触发器等宽。
+
+```tsx
+<SelectTrigger style={{ width: "100%" }}>
+  <SelectValue placeholder="选择一个选项" />
+  <SelectIcon />
+</SelectTrigger>
+```
+
 ## 键盘
 
 Enter 或 Space 打开，方向键移动，Enter 选择，Escape 关闭。

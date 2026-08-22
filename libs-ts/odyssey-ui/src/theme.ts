@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { getInteractionRules, odysseyInteractionRecipes } from "./interaction-recipes.ts";
+import { odysseyTokenContract } from "./token-contract.ts";
 import type {
   DeepPartial,
   OdysseyColorScheme,
@@ -39,6 +41,8 @@ export const defaultFoundation: OdysseyFoundationTokens = {
   zToast: 1200,
   focusRingWidth: "3px",
   shadowEmphasis: "var(--od-shadow-md)",
+  lineWidth: "1px",
+  interactiveTargetMin: "44px",
 };
 
 export const defaultSeed: OdysseySeedTokens = {
@@ -46,21 +50,28 @@ export const defaultSeed: OdysseySeedTokens = {
     primary: "oklch(0.56 0.19 275)",
     neutral: "oklch(0.2 0.025 264)",
     danger: "oklch(0.55 0.22 25)",
+    info: "oklch(0.52 0.17 245)",
     success: "oklch(0.52 0.14 155)",
     warning: "oklch(0.72 0.16 75)",
   },
-  typography: { fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif', fontSize: 14 },
+  typography: {
+    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif',
+    fontFamilyCode: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+    fontSize: 14,
+  },
   geometry: { radius: 8, spacingUnit: 4, controlHeight: 36, lineWidth: 1 },
   motion: { enabled: true, duration: 120, easing: "cubic-bezier(0.2, 0, 0, 1)" },
 };
 
 export const odysseyBuiltinPresets = {
-  default: {},
+  default: { interactions: odysseyInteractionRecipes.quiet },
   shadcn: {
+    interactions: odysseyInteractionRecipes.quiet,
     seed: { colors: { primary: "oklch(0.205 0 0)", neutral: "oklch(0.205 0 0)" }, geometry: { radius: 6 } },
     foundation: { shadowEmphasis: "var(--od-shadow-lg)" },
   },
   "ant-design": {
+    interactions: odysseyInteractionRecipes.antDesign,
     seed: {
       colors: { primary: "oklch(0.56 0.21 255)", neutral: "oklch(0.2 0.015 255)" },
       geometry: { radius: 6, controlHeight: 32 },
@@ -73,6 +84,21 @@ export const odysseyBuiltinPresets = {
     foundation: {
       easeEmphasized: "cubic-bezier(0.08, 0.82, 0.17, 1)",
       shadowEmphasis: "0 6px 16px oklch(0.2 0.03 255 / 0.14)",
+    },
+  },
+  "material-ui": {
+    interactions: odysseyInteractionRecipes.material,
+    seed: {
+      colors: { primary: "oklch(0.56 0.17 253)", neutral: "oklch(0.21 0.012 260)" },
+      typography: {
+        fontFamily: 'Roboto, system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans SC", sans-serif',
+      },
+      geometry: { radius: 4, controlHeight: 36 },
+      motion: { duration: 180, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
+    },
+    components: {
+      button: { fontWeight: 500, shadow: "var(--od-shadow-sm)" },
+      card: { shadow: "var(--od-shadow-sm)" },
     },
   },
 } satisfies OdysseyPresetRegistry;
@@ -104,6 +130,11 @@ function deriveColor(value: string, deltaL: number, chroma = 1) {
   const resolvedChroma = Number((parsed.c * chroma).toFixed(3));
   const hue = Number(parsed.h.toFixed(1));
   return `oklch(${lightness} ${resolvedChroma} ${hue})`;
+}
+function neutralTone(value: string, lightness: number, chroma = 1) {
+  const parsed = parseColor(value);
+  if (!parsed) return value;
+  return `oklch(${lightness} ${Number((parsed.c * chroma).toFixed(3))} ${Number(parsed.h.toFixed(1))})`;
 }
 function luminance(value: string) {
   const parsed = parseColor(value);
@@ -160,8 +191,18 @@ export function resolveOdysseyTheme(
 ) {
   const seed = mergeSeed(mergeSeed(defaultSeed, definition.seed), seedPatch);
   const dark = colorScheme === "dark";
+  const baseFontSize = seed.typography.fontSize;
+  const duration = seed.motion.enabled ? seed.motion.duration : 0;
   const foundation: OdysseyFoundationTokens = {
     ...defaultFoundation,
+    fontSizeXs: `${Math.max(10, baseFontSize - 2) / 16}rem`,
+    fontSizeSm: `${baseFontSize / 16}rem`,
+    fontSizeMd: `${baseFontSize / 16}rem`,
+    fontSizeLg: `${(baseFontSize + 2) / 16}rem`,
+    fontSizeXl: `${(baseFontSize + 6) / 16}rem`,
+    durationNormal: `${duration * 1.5}ms`,
+    durationSlow: `${duration * 2}ms`,
+    lineWidth: `${seed.geometry.lineWidth}px`,
     ...(dark
       ? {
           shadowXs: "0 1px 2px oklch(0 0 0 / 0.2)",
@@ -174,36 +215,40 @@ export function resolveOdysseyTheme(
   };
   const primary = dark ? deriveColor(seed.colors.primary, 0.14, 0.82) : seed.colors.primary;
   const semantic: OdysseySemanticTokens = {
-    background: dark ? "oklch(0.19 0.015 264)" : "oklch(1 0 0)",
-    foreground: dark ? "oklch(0.97 0.006 264)" : "oklch(0.2 0.025 264)",
-    card: dark ? "oklch(0.23 0.018 264)" : "oklch(1 0 0)",
-    cardForeground: dark ? "oklch(0.97 0.006 264)" : "oklch(0.2 0.025 264)",
-    popover: dark ? "oklch(0.23 0.018 264)" : "oklch(1 0 0)",
-    popoverForeground: dark ? "oklch(0.97 0.006 264)" : "oklch(0.2 0.025 264)",
+    background: neutralTone(seed.colors.neutral, dark ? 0.19 : 1, dark ? 0.6 : 0),
+    foreground: neutralTone(seed.colors.neutral, dark ? 0.97 : 0.2, dark ? 0.24 : 1),
+    card: neutralTone(seed.colors.neutral, dark ? 0.23 : 1, dark ? 0.72 : 0),
+    cardForeground: neutralTone(seed.colors.neutral, dark ? 0.97 : 0.2, dark ? 0.24 : 1),
+    popover: neutralTone(seed.colors.neutral, dark ? 0.23 : 1, dark ? 0.72 : 0),
+    popoverForeground: neutralTone(seed.colors.neutral, dark ? 0.97 : 0.2, dark ? 0.24 : 1),
     primary,
     primaryForeground: readableForeground(primary),
     primaryHover: deriveColor(primary, dark ? 0.06 : -0.05),
     primaryActive: deriveColor(primary, dark ? -0.06 : -0.1),
-    secondary: dark ? "oklch(0.29 0.02 264)" : "oklch(0.955 0.006 264)",
-    secondaryForeground: dark ? "oklch(0.96 0.006 264)" : "oklch(0.2 0.025 264)",
-    muted: dark ? "oklch(0.26 0.018 264)" : "oklch(0.985 0.003 264)",
-    mutedForeground: dark ? "oklch(0.73 0.02 264)" : "oklch(0.47 0.025 264)",
+    secondary: neutralTone(seed.colors.neutral, dark ? 0.29 : 0.955, dark ? 0.8 : 0.24),
+    secondaryForeground: neutralTone(seed.colors.neutral, dark ? 0.96 : 0.2, dark ? 0.24 : 1),
+    muted: neutralTone(seed.colors.neutral, dark ? 0.26 : 0.985, dark ? 0.72 : 0.12),
+    mutedForeground: neutralTone(seed.colors.neutral, dark ? 0.73 : 0.47, dark ? 0.8 : 1),
     accent: dark ? deriveColor(primary, -0.38, 0.42) : deriveColor(primary, 0.38, 0.18),
     accentForeground: dark ? "oklch(0.94 0.025 264)" : deriveColor(primary, -0.25, 0.7),
     destructive: dark ? deriveColor(seed.colors.danger, 0.15, 0.82) : seed.colors.danger,
     destructiveForeground: readableForeground(dark ? deriveColor(seed.colors.danger, 0.15, 0.82) : seed.colors.danger),
     destructiveHover: deriveColor(seed.colors.danger, dark ? 0.21 : -0.05),
     destructiveActive: deriveColor(seed.colors.danger, dark ? 0.09 : -0.1),
+    info: dark ? deriveColor(seed.colors.info, 0.14, 0.82) : seed.colors.info,
+    infoForeground: readableForeground(dark ? deriveColor(seed.colors.info, 0.14, 0.82) : seed.colors.info),
     success: dark ? deriveColor(seed.colors.success, 0.14, 0.82) : seed.colors.success,
     successForeground: readableForeground(dark ? deriveColor(seed.colors.success, 0.14, 0.82) : seed.colors.success),
     warning: dark ? deriveColor(seed.colors.warning, 0.08, 0.86) : seed.colors.warning,
     warningForeground: readableForeground(dark ? deriveColor(seed.colors.warning, 0.08, 0.86) : seed.colors.warning),
-    border: dark ? "oklch(0.35 0.022 264)" : "oklch(0.9 0.01 264)",
-    input: dark ? "oklch(0.4 0.025 264)" : "oklch(0.85 0.014 264)",
+    border: neutralTone(seed.colors.neutral, dark ? 0.35 : 0.9, dark ? 0.88 : 0.4),
+    input: neutralTone(seed.colors.neutral, dark ? 0.4 : 0.85, dark ? 1 : 0.56),
     ring: deriveColor(primary, dark ? 0.02 : 0.1, 0.8),
-    disabled: dark ? "oklch(0.27 0.018 264)" : "oklch(0.955 0.006 264)",
-    disabledForeground: dark ? "oklch(0.62 0.02 264)" : "oklch(0.57 0.02 264)",
+    disabled: neutralTone(seed.colors.neutral, dark ? 0.27 : 0.955, dark ? 0.72 : 0.24),
+    disabledForeground: neutralTone(seed.colors.neutral, dark ? 0.62 : 0.57, 0.8),
+    overlayBackdrop: `color-mix(in oklch, ${neutralTone(seed.colors.neutral, dark ? 0.08 : 0.12, 0.5)} 52%, transparent)`,
     fontSans: seed.typography.fontFamily,
+    fontMono: seed.typography.fontFamilyCode,
     radius: `${seed.geometry.radius / 16}rem`,
   };
   const components: OdysseyComponentTokens = {
@@ -219,9 +264,14 @@ export function resolveOdysseyTheme(
     definition.schemes?.[colorScheme],
     overrides,
   );
+  const resolvedFoundation = merged.foundation as OdysseyFoundationTokens;
+  if (!seed.motion.enabled) {
+    resolvedFoundation.durationNormal = "0ms";
+    resolvedFoundation.durationSlow = "0ms";
+  }
   return {
     seed,
-    foundation: merged.foundation as OdysseyFoundationTokens,
+    foundation: resolvedFoundation,
     semantic: merged.semantic as OdysseySemanticTokens,
     components: merged.components as OdysseyComponentTokens,
     density,
@@ -230,96 +280,7 @@ export function resolveOdysseyTheme(
 
 export type OdysseyResolvedTheme = ReturnType<typeof resolveOdysseyTheme>;
 
-const semanticVariables = {
-  background: "--od-background",
-  foreground: "--od-foreground",
-  card: "--od-card",
-  cardForeground: "--od-card-foreground",
-  popover: "--od-popover",
-  popoverForeground: "--od-popover-foreground",
-  primary: "--od-primary",
-  primaryForeground: "--od-primary-foreground",
-  primaryHover: "--od-primary-hover",
-  primaryActive: "--od-primary-active",
-  secondary: "--od-secondary",
-  secondaryForeground: "--od-secondary-foreground",
-  muted: "--od-muted",
-  mutedForeground: "--od-muted-foreground",
-  accent: "--od-accent",
-  accentForeground: "--od-accent-foreground",
-  destructive: "--od-destructive",
-  destructiveForeground: "--od-destructive-foreground",
-  destructiveHover: "--od-destructive-hover",
-  destructiveActive: "--od-destructive-active",
-  success: "--od-success",
-  successForeground: "--od-success-foreground",
-  warning: "--od-warning",
-  warningForeground: "--od-warning-foreground",
-  border: "--od-border",
-  input: "--od-input",
-  ring: "--od-ring",
-  disabled: "--od-disabled",
-  disabledForeground: "--od-disabled-foreground",
-  fontSans: "--od-font-sans",
-  radius: "--od-radius",
-} as const satisfies Record<keyof OdysseySemanticTokens, string>;
-const componentVariables = {
-  button: { radius: "--od-button-radius", fontWeight: "--od-button-font-weight", shadow: "--od-button-shadow" },
-  input: { radius: "--od-input-radius", activeShadow: "--od-input-active-shadow" },
-  card: {
-    radius: "--od-card-radius",
-    shadow: "--od-card-shadow",
-    gap: "--od-card-gap",
-    headerDividerWidth: "--od-card-header-divider-width",
-    footerDividerWidth: "--od-card-footer-divider-width",
-  },
-  dialog: { radius: "--od-dialog-radius", maxWidth: "--od-dialog-max-width" },
-  overlay: { shadow: "--od-overlay-shadow", enterScale: "--od-overlay-enter-scale" },
-} as const;
-const foundationVariables = {
-  fontSizeXs: "--od-font-size-xs",
-  fontSizeSm: "--od-font-size-sm",
-  fontSizeMd: "--od-font-size-md",
-  fontSizeLg: "--od-font-size-lg",
-  fontSizeXl: "--od-font-size-xl",
-  lineHeightTight: "--od-line-height-tight",
-  lineHeightNormal: "--od-line-height-normal",
-  fontWeightRegular: "--od-font-weight-regular",
-  fontWeightMedium: "--od-font-weight-medium",
-  fontWeightSemibold: "--od-font-weight-semibold",
-  radiusSm: "--od-radius-sm",
-  radiusMd: "--od-radius-md",
-  radiusLg: "--od-radius-lg",
-  radiusXl: "--od-radius-xl",
-  shadowXs: "--od-shadow-xs",
-  shadowSm: "--od-shadow-sm",
-  shadowMd: "--od-shadow-md",
-  shadowLg: "--od-shadow-lg",
-  durationNormal: "--od-duration-normal",
-  durationSlow: "--od-duration-slow",
-  easeEmphasized: "--od-ease-emphasized",
-  zPopover: "--od-z-popover",
-  zDialog: "--od-z-dialog",
-  zToast: "--od-z-toast",
-  focusRingWidth: "--od-focus-ring-width",
-  shadowEmphasis: "--od-shadow-emphasis",
-} as const satisfies Record<keyof OdysseyFoundationTokens, string>;
-
-export const odysseyTokenContract = {
-  foundation: foundationVariables,
-  semantic: semanticVariables,
-  components: componentVariables,
-} as const;
-
-type ValueOf<T> = T[keyof T];
-type ComponentTokenContract = ValueOf<typeof componentVariables>;
-export type OdysseyCssVariable = ValueOf<typeof foundationVariables> | ValueOf<typeof semanticVariables> | ValueOf<ComponentTokenContract>;
-export type OdysseyTokenKey =
-  | `foundation.${keyof OdysseyFoundationTokens & string}`
-  | `semantic.${keyof OdysseySemanticTokens & string}`
-  | {
-      [Component in keyof OdysseyComponentTokens]: `components.${Component & string}.${keyof OdysseyComponentTokens[Component] & string}`;
-    }[keyof OdysseyComponentTokens];
+const { components: componentVariables, derived: derivedVariables, foundation: foundationVariables, semantic: semanticVariables } = odysseyTokenContract;
 export function resolvedThemeToStyle(theme: ReturnType<typeof resolveOdysseyTheme>): CSSProperties {
   const style: Record<string, string | number> = {};
   for (const [name, value] of Object.entries(theme.foundation)) style[foundationVariables[name as keyof OdysseyFoundationTokens]] = value;
@@ -338,16 +299,16 @@ export function resolvedThemeToStyle(theme: ReturnType<typeof resolveOdysseyThem
     [6, 6],
     [8, 8],
   ] as const)
-    style[`--od-space-${step}`] = `${unit * multiplier}px`;
-  style["--od-duration-fast"] = theme.seed.motion.enabled ? `${theme.seed.motion.duration}ms` : "0ms";
-  style["--od-ease-standard"] = theme.seed.motion.easing;
-  style["--od-control-height-sm"] = `${height - 4}px`;
-  style["--od-control-height-md"] = `${height}px`;
-  style["--od-control-height-lg"] = `${height + 4}px`;
-  style["--od-control-padding-sm"] = `${unit * (compact ? 2 : 3)}px`;
-  style["--od-control-padding-md"] = `${unit * (compact ? 3 : 4)}px`;
-  style["--od-control-padding-lg"] = `${unit * (compact ? 4 : 6)}px`;
-  style["--od-control-gap"] = `${unit * (compact ? 1 : 2)}px`;
+    style[derivedVariables[`space${step}`]] = `${unit * multiplier}px`;
+  style[derivedVariables.durationFast] = theme.seed.motion.enabled ? `${theme.seed.motion.duration}ms` : "0ms";
+  style[derivedVariables.easeStandard] = theme.seed.motion.easing;
+  style[derivedVariables.controlHeightSm] = `${height - 4}px`;
+  style[derivedVariables.controlHeightMd] = `${height}px`;
+  style[derivedVariables.controlHeightLg] = `${height + 4}px`;
+  style[derivedVariables.controlPaddingSm] = `${unit * (compact ? 2 : 3)}px`;
+  style[derivedVariables.controlPaddingMd] = `${unit * (compact ? 3 : 4)}px`;
+  style[derivedVariables.controlPaddingLg] = `${unit * (compact ? 4 : 6)}px`;
+  style[derivedVariables.controlGap] = `${unit * (compact ? 1 : 2)}px`;
   return style as CSSProperties;
 }
 
@@ -376,6 +337,22 @@ function systemPresetSelector(name: string, density: OdysseyDensity) {
   return `:where([data-od-root][data-od-preset="${name}"][data-od-theme="system"][data-od-color-scheme="system"][data-od-density="${density}"])`;
 }
 
+function interactionRecipeCss(name: string, definition: OdysseyPresetDefinition) {
+  const surfaceVariants = {
+    filled: ["solid"],
+    outlined: ["outline"],
+    plain: ["soft", "ghost"],
+  } as const;
+  return getInteractionRules(definition.interactions).map((rule) => {
+    const variants = rule.surfaces.flatMap((surface) => surfaceVariants[surface]);
+    const variantSelectors = variants.map((variant) => `[data-variant="${variant}"]`);
+    const variantSelector =
+      variantSelectors.length <= 2 ? variantSelectors.join(", ") : `\n${variantSelectors.map((selector) => `    ${selector}`).join(",\n")}\n  `;
+    const driverVariable = rule.driver === "outline-wave" ? "--_od-feedback-outline-wave-enabled" : "--_od-feedback-radial-ripple-enabled";
+    return `:where([data-od-root][data-od-preset="${name}"])\n  :where([data-od-slot="button"], [data-od-slot="icon-button"]):is(${variantSelector}) {\n  ${driverVariable}: 1;\n}`;
+  });
+}
+
 export function compileOdysseyPresetCss(presets: OdysseyPresetRegistry, options: CompileOdysseyPresetCssOptions = {}) {
   const names = Object.keys(presets).sort();
   for (const name of names) {
@@ -398,6 +375,11 @@ export function compileOdysseyPresetCss(presets: OdysseyPresetRegistry, options:
         if (declarations.length) blocks.push(`${presetSelector(name, scheme, density)} {\n${declarations.join("\n")}\n}`);
       }
     }
+  }
+
+  for (const name of names) {
+    const definition = presets[name];
+    if (definition) blocks.push(...interactionRecipeCss(name, definition));
   }
 
   const systemBlocks: string[] = [];

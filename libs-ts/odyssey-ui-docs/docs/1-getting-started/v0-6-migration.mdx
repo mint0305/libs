@@ -5,7 +5,7 @@ sidebar_position: 9
 
 # v0.6 Migration
 
-v0.6 新增反馈与任务流组件，并在 Semantic Token 中加入 success 与 warning 表面颜色。现有 API 保持兼容。
+v0.6 新增反馈与任务流组件，并在 Semantic Token 中加入 info、success 与 warning 表面颜色。现有 API 保持兼容。
 
 ## 新增组件
 
@@ -13,4 +13,20 @@ Alert、Badge、Spinner、EmptyState、Slider、Drawer 和 AlertDialog 均从 `@
 
 ## Token 变化
 
-自定义主题可以覆盖 `success`、`successForeground`、`warning` 和 `warningForeground`。重新运行应用的静态 preset 生成器，以便生成对应的 `--od-success*` 与 `--od-warning*` CSS 变量。
+自定义主题可以覆盖 `info`、`success`、`warning` 及对应 foreground。重新运行应用的静态 preset 生成器，以便生成对应 CSS 变量。直接构造完整 `OdysseySeedTokens` 的代码还需要增加 `colors.info`。
+
+Seed 中的 `neutral`、`fontSize` 与 `lineWidth` 现在会实际参与 Semantic/Foundation Token 派生；`motion.enabled=false` 会同时关闭 fast、normal 与 slow duration。依赖旧硬编码值的主题应检查生成 CSS 的变化。
+
+## 交互配方
+
+新增 `material-ui` 内置 preset，并允许自定义静态 preset 复用 `odysseyInteractionRecipes`。具体 Wave/Ripple 实现不是公共枚举或组件属性；Button 只新增 `disablePressFeedback` 局部关闭入口。
+
+Odyssey 默认字体调整为适合中英文界面的系统无衬线栈，并新增 `typography.fontFamilyCode` / `--od-font-mono` 用于代码、坐标和等宽数据。通过 `defineOdysseyPreset` 定义的主题不需要迁移；直接构造完整 `OdysseySeedTokens` 的代码需要提供 `fontFamilyCode`。组件库不会加载远程字体，品牌字体仍由应用加载并通过 preset 覆盖。
+
+## Select 宽度
+
+Select Trigger 不再隐含 `12rem` 最小宽度，因此可以在窄容器和均分 Grid 中正常收缩。如果界面依赖原有的默认最小宽度，请在 `SelectTrigger` 上显式设置 `min-width: 12rem` 或业务需要的宽度。
+
+## JavaScript Token 读取
+
+主入口新增 `odysseyTokenVars` 和 `useOdysseyTokens`。前者用于 DOM 样式的类型安全 CSS Variable 引用，后者用于 Canvas、图表和第三方 JS API 读取当前 Provider 的最终 CSS 值。这是新增能力，不改变现有静态 preset 的使用方式。

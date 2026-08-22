@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--od-z-dialog);
-  background: color-mix(in oklch, black 48%, transparent);
+  background: var(--od-overlay-backdrop);
   opacity: 1;
   transition: opacity var(--od-duration-normal) var(--od-ease-standard);
 }
@@ -24,7 +24,7 @@
   width: min(26rem, calc(100vw - 2rem));
   flex-direction: column;
   overflow: hidden;
-  border-inline-start: 1px solid var(--od-border);
+  border-inline-start: var(--od-line-width) solid var(--od-border);
   background: var(--od-background);
   color: var(--od-foreground);
   box-shadow: var(--od-shadow-lg);
@@ -40,7 +40,7 @@
   display: grid;
   gap: var(--od-space-1);
   padding: var(--od-space-6);
-  border-bottom: 1px solid var(--od-border);
+  border-bottom: var(--od-line-width) solid var(--od-border);
 }
 .title {
   margin: 0;

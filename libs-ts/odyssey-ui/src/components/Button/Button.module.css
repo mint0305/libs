@@ -1,6 +1,8 @@
 .control {
+  --_od-outline-wave-color: var(--od-primary);
+  --_od-radial-ripple-color: currentColor;
   align-items: center;
-  border: 1px solid var(--od-border);
+  border: var(--od-line-width) solid var(--od-border);
   border-radius: var(--od-radius-md);
   display: inline-flex;
   font-family: inherit;
@@ -10,6 +12,8 @@
   line-height: var(--od-line-height-tight);
   min-height: var(--od-control-height-md);
   padding: 0 var(--od-control-padding-md);
+  isolation: isolate;
+  position: relative;
   transition:
     background var(--od-duration-fast),
     border-color var(--od-duration-fast),
@@ -100,11 +104,13 @@
 }
 .danger:not(.solid) {
   color: var(--od-destructive);
+  --_od-outline-wave-color: var(--od-destructive);
 }
 .danger.solid {
   background: var(--od-destructive);
   border-color: var(--od-destructive);
   color: var(--od-destructive-foreground);
+  --_od-radial-ripple-color: var(--od-destructive-foreground);
 }
 .danger.solid:hover:not(:disabled) {
   background: var(--od-destructive-hover);
@@ -130,13 +136,83 @@
   height: 1em;
   width: 1em;
 }
+.outlineFeedbackLayer,
+.radialFeedbackLayer {
+  border-radius: inherit;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+.outlineFeedbackLayer {
+  overflow: visible;
+}
+.radialFeedbackLayer {
+  color: var(--_od-radial-ripple-color);
+  overflow: hidden;
+}
+.outlineWave {
+  animation: od-outline-wave 2s var(--od-ease-emphasized) forwards;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 currentColor;
+  color: var(--_od-outline-wave-color);
+  inset: 0;
+  opacity: 0.2;
+  position: absolute;
+}
+.radialRipple {
+  animation: od-radial-ripple-enter 550ms var(--od-ease-standard) forwards;
+  height: var(--_od-ripple-size);
+  left: var(--_od-ripple-x);
+  position: absolute;
+  top: var(--_od-ripple-y);
+  transform: scale(0);
+  width: var(--_od-ripple-size);
+}
+.radialRippleChild {
+  background: currentColor;
+  border-radius: 50%;
+  display: block;
+  height: 100%;
+  opacity: 0.24;
+  width: 100%;
+}
+.radialRippleLeaving {
+  animation: od-radial-ripple-exit 550ms var(--od-ease-standard) forwards;
+}
 @keyframes od-spin {
   to {
     transform: rotate(360deg);
   }
 }
+@keyframes od-outline-wave {
+  20% {
+    box-shadow: 0 0 0 6px currentColor;
+    opacity: 0;
+  }
+  100% {
+    box-shadow: 0 0 0 6px currentColor;
+    opacity: 0;
+  }
+}
+@keyframes od-radial-ripple-enter {
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes od-radial-ripple-exit {
+  to {
+    opacity: 0;
+  }
+}
 @media (pointer: coarse) {
   .control {
-    min-height: max(var(--od-control-height-md), 44px);
+    min-height: max(var(--od-control-height-md), var(--od-interactive-target-min));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outlineWave,
+  .radialRipple,
+  .radialRippleLeaving {
+    animation: none;
   }
 }

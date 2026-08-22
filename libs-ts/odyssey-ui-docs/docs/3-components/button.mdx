@@ -13,6 +13,14 @@ Button 提供 solid、outline、soft、ghost 与 link 五种清晰层级；优�
 
 <ComponentDemo id="button" />
 
+## 按压反馈
+
+Button 不提供选择具体动画的属性。当前 preset 的完整交互配方会根据 Button 表面自动决定反馈：Ant Design 配方在 solid 与 outline 上使用外扩轮廓 Wave，Material 配方在非 link 表面使用内部坐标 Ripple，default 与 shadcn 保持安静的 active 状态。
+
+Wave 属于短暂的 activation feedback，与 Input 聚焦期间持续显示的 Focus Halo 是不同的反馈生命周期。两者共享语义色与 motion 约束，但不共享 Driver。
+
+特殊场景可以使用 `disablePressFeedback` 局部关闭装饰反馈，但可见的 `:focus-visible` 焦点环始终保留。disabled、loading 与 reduced-motion 状态不会创建反馈效果。
+
 ## IconButton
 
 只有图标时必须提供 `aria-label`。
@@ -21,7 +29,7 @@ Button 提供 solid、outline、soft、ghost 与 link 五种清晰层级；优�
 
 ## 无障碍
 
-Button 必须保留可见焦点；IconButton 必须提供描述操作目的的 `aria-label`。
+Button 必须保留可见焦点；IconButton 必须提供描述操作目的的 `aria-label`。Wave 与 Ripple 只是补充反馈，不能代替焦点样式或可访问名称。
 
 ## API
 

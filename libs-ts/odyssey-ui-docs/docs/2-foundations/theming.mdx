@@ -16,16 +16,18 @@ Odyssey 0.5 使用 Seed → Semantic → Component Token。颜色模式、密度
 - `default` 是 Odyssey 自有的平衡视觉。
 - `shadcn` 借鉴中性色、低阴影和清晰 focus ring。
 - `ant-design` 借鉴蓝色状态色阶、32px 控件和明确边框反馈。
+- `material-ui` 借鉴较小圆角、适度 elevation 与内部触摸 Ripple。
 
 <ComponentDemo id="presetGallery" />
 
 内置预设不是封闭枚举。应用在 TypeScript 中通过 Seed 定义品牌输入，构建期解析器生成交互状态、暗色状态和静态 CSS：
 
 ~~~tsx
-import { defineOdysseyPresets } from "@libs/odyssey-ui/theme-tools";
+import { defineOdysseyPresets, odysseyInteractionRecipes } from "@libs/odyssey-ui/theme-tools";
 
 const presets = defineOdysseyPresets({
   consumer: {
+    interactions: odysseyInteractionRecipes.material,
     seed: {
       colors: { primary: "oklch(0.48 0.14 160)" },
       geometry: { radius: 10, controlHeight: 36 },
@@ -34,6 +36,10 @@ const presets = defineOdysseyPresets({
   },
 });
 ~~~
+
+`interactions` 接收的是一套不透明的完整交互配方，而不是具体动画名称。应用可以复用 `quiet`、`antDesign` 或 `material`，但不能给单个组件指定 Wave 或 Ripple。这样组件仍能根据 action、selection、toggle 等语义判断效果是否适用，未来新增反馈方式也不需要扩展 Button API。
+
+交互配方在构建期编译为组件私有规则；它不是公开 Token，也不会恢复运行时主题注册。自定义 preset 未指定 `interactions` 时采用安静模式。
 
 所有 preset 都以 TypeScript 配置为唯一来源，并使用同一个编译器生成 CSS：
 
@@ -55,6 +61,8 @@ const css = compileOdysseyPresetCss(presets);
 静态 preset CSS 应在应用启动前加载，避免首次切换时闪烁。Odyssey 不从数据库或 Provider 参数生成运行时主题；无法在构建时确定的主题不属于当前支持范围。
 
 文档站的 Theme、Compact 与 Dark 直接驱动 Provider；Radius 与 Primary color 是文档构建期生成的有限静态候选，不属于 Provider 的运行时主题 API。
+
+`useOdysseyTokens` 只是对当前 CSS 计算值的响应式读取，不会把静态 preset 转换为 Ant Design 式的运行时主题。普通 DOM 样式仍应由 CSS Variables 消费，避免主题切换触发不必要的 React 重渲染。
 
 ## 局部覆盖
 

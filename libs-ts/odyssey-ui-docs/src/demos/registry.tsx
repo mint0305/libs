@@ -132,7 +132,7 @@ function SwitchDemo() {
 function SelectDemo() {
   return (
     <Select>
-      <SelectTrigger aria-label="城市">
+      <SelectTrigger aria-label="城市" style={{ width: "8rem" }}>
         <SelectValue placeholder="选择城市" />
         <SelectIcon />
       </SelectTrigger>
@@ -143,6 +143,7 @@ function SelectDemo() {
               {[
                 ["上海", "shanghai"],
                 ["杭州", "hangzhou"],
+                ["中国东部的一个很长的城市选项", "long-city"],
               ].map(([label, value]) => (
                 <SelectItem key={value} value={value}>
                   <SelectItemIndicator />
@@ -243,7 +244,7 @@ export const demos: Record<string, DemoDefinition> = {
             </Button>
           </CardAction>
         </CardHeader>
-        <CardContent>三个视觉预设共享同一套可访问组件 API。</CardContent>
+        <CardContent>四个视觉预设共享同一套可访问组件 API。</CardContent>
         <CardFooter>
           <Button variant="solid">打开工作区</Button>
           <Button>查看变更</Button>
@@ -257,7 +258,7 @@ export const demos: Record<string, DemoDefinition> = {
   presetGallery: {
     Component: () => (
       <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(15rem, 1fr))" }}>
-        {(["default", "shadcn", "ant-design"] as const).map((preset) => (
+        {(["default", "shadcn", "ant-design", "material-ui"] as const).map((preset) => (
           <OdysseyProvider key={preset} preset={preset} colorScheme="light">
             <Card>
               <CardHeader>

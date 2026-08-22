@@ -24,4 +24,6 @@ export * from "./components/Textarea";
 export * from "./components/Toast";
 export * from "./components/Tooltip";
 export * from "./OdysseyProvider";
+export type { OdysseyComputedTokens, OdysseyTokenName, OdysseyTokenVars } from "./token-contract";
+export { odysseyTokenVars } from "./token-contract";
 export type { OdysseyColorScheme, OdysseyDensity, OdysseyFeedbackTone, OdysseyPresetName, OdysseySize, OdysseyTone, StyleProps } from "./types";

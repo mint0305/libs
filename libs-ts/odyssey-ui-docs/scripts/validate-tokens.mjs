@@ -1,5 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { odysseyCssVariables } from "../../odyssey-ui/src/token-contract.ts";
 import { odysseyBuiltinPresets, resolveOdysseyTheme } from "../../odyssey-ui/src/theme.ts";
 
 const uiRoot = path.resolve(import.meta.dirname, "../../odyssey-ui/src");
@@ -8,6 +9,7 @@ const manifest = JSON.parse(await readFile(path.resolve(import.meta.dirname, "..
 const declared = new Set([...tokensSource.matchAll(/(--od-[a-z0-9-]+)\s*:/g)].map((match) => match[1]));
 const publicDeclared = new Set([...declared].filter((name) => !name.startsWith("--od-palette-")));
 const documented = new Set(manifest.map((token) => token.name));
+const contracted = new Set(Object.values(odysseyCssVariables));
 
 async function cssFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -30,9 +32,13 @@ for (const file of await cssFiles(uiRoot)) {
 const missingDeclarations = [...used].filter((name) => !declared.has(name));
 const missingDocs = [...publicDeclared].filter((name) => !documented.has(name));
 const staleDocs = [...documented].filter((name) => !publicDeclared.has(name));
+const missingContract = [...publicDeclared].filter((name) => !contracted.has(name));
+const staleContract = [...contracted].filter((name) => !publicDeclared.has(name));
 if (missingDeclarations.length) throw new Error(`Undeclared tokens: ${missingDeclarations.join(", ")}`);
 if (missingDocs.length) throw new Error(`Undocumented tokens: ${missingDocs.join(", ")}`);
 if (staleDocs.length) throw new Error(`Stale documented tokens: ${staleDocs.join(", ")}`);
+if (missingContract.length) throw new Error(`Tokens missing from the JS contract: ${missingContract.join(", ")}`);
+if (staleContract.length) throw new Error(`Stale tokens in the JS contract: ${staleContract.join(", ")}`);
 
 function luminance(value) {
   const match = value.match(/^oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
@@ -66,6 +72,7 @@ const pairs = [
   ["muted", "mutedForeground"],
   ["accent", "accentForeground"],
   ["destructive", "destructiveForeground"],
+  ["info", "infoForeground"],
   ["success", "successForeground"],
   ["warning", "warningForeground"],
 ];

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { OdysseyInteractionRecipe } from "./interaction-recipes";
 
 export type OdysseySize = "sm" | "md" | "lg";
 export type OdysseyTone = "neutral" | "accent" | "danger";
@@ -8,8 +9,8 @@ export type OdysseyDensity = "comfortable" | "compact";
 export type OdysseyPresetName = string;
 
 export interface OdysseySeedTokens {
-  colors: { primary: string; neutral: string; danger: string; success: string; warning: string };
-  typography: { fontFamily: string; fontSize: number };
+  colors: { primary: string; neutral: string; danger: string; info: string; success: string; warning: string };
+  typography: { fontFamily: string; fontFamilyCode: string; fontSize: number };
   geometry: { radius: number; spacingUnit: number; controlHeight: number; lineWidth: number };
   motion: { enabled: boolean; duration: number; easing: string };
 }
@@ -35,6 +36,8 @@ export interface OdysseySemanticTokens {
   destructiveForeground: string;
   destructiveHover: string;
   destructiveActive: string;
+  info: string;
+  infoForeground: string;
   success: string;
   successForeground: string;
   warning: string;
@@ -44,7 +47,9 @@ export interface OdysseySemanticTokens {
   ring: string;
   disabled: string;
   disabledForeground: string;
+  overlayBackdrop: string;
   fontSans: string;
+  fontMono: string;
   radius: string;
 }
 
@@ -75,6 +80,8 @@ export interface OdysseyFoundationTokens {
   zToast: string | number;
   focusRingWidth: string;
   shadowEmphasis: string;
+  lineWidth: string;
+  interactiveTargetMin: string;
 }
 
 export interface OdysseyComponentTokens {
@@ -92,6 +99,8 @@ export interface OdysseyTokenOverrides {
 }
 export type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };
 export interface OdysseyPresetDefinition {
+  /** Complete interaction policy reused by this preset. Individual effects are intentionally not configurable. */
+  interactions?: OdysseyInteractionRecipe;
   seed?: DeepPartial<OdysseySeedTokens>;
   foundation?: Partial<OdysseyFoundationTokens>;
   components?: OdysseyTokenOverrides["components"];

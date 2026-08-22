@@ -32,6 +32,39 @@ test("ant design preset", async ({ page }) => {
   await expect(page.locator(".docs-header")).toHaveScreenshot("ant-design-light.png");
 });
 
+test("preset recipes drive button feedback while input keeps focus feedback", async ({ isMobile, page }) => {
+  test.skip(isMobile, "The mobile docs navigation is intentionally collapsed.");
+  await page.goto("/");
+  await page.getByRole("button", { name: "组件", exact: true }).click();
+  await page.getByRole("button", { name: "Button", exact: true }).click();
+  const solidButton = page.getByRole("button", { name: "开始探索" });
+
+  await page.getByRole("combobox", { name: "Theme" }).click();
+  await page.getByRole("option", { name: "Ant Design" }).click();
+  await expect
+    .poll(() => solidButton.evaluate((element) => getComputedStyle(element).getPropertyValue("--_od-feedback-outline-wave-enabled").trim()))
+    .toBe("1");
+  await solidButton.click();
+  await expect(solidButton.locator('[data-od-slot="button-outline-feedback"] [data-od-slot="button-feedback-effect"]')).toHaveCount(1);
+
+  await page.getByRole("combobox", { name: "Theme" }).click();
+  await page.getByRole("option", { name: "Material UI" }).click();
+  await expect
+    .poll(() => solidButton.evaluate((element) => getComputedStyle(element).getPropertyValue("--_od-feedback-radial-ripple-enabled").trim()))
+    .toBe("1");
+  await solidButton.dispatchEvent("pointerdown", { clientX: 12, clientY: 12, pointerId: 1, pointerType: "mouse" });
+  await expect(solidButton.locator('[data-od-slot="button-radial-feedback"] [data-od-slot="button-feedback-effect"]')).toHaveCount(1);
+  await solidButton.dispatchEvent("pointerup", { pointerId: 1, pointerType: "mouse" });
+
+  await page.getByRole("button", { name: "Input 与 Textarea", exact: true }).click();
+  const input = page.getByPlaceholder("输入昵称");
+  await input.focus();
+  await expect.poll(() => input.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe("none");
+  await expect(input.locator('[data-od-slot="button-feedback-effect"]')).toHaveCount(0);
+  await input.evaluate((element) => element.blur());
+  await expect.poll(() => input.evaluate((element) => getComputedStyle(element).boxShadow)).toBe("none");
+});
+
 test("interactive state changes preserve geometry and foreground", async ({ isMobile, page }) => {
   test.skip(isMobile, "The mobile docs navigation is intentionally collapsed.");
   await page.goto("/");

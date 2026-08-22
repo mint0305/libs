@@ -111,6 +111,7 @@ export function App() {
                 ["Default", "default"],
                 ["shadcn", "shadcn"],
                 ["Ant Design", "ant-design"],
+                ["Material UI", "material-ui"],
               ]}
             />
             <DocsSelect
