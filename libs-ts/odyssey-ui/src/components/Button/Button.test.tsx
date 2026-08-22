@@ -44,7 +44,9 @@ describe("Button", () => {
     fireEvent.click(button);
     const effect = button.querySelector('[data-od-slot="button-feedback-effect"]');
     expect(effect).toBeInTheDocument();
-    if (effect) fireEvent.animationEnd(effect);
+    if (effect) {
+      effect.dispatchEvent(Object.assign(new Event("animationend", { bubbles: true }), { animationName: "od-outline-wave-opacity", elapsedTime: 2 }));
+    }
     expect(button.querySelector('[data-od-slot="button-feedback-effect"]')).not.toBeInTheDocument();
   });
 

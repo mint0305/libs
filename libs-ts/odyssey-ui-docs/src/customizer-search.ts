@@ -1,0 +1,33 @@
+export const docsThemeValues = ["default", "shadcn", "ant-design", "material-ui"] as const;
+export const docsRadiusValues = ["default", "none", "small", "medium", "large", "full"] as const;
+export const docsPrimaryValues = ["default", "blue", "indigo", "emerald", "orange", "rose"] as const;
+
+export type DocsThemeValue = (typeof docsThemeValues)[number];
+export type DocsRadiusValue = (typeof docsRadiusValues)[number];
+export type DocsPrimaryValue = (typeof docsPrimaryValues)[number];
+
+export interface DocsCustomizerSearch {
+  theme?: Exclude<DocsThemeValue, "default">;
+  radius?: Exclude<DocsRadiusValue, "default">;
+  primary?: Exclude<DocsPrimaryValue, "default">;
+  compact?: true;
+  dark?: true;
+}
+
+function optionalChoice<T extends readonly string[]>(value: unknown, choices: T): T[number] | undefined {
+  return typeof value === "string" && choices.includes(value) && value !== "default" ? value : undefined;
+}
+
+function trueOnly(value: unknown): true | undefined {
+  return value === true || value === "true" || value === 1 || value === "1" ? true : undefined;
+}
+
+export function validateCustomizerSearch(search: Record<string, unknown>): DocsCustomizerSearch {
+  return {
+    theme: optionalChoice(search.theme, docsThemeValues) as DocsCustomizerSearch["theme"],
+    radius: optionalChoice(search.radius, docsRadiusValues) as DocsCustomizerSearch["radius"],
+    primary: optionalChoice(search.primary, docsPrimaryValues) as DocsCustomizerSearch["primary"],
+    compact: trueOnly(search.compact),
+    dark: trueOnly(search.dark),
+  };
+}

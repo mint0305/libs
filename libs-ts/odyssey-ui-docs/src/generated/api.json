@@ -280,11 +280,18 @@
 		},
 		{
 			"name": "CheckboxProps",
-			"children": [],
-			"type": {
-				"type": "display",
-				"name": "ComponentPropsWithoutRef<typeof BaseCheckbox.Root>"
-			}
+			"children": [
+				{
+					"name": "disablePressFeedback",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "boolean"
+					}
+				}
+			]
 		},
 		{
 			"name": "CompileOdysseyPresetCssOptions",
@@ -1917,11 +1924,18 @@
 		},
 		{
 			"name": "RadioGroupItemProps",
-			"children": [],
-			"type": {
-				"type": "display",
-				"name": "ComponentPropsWithoutRef<typeof Radio.Root>"
-			}
+			"children": [
+				{
+					"name": "disablePressFeedback",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "boolean"
+					}
+				}
+			]
 		},
 		{
 			"name": "RadioGroupProps",
@@ -2195,11 +2209,18 @@
 		},
 		{
 			"name": "SwitchProps",
-			"children": [],
-			"type": {
-				"type": "display",
-				"name": "ComponentPropsWithoutRef<typeof BaseSwitch.Root>"
-			}
+			"children": [
+				{
+					"name": "disablePressFeedback",
+					"flags": {
+						"isOptional": true
+					},
+					"type": {
+						"type": "display",
+						"name": "boolean"
+					}
+				}
+			]
 		},
 		{
 			"name": "SwitchThumbProps",

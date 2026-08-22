@@ -11,8 +11,9 @@
   height: 1.5rem;
   margin: 0;
   outline: none;
-  overflow: hidden;
+  overflow: visible;
   padding: 2px;
+  position: relative;
   transition:
     background var(--od-duration-fast) var(--od-ease-standard),
     border-color var(--od-duration-fast) var(--od-ease-standard),
@@ -55,4 +56,36 @@
 }
 :global([dir="rtl"]) .switch[data-checked] .thumb {
   transform: translateX(-1.25rem);
+}
+.outlineFeedbackLayer {
+  border-radius: inherit;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+}
+.outlineWave {
+  animation:
+    od-outline-wave-shadow 400ms var(--od-ease-emphasized) forwards,
+    od-outline-wave-opacity 2s var(--od-ease-emphasized) forwards;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 var(--od-primary);
+  inset: 0;
+  opacity: 0.2;
+  position: absolute;
+}
+@keyframes od-outline-wave-shadow {
+  to {
+    box-shadow: 0 0 0 6px var(--od-primary);
+  }
+}
+@keyframes od-outline-wave-opacity {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outlineWave {
+    animation: none;
+  }
 }

@@ -23,12 +23,14 @@ import {
   ToastProvider,
 } from "@libs/odyssey-ui";
 import { MDXProvider } from "@mdx-js/react";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { odysseyCatalog } from "./catalog";
 import { ApiTable } from "./components/ApiTable";
 import { ComponentDemo } from "./components/ComponentDemo";
 import { TokenTable } from "./components/TokenTable";
+import type { DocsPrimaryValue, DocsRadiusValue, DocsThemeValue } from "./customizer-search";
 import type { docsPrimaryOptions, docsRadiusOptions } from "./theme-options";
+import { useCustomizerSearch } from "./use-customizer-search";
 
 const docsCatalog: DocsCatalog = { defaultDocId, docAssets, docPaths, docRoutes, docs, homeDocId, navbar, navTree, siteConfig };
 
@@ -73,11 +75,19 @@ function DocsSelect({
 
 export function App() {
   const runtime = useDocsRuntime(docsCatalog);
-  const [dark, setDark] = useState(false);
-  const [compact, setCompact] = useState(false);
-  const [preset, setPreset] = useState<OdysseyPresetName>("default");
-  const [radius, setRadius] = useState<keyof typeof docsRadiusOptions>("default");
-  const [primary, setPrimary] = useState<keyof typeof docsPrimaryOptions>("default");
+  const [search, updateCustomizer] = useCustomizerSearch();
+  const dark = search.dark === true;
+  const compact = search.compact === true;
+  const preset: OdysseyPresetName = search.theme ?? "default";
+  const radius: keyof typeof docsRadiusOptions = search.radius ?? "default";
+  const primary: keyof typeof docsPrimaryOptions = search.primary ?? "default";
+  const selectDoc = (docId: string) => {
+    const customizerSearch = window.location.search;
+    runtime.selectDoc(docId);
+    if (customizerSearch) {
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${customizerSearch}${window.location.hash}`);
+    }
+  };
   const colorScheme: OdysseyColorScheme = dark ? "dark" : "light";
   const density: OdysseyDensity = compact ? "compact" : "comfortable";
   const Document = useMemo(() => (runtime.activeDoc?.loader ? lazy(runtime.activeDoc.loader) : null), [runtime.activeDoc]);
@@ -87,7 +97,7 @@ export function App() {
     <OdysseyProvider className="docs-root" colorScheme={colorScheme} data-docs-primary={primary} data-docs-radius={radius} density={density} preset={preset}>
       <ToastProvider>
         <header className="docs-header">
-          <Button variant="ghost" className="brand" onClick={() => runtime.selectDoc(homeDocId ?? defaultDocId ?? "")}>
+          <Button variant="ghost" className="brand" onClick={() => selectDoc(homeDocId ?? defaultDocId ?? "")}>
             Odyssey UI <span>v0.5</span>
           </Button>
           <nav className="docs-navbar" aria-label="主导航">
@@ -96,7 +106,7 @@ export function App() {
                 key={item.docId}
                 size="sm"
                 variant={runtime.activeNavbarItem?.docId === item.docId ? "solid" : "ghost"}
-                onClick={() => runtime.selectDoc(item.docId)}
+                onClick={() => selectDoc(item.docId)}
               >
                 {item.label}
               </Button>
@@ -106,7 +116,7 @@ export function App() {
             <DocsSelect
               label="Theme"
               value={preset}
-              onChange={(value) => setPreset(value)}
+              onChange={(value) => updateCustomizer({ theme: value === "default" ? undefined : (value as Exclude<DocsThemeValue, "default">) })}
               options={[
                 ["Default", "default"],
                 ["shadcn", "shadcn"],
@@ -117,7 +127,7 @@ export function App() {
             <DocsSelect
               label="Radius"
               value={radius}
-              onChange={(value) => setRadius(value as keyof typeof docsRadiusOptions)}
+              onChange={(value) => updateCustomizer({ radius: value === "default" ? undefined : (value as Exclude<DocsRadiusValue, "default">) })}
               options={[
                 ["默认", "default"],
                 ["0", "none"],
@@ -130,7 +140,7 @@ export function App() {
             <DocsSelect
               label="Primary color"
               value={primary}
-              onChange={(value) => setPrimary(value as keyof typeof docsPrimaryOptions)}
+              onChange={(value) => updateCustomizer({ primary: value === "default" ? undefined : (value as Exclude<DocsPrimaryValue, "default">) })}
               options={[
                 ["跟随主题", "default"],
                 ["Blue", "blue"],
@@ -141,13 +151,13 @@ export function App() {
               ]}
             />
             <span className="docs-toggle">
-              <Switch aria-label="Compact" checked={compact} onCheckedChange={setCompact}>
+              <Switch aria-label="Compact" checked={compact} onCheckedChange={(checked) => updateCustomizer({ compact: checked ? true : undefined })}>
                 <SwitchThumb />
               </Switch>
               <span>Compact</span>
             </span>
             <span className="docs-toggle">
-              <Switch aria-label="Dark" checked={dark} onCheckedChange={setDark}>
+              <Switch aria-label="Dark" checked={dark} onCheckedChange={(checked) => updateCustomizer({ dark: checked ? true : undefined })}>
                 <SwitchThumb />
               </Switch>
               <span>Dark</span>
@@ -161,7 +171,7 @@ export function App() {
                 type="button"
                 className={node.docId === runtime.activeDocId ? "active" : ""}
                 key={node.key}
-                onClick={() => runtime.selectDoc(node.docId ?? node.key)}
+                onClick={() => selectDoc(node.docId ?? node.key)}
               >
                 {node.label}
               </button>
@@ -189,11 +199,9 @@ export function App() {
               )}
               <nav className="docs-pagination" aria-label="文档分页">
                 {runtime.pagination.previous && (
-                  <Button onClick={() => runtime.selectDoc(runtime.pagination.previous?.docId ?? "")}>← {runtime.pagination.previous.label}</Button>
+                  <Button onClick={() => selectDoc(runtime.pagination.previous?.docId ?? "")}>← {runtime.pagination.previous.label}</Button>
                 )}
-                {runtime.pagination.next && (
-                  <Button onClick={() => runtime.selectDoc(runtime.pagination.next?.docId ?? "")}>{runtime.pagination.next.label} →</Button>
-                )}
+                {runtime.pagination.next && <Button onClick={() => selectDoc(runtime.pagination.next?.docId ?? "")}>{runtime.pagination.next.label} →</Button>}
               </nav>
             </article>
           </main>

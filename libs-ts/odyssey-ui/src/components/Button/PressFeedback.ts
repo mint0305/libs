@@ -48,7 +48,9 @@ export function usePressFeedback({ disabled, outlineLayerRef, rippleLayerRef, ta
       wave.dataset.odSlot = "button-feedback-effect";
       wave.className = styles.outlineWave;
       const remove = () => wave.remove();
-      wave.addEventListener("animationend", remove, { once: true });
+      wave.addEventListener("animationend", (event) => {
+        if (event.elapsedTime >= 1.9 || event.animationName?.includes("outline-wave-opacity")) remove();
+      });
       outlineLayer.append(wave);
       schedule(remove, 2100);
     };

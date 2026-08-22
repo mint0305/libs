@@ -692,6 +692,14 @@
   --_od-feedback-outline-wave-enabled: 1;
 }
 
+:where([data-od-root][data-od-preset="ant-design"]) :where([data-od-slot="checkbox"], [data-od-slot="radio-group-item"]) {
+  --_od-feedback-outline-wave-enabled: 1;
+}
+
+:where([data-od-root][data-od-preset="ant-design"]) :where([data-od-slot="switch"]) {
+  --_od-feedback-outline-wave-enabled: 1;
+}
+
 :where([data-od-root][data-od-preset="material-ui"])
   :where([data-od-slot="button"], [data-od-slot="icon-button"]):is(
     [data-variant="solid"],

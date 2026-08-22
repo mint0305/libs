@@ -151,7 +151,9 @@
   overflow: hidden;
 }
 .outlineWave {
-  animation: od-outline-wave 2s var(--od-ease-emphasized) forwards;
+  animation:
+    od-outline-wave-shadow 400ms var(--od-ease-emphasized) forwards,
+    od-outline-wave-opacity 2s var(--od-ease-emphasized) forwards;
   border-radius: inherit;
   box-shadow: 0 0 0 0 currentColor;
   color: var(--_od-outline-wave-color);
@@ -184,13 +186,13 @@
     transform: rotate(360deg);
   }
 }
-@keyframes od-outline-wave {
-  20% {
+@keyframes od-outline-wave-shadow {
+  to {
     box-shadow: 0 0 0 6px currentColor;
-    opacity: 0;
   }
-  100% {
-    box-shadow: 0 0 0 6px currentColor;
+}
+@keyframes od-outline-wave-opacity {
+  to {
     opacity: 0;
   }
 }

@@ -32,6 +32,37 @@ test("ant design preset", async ({ page }) => {
   await expect(page.locator(".docs-header")).toHaveScreenshot("ant-design-light.png");
 });
 
+test("customizer state round-trips through the URL", async ({ page }) => {
+  await page.goto("/?theme=ant-design&radius=large&primary=rose&compact=true&dark=true");
+  const root = page.locator("[data-od-root]");
+  await expect(root).toHaveAttribute("data-od-preset", "ant-design");
+  await expect(root).toHaveAttribute("data-docs-radius", "large");
+  await expect(root).toHaveAttribute("data-docs-primary", "rose");
+  await expect(root).toHaveAttribute("data-od-density", "compact");
+  await expect(root).toHaveAttribute("data-od-theme", "dark");
+
+  await page.getByRole("switch", { name: "Dark" }).click();
+  await expect(page).not.toHaveURL(/dark=/);
+  await page.reload();
+  await expect(page.getByRole("switch", { name: "Dark" })).not.toBeChecked();
+  await expect(root).toHaveAttribute("data-od-preset", "ant-design");
+});
+
+test("ant design recipe waves selection controls", async ({ isMobile, page }) => {
+  test.skip(isMobile, "The mobile docs navigation is intentionally collapsed.");
+  await page.goto("/?theme=ant-design");
+  await page.getByRole("button", { name: "组件", exact: true }).click();
+  await page.getByRole("button", { name: "Checkbox", exact: true }).click();
+  const checkbox = page.getByRole("checkbox", { name: "接收产品更新" });
+  await checkbox.click();
+  await expect(checkbox.locator('[data-od-slot="checkbox-feedback-effect"]')).toHaveCount(1);
+
+  await page.getByRole("button", { name: "Switch", exact: true }).click();
+  const switchControl = page.getByRole("switch", { name: "启用深色模式" });
+  await switchControl.click();
+  await expect(switchControl.locator('[data-od-slot="switch-feedback-effect"]')).toHaveCount(1);
+});
+
 test("preset recipes drive button feedback while input keeps focus feedback", async ({ isMobile, page }) => {
   test.skip(isMobile, "The mobile docs navigation is intentionally collapsed.");
   await page.goto("/");
@@ -45,7 +76,15 @@ test("preset recipes drive button feedback while input keeps focus feedback", as
     .poll(() => solidButton.evaluate((element) => getComputedStyle(element).getPropertyValue("--_od-feedback-outline-wave-enabled").trim()))
     .toBe("1");
   await solidButton.click();
-  await expect(solidButton.locator('[data-od-slot="button-outline-feedback"] [data-od-slot="button-feedback-effect"]')).toHaveCount(1);
+  const outlineWave = solidButton.locator('[data-od-slot="button-outline-feedback"] [data-od-slot="button-feedback-effect"]');
+  await expect(outlineWave).toHaveCount(1);
+  await page.waitForTimeout(100);
+  const outlineWaveFrame = await outlineWave.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { boxShadow: style.boxShadow, opacity: Number(style.opacity) };
+  });
+  expect(outlineWaveFrame.boxShadow).not.toBe("none");
+  expect(outlineWaveFrame.opacity).toBeGreaterThan(0);
 
   await page.getByRole("combobox", { name: "Theme" }).click();
   await page.getByRole("option", { name: "Material UI" }).click();

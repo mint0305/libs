@@ -81,6 +81,14 @@ describe("Odyssey theme resolver", () => {
     expect(odysseyCssVariables).not.toHaveProperty("pressFeedback");
   });
 
+  it("scopes the Ant Design wave recipe to action and selection controls", () => {
+    const css = compileOdysseyPresetCss({ brand: { interactions: odysseyInteractionRecipes.antDesign } });
+    expect(css).toContain('[data-od-slot="checkbox"]');
+    expect(css).toContain('[data-od-slot="radio-group-item"]');
+    expect(css).toContain('[data-od-slot="switch"]');
+    expect(css).not.toContain('[data-variant="ghost"]');
+  });
+
   it("rejects preset names that cannot be safely emitted as selectors", () => {
     expect(() => compileOdysseyPresetCss({ 'bad"]': {} })).toThrow(/cannot be represented safely/);
   });

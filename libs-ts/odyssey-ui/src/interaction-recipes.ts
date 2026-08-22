@@ -10,10 +10,12 @@ export interface OdysseyInteractionRecipe {
 
 type FeedbackDriver = "outline-wave" | "radial-ripple";
 type ActionSurface = "filled" | "outlined" | "plain";
+type InteractionTarget = "action" | "selection" | "toggle";
 
 interface InteractionRule {
   driver: FeedbackDriver;
-  surfaces: readonly ActionSurface[];
+  target: InteractionTarget;
+  surfaces?: readonly ActionSurface[];
 }
 
 interface InternalInteractionRecipe extends OdysseyInteractionRecipe {
@@ -26,8 +28,12 @@ function defineInteractionRecipe(rules: readonly InteractionRule[]): OdysseyInte
 
 export const odysseyInteractionRecipes = Object.freeze({
   quiet: defineInteractionRecipe([]),
-  antDesign: defineInteractionRecipe([{ driver: "outline-wave", surfaces: ["filled", "outlined"] }]),
-  material: defineInteractionRecipe([{ driver: "radial-ripple", surfaces: ["filled", "outlined", "plain"] }]),
+  antDesign: defineInteractionRecipe([
+    { driver: "outline-wave", target: "action", surfaces: ["filled", "outlined"] },
+    { driver: "outline-wave", target: "selection" },
+    { driver: "outline-wave", target: "toggle" },
+  ]),
+  material: defineInteractionRecipe([{ driver: "radial-ripple", target: "action", surfaces: ["filled", "outlined", "plain"] }]),
 });
 
 export function getInteractionRules(recipe: OdysseyInteractionRecipe | undefined): readonly InteractionRule[] {

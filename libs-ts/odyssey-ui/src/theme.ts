@@ -344,12 +344,20 @@ function interactionRecipeCss(name: string, definition: OdysseyPresetDefinition)
     plain: ["soft", "ghost"],
   } as const;
   return getInteractionRules(definition.interactions).map((rule) => {
-    const variants = rule.surfaces.flatMap((surface) => surfaceVariants[surface]);
+    const slots = {
+      action: ["button", "icon-button"],
+      selection: ["checkbox", "radio-group-item"],
+      toggle: ["switch"],
+    }[rule.target];
+    const slotSelector = slots.map((slot) => `[data-od-slot="${slot}"]`).join(", ");
+    const variants = (rule.surfaces ?? []).flatMap((surface) => surfaceVariants[surface]);
     const variantSelectors = variants.map((variant) => `[data-variant="${variant}"]`);
     const variantSelector =
       variantSelectors.length <= 2 ? variantSelectors.join(", ") : `\n${variantSelectors.map((selector) => `    ${selector}`).join(",\n")}\n  `;
     const driverVariable = rule.driver === "outline-wave" ? "--_od-feedback-outline-wave-enabled" : "--_od-feedback-radial-ripple-enabled";
-    return `:where([data-od-root][data-od-preset="${name}"])\n  :where([data-od-slot="button"], [data-od-slot="icon-button"]):is(${variantSelector}) {\n  ${driverVariable}: 1;\n}`;
+    const variantFilter = variants.length > 0 ? `:is(${variantSelector})` : "";
+    const selectorBreak = variants.length > 0 ? "\n  " : " ";
+    return `:where([data-od-root][data-od-preset="${name}"])${selectorBreak}:where(${slotSelector})${variantFilter} {\n  ${driverVariable}: 1;\n}`;
   });
 }
 
