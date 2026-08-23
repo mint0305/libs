@@ -1,12 +1,17 @@
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import type { ComponentPropsWithoutRef, HTMLAttributes, ReactNode } from "react";
+import { OverlayLayerProvider, useOverlayLayerStyle } from "../../internal/overlay-layer";
 import { useOdysseyPortalContainer } from "../../OdysseyProvider";
 import { cx } from "../../utils";
 import styles from "./AlertDialog.module.css";
 
 export type AlertDialogProps = ComponentPropsWithoutRef<typeof BaseAlertDialog.Root>;
 export function AlertDialog(props: AlertDialogProps) {
-  return <BaseAlertDialog.Root {...props} />;
+  return (
+    <OverlayLayerProvider layerRole="container">
+      <BaseAlertDialog.Root {...props} />
+    </OverlayLayerProvider>
+  );
 }
 export type AlertDialogTriggerProps = ComponentPropsWithoutRef<typeof BaseAlertDialog.Trigger>;
 export function AlertDialogTrigger(props: AlertDialogTriggerProps) {
@@ -18,12 +23,28 @@ export function AlertDialogPortal({ container, ...props }: AlertDialogPortalProp
   return <BaseAlertDialog.Portal container={container ?? inherited ?? undefined} {...props} />;
 }
 export type AlertDialogBackdropProps = ComponentPropsWithoutRef<typeof BaseAlertDialog.Backdrop>;
-export function AlertDialogBackdrop({ className, ...props }: AlertDialogBackdropProps) {
-  return <BaseAlertDialog.Backdrop data-od-slot="alert-dialog-backdrop" data-od-portal="" className={cx(styles.backdrop, className)} {...props} />;
+export function AlertDialogBackdrop({ className, style, ...props }: AlertDialogBackdropProps) {
+  return (
+    <BaseAlertDialog.Backdrop
+      data-od-slot="alert-dialog-backdrop"
+      data-od-portal=""
+      className={cx(styles.backdrop, className)}
+      style={useOverlayLayerStyle(style)}
+      {...props}
+    />
+  );
 }
 export type AlertDialogPopupProps = ComponentPropsWithoutRef<typeof BaseAlertDialog.Popup>;
-export function AlertDialogPopup({ className, ...props }: AlertDialogPopupProps) {
-  return <BaseAlertDialog.Popup data-od-slot="alert-dialog-popup" data-od-portal="" className={cx(styles.popup, className)} {...props} />;
+export function AlertDialogPopup({ className, style, ...props }: AlertDialogPopupProps) {
+  return (
+    <BaseAlertDialog.Popup
+      data-od-slot="alert-dialog-popup"
+      data-od-portal=""
+      className={cx(styles.popup, className)}
+      style={useOverlayLayerStyle(style)}
+      {...props}
+    />
+  );
 }
 export function AlertDialogContent({ children }: { children: ReactNode }) {
   return (

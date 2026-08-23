@@ -1,12 +1,17 @@
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import type { ComponentPropsWithoutRef } from "react";
+import { OverlayLayerProvider, useOverlayLayerStyle } from "../../internal/overlay-layer";
 import { useOdysseyPortalContainer } from "../../OdysseyProvider";
 import { cx } from "../../utils";
 import styles from "./Popover.module.css";
 
 export type PopoverProps = ComponentPropsWithoutRef<typeof BasePopover.Root>;
 export function Popover(props: PopoverProps) {
-  return <BasePopover.Root data-od-slot="popover" {...props} />;
+  return (
+    <OverlayLayerProvider layerRole="consumer">
+      <BasePopover.Root data-od-slot="popover" {...props} />
+    </OverlayLayerProvider>
+  );
 }
 export type PopoverTriggerProps = ComponentPropsWithoutRef<typeof BasePopover.Trigger>;
 export function PopoverTrigger(props: PopoverTriggerProps) {
@@ -18,8 +23,16 @@ export function PopoverPortal({ container, ...props }: PopoverPortalProps) {
   return <BasePopover.Portal container={container ?? inherited ?? undefined} {...props} />;
 }
 export type PopoverPositionerProps = ComponentPropsWithoutRef<typeof BasePopover.Positioner>;
-export function PopoverPositioner({ className, sideOffset = 8, ...props }: PopoverPositionerProps) {
-  return <BasePopover.Positioner data-od-slot="popover-positioner" className={cx(styles.positioner, className)} sideOffset={sideOffset} {...props} />;
+export function PopoverPositioner({ className, sideOffset = 8, style, ...props }: PopoverPositionerProps) {
+  return (
+    <BasePopover.Positioner
+      data-od-slot="popover-positioner"
+      className={cx(styles.positioner, className)}
+      sideOffset={sideOffset}
+      style={useOverlayLayerStyle(style)}
+      {...props}
+    />
+  );
 }
 export type PopoverContentProps = ComponentPropsWithoutRef<typeof BasePopover.Popup>;
 export function PopoverContent({ className, ...props }: PopoverContentProps) {

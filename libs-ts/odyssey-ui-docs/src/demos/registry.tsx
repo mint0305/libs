@@ -17,6 +17,17 @@ import {
   DialogFooter,
   DialogTitle,
   DialogTrigger,
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuPortal,
+  DropdownMenuPositioner,
+  DropdownMenuTrigger,
   IconButton,
   Input,
   OdysseyProvider,
@@ -101,6 +112,21 @@ function CheckboxDemo() {
     </label>
   );
 }
+function DropdownMenuDemo() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button>账户</Button>} />
+      <DropdownMenuPortal>
+        <DropdownMenuPositioner>
+          <DropdownMenuContent>
+            <DropdownMenuItem>个人资料</DropdownMenuItem>
+            <DropdownMenuItem>退出登录</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenuPositioner>
+      </DropdownMenuPortal>
+    </DropdownMenu>
+  );
+}
 function RadioGroupDemo() {
   return (
     <RadioGroup defaultValue="comfortable" aria-label="显示密度">
@@ -171,6 +197,19 @@ function DialogDemo() {
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+function DrawerDemo() {
+  return (
+    <Drawer>
+      <DrawerTrigger render={<Button>打开工作台设置</Button>} />
+      <DrawerContent>
+        <DrawerTitle>工作台设置</DrawerTitle>
+        <DrawerBody>
+          <SelectDemo />
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
   );
 }
 function PopoverDemo() {
@@ -289,7 +328,9 @@ export const demos: Record<string, DemoDefinition> = {
   switch: simple(SwitchDemo, {}, {}, "SwitchDemo"),
   select: simple(SelectDemo, {}, {}, "SelectDemo"),
   dialog: simple(DialogDemo, {}, {}, "DialogDemo"),
+  drawer: simple(DrawerDemo, {}, {}, "DrawerDemo"),
   popover: simple(PopoverDemo, {}, {}, "PopoverDemo"),
+  dropdownMenu: simple(DropdownMenuDemo, {}, {}, "DropdownMenuDemo"),
   tooltip: simple(TooltipDemo, {}, {}, "TooltipDemo"),
   tabs: simple(TabsDemo, {}, {}, "TabsDemo"),
   toast: simple(ToastDemo, {}, {}, "ToastDemo"),

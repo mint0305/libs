@@ -1,12 +1,17 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type { ComponentPropsWithoutRef, HTMLAttributes } from "react";
+import { OverlayLayerProvider, useOverlayLayerStyle } from "../../internal/overlay-layer";
 import { useOdysseyPortalContainer } from "../../OdysseyProvider";
 import { cx } from "../../utils";
 import styles from "./Dialog.module.css";
 
 export type DialogProps = ComponentPropsWithoutRef<typeof BaseDialog.Root>;
 export function Dialog(props: DialogProps) {
-  return <BaseDialog.Root data-od-slot="dialog" {...props} />;
+  return (
+    <OverlayLayerProvider layerRole="container">
+      <BaseDialog.Root data-od-slot="dialog" {...props} />
+    </OverlayLayerProvider>
+  );
 }
 export type DialogTriggerProps = ComponentPropsWithoutRef<typeof BaseDialog.Trigger>;
 export function DialogTrigger(props: DialogTriggerProps) {
@@ -18,17 +23,31 @@ export function DialogPortal({ container, ...props }: DialogPortalProps) {
   return <BaseDialog.Portal container={container ?? inheritedContainer ?? undefined} {...props} />;
 }
 export type DialogOverlayProps = ComponentPropsWithoutRef<typeof BaseDialog.Backdrop>;
-export function DialogOverlay({ className, ...props }: DialogOverlayProps) {
-  return <BaseDialog.Backdrop data-od-slot="dialog-overlay" data-od-portal="" className={cx(styles.backdrop, className)} {...props} />;
+export function DialogOverlay({ className, style, ...props }: DialogOverlayProps) {
+  return (
+    <BaseDialog.Backdrop
+      data-od-slot="dialog-overlay"
+      data-od-portal=""
+      className={cx(styles.backdrop, className)}
+      style={useOverlayLayerStyle(style)}
+      {...props}
+    />
+  );
 }
 export interface DialogContentProps extends ComponentPropsWithoutRef<typeof BaseDialog.Popup> {
   showOverlay?: boolean;
 }
-export function DialogContent({ children, className, showOverlay = true, ...props }: DialogContentProps) {
+export function DialogContent({ children, className, showOverlay = true, style, ...props }: DialogContentProps) {
   return (
     <DialogPortal>
       {showOverlay && <DialogOverlay />}
-      <BaseDialog.Popup data-od-slot="dialog-content" data-od-portal="" className={cx(styles.popup, styles.dialog, className)} {...props}>
+      <BaseDialog.Popup
+        data-od-slot="dialog-content"
+        data-od-portal=""
+        className={cx(styles.popup, styles.dialog, className)}
+        style={useOverlayLayerStyle(style)}
+        {...props}
+      >
         {children}
       </BaseDialog.Popup>
     </DialogPortal>

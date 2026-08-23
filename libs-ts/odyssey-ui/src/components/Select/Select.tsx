@@ -1,12 +1,17 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
 import type { ComponentPropsWithoutRef } from "react";
+import { OverlayLayerProvider, useOverlayLayerStyle } from "../../internal/overlay-layer";
 import { useOdysseyPortalContainer } from "../../OdysseyProvider";
 import { cx } from "../../utils";
 import styles from "./Select.module.css";
 
 export type SelectProps = ComponentPropsWithoutRef<typeof BaseSelect.Root>;
 export function Select(props: SelectProps) {
-  return <BaseSelect.Root data-od-slot="select" {...props} />;
+  return (
+    <OverlayLayerProvider layerRole="consumer">
+      <BaseSelect.Root data-od-slot="select" {...props} />
+    </OverlayLayerProvider>
+  );
 }
 export type SelectTriggerProps = ComponentPropsWithoutRef<typeof BaseSelect.Trigger>;
 export function SelectTrigger({ className, ...props }: SelectTriggerProps) {
@@ -30,8 +35,16 @@ export function SelectPortal({ container, ...props }: SelectPortalProps) {
   return <BaseSelect.Portal container={container ?? inherited ?? undefined} {...props} />;
 }
 export type SelectPositionerProps = ComponentPropsWithoutRef<typeof BaseSelect.Positioner>;
-export function SelectPositioner({ className, sideOffset = 6, ...props }: SelectPositionerProps) {
-  return <BaseSelect.Positioner data-od-slot="select-positioner" className={cx(styles.positioner, className)} sideOffset={sideOffset} {...props} />;
+export function SelectPositioner({ className, sideOffset = 6, style, ...props }: SelectPositionerProps) {
+  return (
+    <BaseSelect.Positioner
+      data-od-slot="select-positioner"
+      className={cx(styles.positioner, className)}
+      sideOffset={sideOffset}
+      style={useOverlayLayerStyle(style)}
+      {...props}
+    />
+  );
 }
 export type SelectContentProps = ComponentPropsWithoutRef<typeof BaseSelect.Popup>;
 export function SelectContent({ className, ...props }: SelectContentProps) {

@@ -58,6 +58,15 @@ const anatomy: Record<string, string[]> = {
     "dialog-close",
   ],
   popover: ["popover", "popover-trigger", "popover-positioner", "popover-content", "popover-arrow"],
+  "dropdown-menu": [
+    "dropdown-menu-trigger",
+    "dropdown-menu-positioner",
+    "dropdown-menu-content",
+    "dropdown-menu-item",
+    "dropdown-menu-separator",
+    "dropdown-menu-radio-group",
+    "dropdown-menu-radio-item",
+  ],
   tooltip: ["tooltip", "tooltip-trigger", "tooltip-positioner", "tooltip-content"],
   tabs: ["tabs", "tabs-list", "tabs-tab", "tabs-indicator", "tabs-panel"],
   toast: ["toast"],
@@ -88,7 +97,7 @@ const anatomy: Record<string, string[]> = {
 export const odysseyCatalog = defineOdysseyCatalog(
   (source as CatalogSourceItem[]).map((item) => ({
     ...item,
-    since: ["alert", "slider", "drawer", "alert-dialog"].includes(item.name) ? "0.6.0" : item.name === "field" ? "0.3.0" : "0.1.0",
+    since: ["alert", "slider", "drawer", "alert-dialog", "dropdown-menu"].includes(item.name) ? "0.6.0" : item.name === "field" ? "0.3.0" : "0.1.0",
     parts: anatomy[item.name] ?? [item.name],
     variants: item.name === "button" ? ["solid", "outline", "ghost"] : [],
     states: item.accessibility.length > 0 ? ["default", "disabled", "focus-visible"] : ["default"],

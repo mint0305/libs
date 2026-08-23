@@ -23,6 +23,7 @@
 - Base UI 是语义、状态与无障碍行为基线；shadcn/ui 用于参考组合性、布局弹性与视觉克制；Ant Design 用于参考 Token 分层、状态覆盖与复杂使用场景。
 - `third_party/` 保持只读。不复制上游源码、Tailwind 类、CSS-in-JS 实现或不兼容 API；只将可验证的设计原则转换为 Odyssey 的组合式 API、CSS Modules 和 Token。
 - 宽度敏感组件必须验证 flex/grid 收缩、窄容器、长文本、前后缀稳定、RTL、焦点环与浮层锚点宽度。
+- 浮层组件必须验证顶层、Drawer/Dialog/AlertDialog 内嵌、连续嵌套、关闭后焦点恢复与 Provider portal 主题继承；业务侧不得通过任意增大 `z-index` 修补组件层级。
 - 非平凡的公共行为如果与参考实现不同，必须在组件文档或迁移说明中记录差异与原因。
 
 ## 样式与 Token

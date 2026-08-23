@@ -478,6 +478,94 @@
 			}
 		},
 		{
+			"name": "DropdownMenuContentProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseMenu.Popup>"
+			}
+		},
+		{
+			"name": "DropdownMenuGroupLabelProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseMenu.GroupLabel>"
+			}
+		},
+		{
+			"name": "DropdownMenuItemProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseMenu.Item>"
+			}
+		},
+		{
+			"name": "DropdownMenuPortalProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseMenu.Portal>"
+			}
+		},
+		{
+			"name": "DropdownMenuPositionerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseMenu.Positioner>"
+			}
+		},
+		{
+			"name": "DropdownMenuProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseMenu.Root>"
+			}
+		},
+		{
+			"name": "DropdownMenuRadioGroupProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseMenu.RadioGroup>"
+			}
+		},
+		{
+			"name": "DropdownMenuRadioItemIndicatorProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseMenu.RadioItemIndicator>"
+			}
+		},
+		{
+			"name": "DropdownMenuRadioItemProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseMenu.RadioItem>"
+			}
+		},
+		{
+			"name": "DropdownMenuSeparatorProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<\"hr\">"
+			}
+		},
+		{
+			"name": "DropdownMenuTriggerProps",
+			"children": [],
+			"type": {
+				"type": "display",
+				"name": "ComponentPropsWithoutRef<typeof BaseMenu.Trigger>"
+			}
+		},
+		{
 			"name": "EmptyStateProps",
 			"children": [],
 			"type": {

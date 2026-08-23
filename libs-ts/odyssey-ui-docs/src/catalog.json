@@ -121,6 +121,17 @@
     "accessibility": ["keyboard", "restore-focus"]
   },
   {
+    "name": "dropdown-menu",
+    "title": "Dropdown Menu",
+    "category": "overlay",
+    "status": "stable",
+    "platforms": ["mobile", "desktop"],
+    "docId": "3-components/dropdown-menu",
+    "demoIds": ["dropdownMenu"],
+    "api": ["DropdownMenuProps", "DropdownMenuItemProps", "DropdownMenuRadioGroupProps"],
+    "accessibility": ["keyboard", "restore-focus", "screen-reader"]
+  },
+  {
     "name": "tooltip",
     "title": "Tooltip",
     "category": "overlay",

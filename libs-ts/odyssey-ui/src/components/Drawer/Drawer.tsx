@@ -1,12 +1,17 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import type { ComponentPropsWithoutRef, HTMLAttributes, ReactNode } from "react";
+import { OverlayLayerProvider, useOverlayLayerStyle } from "../../internal/overlay-layer";
 import { useOdysseyPortalContainer } from "../../OdysseyProvider";
 import { cx } from "../../utils";
 import styles from "./Drawer.module.css";
 
 export type DrawerProps = ComponentPropsWithoutRef<typeof BaseDrawer.Root>;
 export function Drawer({ swipeDirection = "right", ...props }: DrawerProps) {
-  return <BaseDrawer.Root {...props} swipeDirection={swipeDirection} />;
+  return (
+    <OverlayLayerProvider layerRole="container">
+      <BaseDrawer.Root {...props} swipeDirection={swipeDirection} />
+    </OverlayLayerProvider>
+  );
 }
 export type DrawerTriggerProps = ComponentPropsWithoutRef<typeof BaseDrawer.Trigger>;
 export function DrawerTrigger(props: DrawerTriggerProps) {
@@ -18,12 +23,20 @@ export function DrawerPortal({ container, ...props }: DrawerPortalProps) {
   return <BaseDrawer.Portal container={container ?? inherited ?? undefined} {...props} />;
 }
 export type DrawerBackdropProps = ComponentPropsWithoutRef<typeof BaseDrawer.Backdrop>;
-export function DrawerBackdrop({ className, ...props }: DrawerBackdropProps) {
-  return <BaseDrawer.Backdrop data-od-slot="drawer-backdrop" data-od-portal="" className={cx(styles.backdrop, className)} {...props} />;
+export function DrawerBackdrop({ className, style, ...props }: DrawerBackdropProps) {
+  return (
+    <BaseDrawer.Backdrop
+      data-od-slot="drawer-backdrop"
+      data-od-portal=""
+      className={cx(styles.backdrop, className)}
+      style={useOverlayLayerStyle(style)}
+      {...props}
+    />
+  );
 }
 export type DrawerViewportProps = ComponentPropsWithoutRef<typeof BaseDrawer.Viewport>;
-export function DrawerViewport({ className, ...props }: DrawerViewportProps) {
-  return <BaseDrawer.Viewport data-od-slot="drawer-viewport" className={cx(styles.viewport, className)} {...props} />;
+export function DrawerViewport({ className, style, ...props }: DrawerViewportProps) {
+  return <BaseDrawer.Viewport data-od-slot="drawer-viewport" className={cx(styles.viewport, className)} style={useOverlayLayerStyle(style)} {...props} />;
 }
 export type DrawerPopupProps = ComponentPropsWithoutRef<typeof BaseDrawer.Popup>;
 export function DrawerPopup({ className, ...props }: DrawerPopupProps) {
