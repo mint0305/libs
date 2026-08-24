@@ -29,6 +29,9 @@ public class AuthInterceptor implements HandlerInterceptor {
     }
     try {
       SessionData data = tokenService.parse(token);
+      if (data.tokenType() != null && !"SESSION".equals(data.tokenType())) {
+        throw new IllegalArgumentException("invalid token type");
+      }
       sessionContext.setSubject(data.subject());
       sessionContext.setUsername(data.username());
       sessionContext.setAttributes(data.attributes());

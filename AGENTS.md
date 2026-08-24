@@ -2,7 +2,7 @@
 
 ## 上下文
 
-本子仓库提供 TypeScript、Go、Java、Python 共享库。消费方只能通过公开 package/module API 使用，不得引用其他包的内部源码。
+本子仓库提供 TypeScript、Go、Java、Python、Flutter 共享库。消费方只能通过公开 package/module API 使用，不得引用其他包的内部源码。
 
 ## 约束
 

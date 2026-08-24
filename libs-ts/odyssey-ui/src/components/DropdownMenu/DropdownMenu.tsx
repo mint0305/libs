@@ -46,6 +46,10 @@ export type DropdownMenuSeparatorProps = ComponentPropsWithoutRef<"hr">;
 export function DropdownMenuSeparator({ className, ...props }: DropdownMenuSeparatorProps) {
   return <hr data-od-slot="dropdown-menu-separator" className={cx(styles.separator, className)} {...props} />;
 }
+export type DropdownMenuGroupProps = ComponentPropsWithoutRef<typeof BaseMenu.Group>;
+export function DropdownMenuGroup(props: DropdownMenuGroupProps) {
+  return <BaseMenu.Group data-od-slot="dropdown-menu-group" {...props} />;
+}
 export type DropdownMenuGroupLabelProps = ComponentPropsWithoutRef<typeof BaseMenu.GroupLabel>;
 export function DropdownMenuGroupLabel({ className, ...props }: DropdownMenuGroupLabelProps) {
   return <BaseMenu.GroupLabel data-od-slot="dropdown-menu-group-label" className={cx(styles.groupLabel, className)} {...props} />;

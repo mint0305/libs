@@ -61,6 +61,8 @@ common-libs/
 | libs-langchain4j | AI/LLM 集成，基于 LangChain4j 的统一客户端封装 |
 | libs-springcore | Spring 上下文感知工具，依赖 libs-util |
 
+`BaseJpaEntity` 提供 UUID、乐观锁以及统一审计字段：Java 使用 `createdBy/createdAt/updatedBy/updatedAt`，数据库使用 `created_by/created_at/updated_by/updated_at`。
+
 ## 相关文档
 
 - [libs-util 详细文档](./libs-util/README.md)

@@ -23,20 +23,20 @@ public abstract class BaseJpaEntity {
   @Id @UuidGenerator private String id;
 
   @CreatedBy
-  @Column(nullable = false)
+  @Column(name = "created_by", nullable = false, updatable = false)
   private String createdBy;
 
   @CreatedDate
-  @Column(nullable = false)
-  private Instant createdDate;
+  @Column(name = "created_at", nullable = false, updatable = false)
+  private Instant createdAt;
 
   @LastModifiedBy
-  @Column(nullable = false)
-  private String lastModifiedBy;
+  @Column(name = "updated_by", nullable = false)
+  private String updatedBy;
 
   @LastModifiedDate
-  @Column(nullable = false)
-  private Instant lastModifiedDate;
+  @Column(name = "updated_at", nullable = false)
+  private Instant updatedAt;
 
   @Version private Long version = 0L;
 }

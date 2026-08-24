@@ -17,10 +17,13 @@ public class AuthTokenService {
   }
 
   public String issue(AuthenticatedPrincipal principal) {
+    return issue(principal, Duration.ofHours(properties.getTokenHours()), "SESSION");
+  }
+
+  public String issue(AuthenticatedPrincipal principal, Duration duration, String tokenType) {
     SessionData data =
-        new SessionData(principal.subject(), principal.username(), principal.attributes());
-    return JwtUtil.genJws(
-        principal.subject(), data, Duration.ofHours(properties.getTokenHours()), privateKey);
+        new SessionData(principal.subject(), principal.username(), principal.attributes(), tokenType);
+    return JwtUtil.genJws(principal.subject(), data, duration, privateKey);
   }
 
   public SessionData parse(String token) {

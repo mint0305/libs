@@ -8,6 +8,7 @@ Gomoku 主仓库使用的多语言共享库子仓库。
 - `libs-go/`：Go core 与基础设施。
 - `libs-java/`：Java/Kotlin 通用库。
 - `libs-python/`：Python auth、cache、mail、notify、RBAC、web 与工具包。
+- `libs-flutter/`：Flutter 设计系统、自适应布局与跨端交互组件。
 
 ## 使用
 

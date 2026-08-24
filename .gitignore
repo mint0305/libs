@@ -11,3 +11,9 @@ local.properties
 build/
 node_modules/
 dist/
+.dart_tool/
+**/.dart_tool/
+**/build/
+**/coverage/
+.flutter-plugins-dependencies
+**/.flutter-plugins-dependencies
